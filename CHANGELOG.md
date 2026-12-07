@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-07
+
+First release.
+
+### Added
+
+- Dashboard card (`custom:bedtime-stars-card`): a slim night-sky button that opens the ritual. In
+  sections views it is as high as its content.
+- A full-screen bedtime ritual with three sleeping stars to wake up, in any order. A tap, a long
+  press or a swipe on a star all count; scrolling, zooming and swiping cannot break it.
+- An optional action per star (`star_actions`), in the order the stars wake up, and one more when
+  all stars are awake (`on_complete`). Actions use `perform-action`; the older `call-service`
+  format works too. `confirmation` is ignored.
+- A small warning sign for parents when an action fails. Your child does not notice.
+- The ending: a sleeping moon rises, a lullaby plays, the good-night text appears, the house falls
+  asleep and the stars stay awake to keep watch. Optionally closes by itself (`auto_close`).
+- Good-night text with the child's name (`child_name`, `goodnight_text`, `goodnight_subtext`). Each
+  line can be changed or left out.
+- Soft bells and a lullaby made with Web Audio (no audio files). Sound, lullaby and vibration can be
+  turned off.
+- A short vibration per star in the Home Assistant app (Android and iPhone) and in Android
+  browsers.
+- Only the close button closes the screen. The back button and Escape do nothing while it is open,
+  and Home Assistant's own dialogs (such as the card editor) stay open behind it.
+- Visual editor with a collapsible panel per action.
+- English and Dutch, following the Home Assistant language.
+- Reduced motion support: stars fade in instead of bouncing.
+
+[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/kevindelange/bedtime-stars-card/releases/tag/v1.0.0

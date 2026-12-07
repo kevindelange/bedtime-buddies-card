@@ -1,0 +1,44 @@
+{
+  "card": {
+    "name": "Bedtime Stars Card",
+    "description": "A bedtime ritual for young children: your child wakes up three stars to watch over the night, and each star can run an action.",
+    "title": "Bedtime stars",
+    "subtitle": "Let the stars shine together",
+    "open": "Open bedtime stars"
+  },
+  "game": {
+    "dialog": "Bedtime stars",
+    "close": "Close",
+    "goodnight_name": "Sleep tight, {name}",
+    "watching": "The stars are watching over you",
+    "warning_button": "Some actions failed",
+    "warning_title": "Not every action worked",
+    "warning_text": "Your child did not notice anything. Details are in the browser console.",
+    "warning_star": "Star {n}",
+    "warning_complete": "When all stars are on"
+  },
+  "editor": {
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "card_texts": "Dashboard card",
+    "goodnight": "Good-night text",
+    "child_name": "Child's name",
+    "line_1": "Line 1",
+    "line_2": "Line 2",
+    "goodnight_helper": "{name} becomes your child's name. Leave a line empty to leave it out.",
+    "sound": "Sound",
+    "lullaby": "Lullaby at the end",
+    "lullaby_helper": "Only plays when sound is on.",
+    "vibration": "Vibration",
+    "vibration_helper": "Works in the Home Assistant app (Android and iPhone) and in Android browsers.",
+    "auto_close": "Close automatically after (minutes)",
+    "auto_close_helper": "0 keeps the screen open until a parent closes it.",
+    "feedback": "Sound and vibration",
+    "action": "Action",
+    "star_1": "Action for the 1st star",
+    "star_2": "Action for the 2nd star",
+    "star_3": "Action for the 3rd star",
+    "on_complete": "When all stars are on",
+    "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
+  }
+}

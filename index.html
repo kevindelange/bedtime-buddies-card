@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bedtime stars</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        background: #070b2a;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { sharedAudioEngine } from "/src/audio/engine.ts";
+      import { validateConfig } from "/src/config/validate.ts";
+      import { GAME_TAG } from "/src/game/game-screen.ts";
+      import { createLocalize } from "/src/localize/localize.ts";
+
+      // The game screen on its own, to play with. Actions, the editor and the Companion app
+      // are tested in Home Assistant. ?lang=nl for Dutch.
+      const language = new URLSearchParams(location.search).get("lang") ?? "en";
+      const { config } = validateConfig({ type: "custom:bedtime-stars-card", child_name: "Mila" });
+      const audio = sharedAudioEngine();
+
+      // Browsers only allow audio after a user gesture; in Home Assistant that is the tap on the card.
+      window.addEventListener("pointerdown", () => audio?.unlock(), true);
+
+      const start = () => {
+        const game = document.createElement(GAME_TAG);
+        game.config = config;
+        game.localize = createLocalize(language);
+        game.audio = audio;
+        game.onStar = (order, complete) => console.info(`Star ${order}${complete ? ", all on" : ""}`);
+        game.onClose = () => {
+          // Wait for the history guard to step back before the next game pushes its entries.
+          const again = () => {
+            window.removeEventListener("popstate", again);
+            clearTimeout(timer);
+            start();
+          };
+          const timer = setTimeout(again, 500);
+          window.addEventListener("popstate", again);
+        };
+        document.body.append(game);
+      };
+      start();
+    </script>
+  </body>
+</html>
