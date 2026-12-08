@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Slaapsterretjes",
     "close": "Sluiten",
+    "choose": "Kies een thema",
     "goodnight_name": "Slaap lekker, {name}",
     "watching": "De sterren passen op je",
     "warning_button": "Sommige acties zijn mislukt",
@@ -18,7 +19,8 @@
     "warning_complete": "Als alle sterren aan zijn"
   },
   "editor": {
-    "theme": "Thema",
+    "themes": "Thema's",
+    "themes_helper": "Met meer dan één thema kies je er elke keer bij het openen een.",
     "theme_stars": "Sterren",
     "theme_jungle": "Jungle",
     "title": "Titel",

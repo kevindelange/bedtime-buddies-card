@@ -17,17 +17,16 @@
       import { sharedAudioEngine } from "/src/audio/engine.ts";
       import { validateConfig } from "/src/config/validate.ts";
       import { SCENE_TAG } from "/src/scene/scene.ts";
-      import { createLocalize } from "/src/localize/localize.ts";
       import { THEMES } from "/src/themes/themes.ts";
 
       // The scene on its own, to play with. Actions, the editor and the Companion app
-      // are tested in Home Assistant. ?lang=nl for Dutch, ?theme=jungle for the jungle.
+      // are tested in Home Assistant. ?lang=nl for Dutch, ?themes=stars,jungle to pick a theme first.
       const query = new URLSearchParams(location.search);
       const language = query.get("lang") ?? "en";
       const { config } = validateConfig({
         type: "custom:bedtime-stars-card",
         child_name: "Mila",
-        theme: query.get("theme") ?? undefined,
+        themes: query.get("themes")?.split(","),
       });
       const audio = sharedAudioEngine();
 
@@ -37,8 +36,8 @@
       const start = () => {
         const scene = document.createElement(SCENE_TAG);
         scene.config = config;
-        scene.localize = createLocalize(language, config.theme);
-        scene.theme = THEMES[config.theme];
+        scene.themes = config.themes.map((name) => THEMES[name]);
+        scene.language = language;
         scene.audio = audio;
         scene.addEventListener("figure-done", ({ detail }) =>
           console.info(`Figure ${detail.order}${detail.complete ? ", all done" : ""}`));

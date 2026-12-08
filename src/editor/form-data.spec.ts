@@ -13,7 +13,7 @@ describe("editor form data", () => {
         defaults,
       ),
     ).toEqual({
-      theme: "stars",
+      themes: ["stars"],
       goodnight_text: "Sleep tight, {name}",
       goodnight_subtext: "The stars are watching over you",
       sound: true,
@@ -50,11 +50,15 @@ describe("editor form data", () => {
     });
   });
 
-  it("stores the theme only when it is not the default", () => {
+  it("stores the themes in a fixed order, and nothing for the default", () => {
     const base = { type: "custom:bedtime-stars-card" as const };
-    expect(formDataToConfig(base, { theme: "jungle" }, defaults)).toEqual({ ...base, theme: "jungle" });
-    expect(formDataToConfig({ ...base, theme: "jungle" }, { theme: "stars" }, defaults)).toEqual(base);
-    expect(configToFormData({ ...base, theme: "jungle" }, defaults).theme).toBe("jungle");
+    const write = (themes: ("stars" | "jungle")[]) =>
+      formDataToConfig({ ...base, themes: ["jungle"] }, { themes }, defaults);
+    expect(write(["jungle", "stars"])).toEqual({ ...base, themes: ["stars", "jungle"] });
+    expect(write(["jungle"])).toEqual({ ...base, themes: ["jungle"] });
+    expect(write(["stars"])).toEqual(base);
+    expect(write([])).toEqual(base);
+    expect(configToFormData({ ...base, themes: "jungle" }, defaults).themes).toEqual(["jungle"]);
   });
 
   it("removes star_actions when all are empty", () => {

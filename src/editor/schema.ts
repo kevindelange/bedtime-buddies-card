@@ -41,25 +41,27 @@ const actionPanel = (
   ]);
 };
 
-const themeField = (localize: LocalizeFunc): SchemaItem => ({
-  name: "theme",
+/** Checkboxes, in the order they are offered. */
+const themesField = (localize: LocalizeFunc): SchemaItem => ({
+  name: "themes",
   selector: {
     select: {
-      mode: "dropdown",
+      multiple: true,
+      mode: "list",
       options: THEME_NAMES.map((value) => ({ value, label: localize(`editor.theme_${value}`) })),
     },
   },
 });
 
 /**
- * The theme first, as it changes what the rest is about. Every panel starts collapsed: a long
+ * The themes first, as they change what the rest is about. Every panel starts collapsed: a long
  * editor overflows Home Assistant's dialog.
  */
 export const buildSchema = (
   localize: LocalizeFunc,
   config: BedtimeStarsCardConfig,
 ): SchemaItem[] => [
-  themeField(localize),
+  themesField(localize),
   panel(localize("editor.card_texts"), [
     { name: "title", selector: text },
     { name: "subtitle", selector: text },
@@ -85,7 +87,7 @@ export const buildSchema = (
 ];
 
 const LABELS: Record<string, string> = {
-  theme: "editor.theme",
+  themes: "editor.themes",
   title: "editor.title",
   subtitle: "editor.subtitle",
   child_name: "editor.child_name",
@@ -103,6 +105,7 @@ const LABELS: Record<string, string> = {
 
 /** Only under the first action: it explains all of them. */
 const HELPERS: Record<string, string> = {
+  themes: "editor.themes_helper",
   goodnight_subtext: "editor.goodnight_helper",
   lullaby: "editor.lullaby_helper",
   vibration: "editor.vibration_helper",

@@ -9,7 +9,7 @@ describe("validateConfig", () => {
     const { config, warnings } = validateConfig(base);
     expect(warnings).toEqual([]);
     expect(config).toEqual({
-      theme: "stars",
+      themes: ["stars"],
       title: undefined,
       subtitle: undefined,
       childName: undefined,
@@ -28,7 +28,7 @@ describe("validateConfig", () => {
     const action = { action: "perform-action", perform_action: "light.turn_on" };
     const { config } = validateConfig({
       ...base,
-      theme: "jungle",
+      themes: ["jungle"],
       title: "Time for bed",
       subtitle: "Wake up the stars",
       child_name: " Mila ",
@@ -41,7 +41,7 @@ describe("validateConfig", () => {
       star_actions: [action, null, action],
       on_complete: { action: "perform-action", perform_action: "script.turn_on" },
     });
-    expect(config.theme).toBe("jungle");
+    expect(config.themes).toEqual(["jungle"]);
     expect(config.title).toBe("Time for bed");
     expect(config.childName).toBe("Mila");
     expect(config.goodnightText).toBe("Good night, {name}");
@@ -114,11 +114,19 @@ describe("validateConfig", () => {
     expect(warnings).toEqual(['Unknown option "colour" is ignored.']);
   });
 
+  it("offers themes in a fixed order, once each, and stars when none are given", () => {
+    const themes = (value: unknown) => validateConfig({ ...base, themes: value }).config.themes;
+    expect(themes(["jungle", "stars", "jungle"])).toEqual(["stars", "jungle"]);
+    expect(themes("jungle")).toEqual(["jungle"]);
+    expect(themes([])).toEqual(["stars"]);
+    expect(themes(null)).toEqual(["stars"]);
+  });
+
   it.each([
     [null, /configuration object/],
     ["text", /configuration object/],
     [{ ...base, title: 3 }, /"title" must be text/],
-    [{ ...base, theme: "ocean" }, /"theme" must be one of: stars, jungle/],
+    [{ ...base, themes: ["stars", "ocean"] }, /"themes" must be a list of: stars, jungle/],
     [{ ...base, sound: "yes" }, /"sound" must be true or false/],
     [{ ...base, auto_close: -1 }, /"auto_close"/],
     [{ ...base, auto_close: "5" }, /"auto_close"/],

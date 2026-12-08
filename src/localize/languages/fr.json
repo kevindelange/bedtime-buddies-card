@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Étoiles du dodo",
     "close": "Fermer",
+    "choose": "Choisissez un thème",
     "goodnight_name": "Dors bien, {name}",
     "watching": "Les étoiles veillent sur toi",
     "warning_button": "Certaines actions ont échoué",
@@ -18,7 +19,8 @@
     "warning_complete": "Quand toutes les étoiles brillent"
   },
   "editor": {
-    "theme": "Thème",
+    "themes": "Thèmes",
+    "themes_helper": "Avec plusieurs thèmes, vous en choisissez un à chaque ouverture.",
     "theme_stars": "Étoiles",
     "theme_jungle": "Jungle",
     "title": "Titre",

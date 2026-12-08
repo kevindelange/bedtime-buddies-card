@@ -9,13 +9,15 @@ import { renderMiss } from "../art/sparkle/sparkle";
 import { sparkleStyles } from "../art/sparkle/sparkle.styles";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
-import { endTexts, type LocalizeFunc } from "../localize/localize";
+import { createLocalize, endTexts, type LocalizeFunc } from "../localize/localize";
 import type { FigureLook, SceneTheme } from "../themes/theme";
 import { defineOnce } from "../utils/define";
 import { type Failure, renderControls } from "./controls/controls";
 import { controlsStyles } from "./controls/controls.styles";
 import { EndingController } from "./ending/ending-controller";
 import { ModalController } from "./modal/modal-controller";
+import { renderPicker } from "./picker/picker";
+import { pickerStyles } from "./picker/picker.styles";
 import { sceneStyles } from "./scene.styles";
 import { doneCount, doneFigures, INITIAL_STATE, reached, tapFigure } from "./scene-state";
 import { HitTester, type TouchPhase } from "./touch/hit-test";
@@ -33,25 +35,35 @@ export interface FigureDoneDetail {
 
 /**
  * Lives on `document.body`. A new element every time, so the scene always starts over.
- * Set `theme` before adding it to the page, and a `localize` made for that theme.
+ * Set `themes` and `language` before adding it to the page. With more than one theme, a parent
+ * picks one first.
  *
  * @fires figure-done - A figure was tapped for the first time.
  * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
  */
 export class BedtimeStarsScene extends LitElement {
-  static override styles = [sceneStyles, sparkleStyles, goodnightStyles, controlsStyles];
+  static override styles = [
+    sceneStyles,
+    sparkleStyles,
+    goodnightStyles,
+    controlsStyles,
+    pickerStyles,
+  ];
 
   static override properties = {
+    _theme: { state: true },
     _state: { state: true },
     _failures: { state: true },
     _panelOpen: { state: true },
   };
 
   config!: ResolvedConfig;
-  localize!: LocalizeFunc;
-  theme!: SceneTheme;
+  themes: readonly SceneTheme[] = [];
+  language: string | undefined;
   audio: AudioEngine | undefined;
 
+  private _theme: SceneTheme | undefined;
+  private localize: LocalizeFunc = createLocalize(undefined);
   private _state = INITIAL_STATE;
   private _failures: readonly Failure[] = [];
   private _panelOpen = false;
@@ -61,14 +73,41 @@ export class BedtimeStarsScene extends LitElement {
   private readonly misses = new MissController(this);
   private hits: HitTester | undefined;
 
-  /** The theme's styles follow the scene's own, per element: each scene has its own theme. */
+  /** Undefined while a parent picks one. */
+  get theme(): SceneTheme | undefined {
+    return this._theme;
+  }
+
+  override connectedCallback(): void {
+    const [only, ...others] = this.themes;
+    this.useTheme(others.length === 0 ? only : undefined);
+    super.connectedCallback();
+  }
+
   protected override createRenderRoot(): HTMLElement | DocumentFragment {
     const root = super.createRenderRoot();
-    adoptStyles(
-      root as ShadowRoot,
-      BedtimeStarsScene.finalizeStyles([BedtimeStarsScene.styles, this.theme.styles]),
-    );
+    this.adoptThemeStyles(root as ShadowRoot);
     return root;
+  }
+
+  /** The theme's styles follow the scene's own, per element: each scene has its own theme. */
+  private adoptThemeStyles(root: ShadowRoot): void {
+    adoptStyles(
+      root,
+      BedtimeStarsScene.finalizeStyles([BedtimeStarsScene.styles, this._theme?.styles ?? []]),
+    );
+  }
+
+  private useTheme(theme: SceneTheme | undefined): void {
+    this._theme = theme;
+    this.localize = createLocalize(this.language, theme?.id);
+  }
+
+  /** Public for tests. */
+  chooseTheme(theme: SceneTheme): void {
+    if (this.modal.released || this._theme) return;
+    this.useTheme(theme);
+    this.adoptThemeStyles(this.renderRoot as ShadowRoot);
   }
 
   override disconnectedCallback(): void {
@@ -90,7 +129,7 @@ export class BedtimeStarsScene extends LitElement {
 
   /** Public for tests. */
   tapFigure(index: number): void {
-    if (this.modal.released) return;
+    if (this.modal.released || !this._theme) return;
     const result = tapFigure(this._state, index);
     if (!result) return;
     this._state = result.state;
@@ -115,12 +154,13 @@ export class BedtimeStarsScene extends LitElement {
   }
 
   private handlePointer(event: PointerEvent, phase: TouchPhase): void {
-    if (this.modal.released) return;
+    const theme = this._theme;
+    if (this.modal.released || !theme) return;
     if (phase === "start" && event.cancelable) event.preventDefault();
     const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
     const point = fg && svgPoint(fg, event.clientX, event.clientY);
     if (!point) return;
-    this.hits ??= new HitTester(this.theme.figures);
+    this.hits ??= new HitTester(theme.figures);
     const outcome = this.hits.test(point, phase, performance.now(), doneFigures(this._state));
     if (outcome.kind === "figure") this.tapFigure(outcome.index);
     else if (outcome.kind === "miss") this.misses.add(point);
@@ -139,12 +179,47 @@ export class BedtimeStarsScene extends LitElement {
     return reached(this.ending.phase, "settled") ? "settled" : "done";
   }
 
-  protected override render(): TemplateResult {
-    const theme = this.theme;
+  private renderThemeChoice(): TemplateResult {
+    return renderPicker({
+      themes: this.themes,
+      language: this.language,
+      heading: this.localize("scene.choose"),
+      onPick: (theme) => {
+        this.chooseTheme(theme);
+      },
+    });
+  }
+
+  private renderRitual(theme: SceneTheme): TemplateResult {
     const phase = this.ending.phase;
     const { text, subtext } = endTexts(this.localize, this.config);
+    return html`
+      <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
+        ${theme.renderBackdrop({ done: doneCount(this._state), phase })}
+        <svg
+          class="fg"
+          viewBox=${VIEWBOX_ATTRIBUTE}
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+        >
+          <defs>${theme.defs}</defs>
+          ${theme.scenery}
+          ${theme.figures.map((_, i) =>
+            theme.renderFigure(i, this.figureLook(i), this._state.order[i]))}
+          ${theme.front}
+          ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
+          ${renderGoodnight(text, subtext, theme.goodnight)}
+        </svg>
+      </div>
+    `;
+  }
+
+  protected override render(): TemplateResult {
+    const theme = this._theme;
+    const phase = this.ending.phase;
     const classes = {
       dialog: true,
+      choosing: !theme,
       ending: reached(phase, "ending"),
       settled: reached(phase, "settled"),
       night: reached(phase, "night"),
@@ -152,23 +227,7 @@ export class BedtimeStarsScene extends LitElement {
 
     return html`
       <dialog class=${classMap(classes)} aria-label=${this.localize("scene.dialog")} tabindex="-1">
-        <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
-          ${theme.renderBackdrop({ done: doneCount(this._state), phase })}
-          <svg
-            class="fg"
-            viewBox=${VIEWBOX_ATTRIBUTE}
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden="true"
-          >
-            <defs>${theme.defs}</defs>
-            ${theme.scenery}
-            ${theme.figures.map((_, i) =>
-              theme.renderFigure(i, this.figureLook(i), this._state.order[i]))}
-            ${theme.front}
-            ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
-            ${renderGoodnight(text, subtext, theme.goodnight)}
-          </svg>
-        </div>
+        ${theme ? this.renderRitual(theme) : this.renderThemeChoice()}
         ${renderControls({
           localize: this.localize,
           failures: this._failures,

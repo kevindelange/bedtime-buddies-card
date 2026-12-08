@@ -1,6 +1,7 @@
 import { css, html, LitElement, type TemplateResult } from "lit";
 
 import type { BedtimeStarsCardConfig } from "../config/types";
+import { themeList } from "../config/validate";
 import { createLocalize, defaultEndTexts, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
@@ -34,7 +35,7 @@ export class BedtimeStarsCardEditor extends LitElement {
   }
 
   private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass), this._config?.theme);
+    return createLocalize(hassLanguage(this.hass), themeList(this._config?.themes)[0]);
   }
 
   private readonly computeLabel = (item: SchemaItem): string => fieldLabel(this.localize, item);

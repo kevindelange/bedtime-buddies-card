@@ -1,11 +1,12 @@
 import { DEFAULTS, THEME_NAMES, type ThemeName } from "../config/defaults";
 import type { BedtimeStarsCardConfig } from "../config/types";
+import { themeList } from "../config/validate";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
 
 /** ha-form cannot address list items: `star_actions[0..2]` become `star_1..star_3`. */
 export interface EditorFormData {
-  theme?: ThemeName;
+  themes?: ThemeName[];
   title?: string;
   subtitle?: string;
   child_name?: string;
@@ -30,7 +31,7 @@ export const STAR_KEYS = ["star_1", "star_2", "star_3"] as const;
 
 /** Every key the editor writes; other keys (written in YAML) are kept as they are. */
 const MANAGED_KEYS: ReadonlySet<string> = new Set([
-  "theme",
+  "themes",
   ...TEXT_KEYS,
   ...END_TEXT_KEYS,
   ...TOGGLE_KEYS,
@@ -62,7 +63,7 @@ export const configToFormData = (
   defaults: EndTextDefaults,
 ): EditorFormData => {
   const entries: Entry[] = [
-    ["theme", config.theme ?? THEME_NAMES[0]],
+    ["themes", [...themeList(config.themes)]],
     ["title", config.title],
     ["subtitle", config.subtitle],
     ["child_name", config.child_name],
@@ -76,6 +77,12 @@ export const configToFormData = (
     ["on_complete", config.on_complete],
   ];
   return Object.fromEntries(entries.filter(isSet));
+};
+
+/** None ticked counts as the default, like a missing key. */
+const themesEntry = (value: unknown): Entry[] => {
+  const themes = themeList(value);
+  return themes.length === 1 && themes[0] === THEME_NAMES[0] ? [] : [["themes", themes]];
 };
 
 /** Writes only what differs from the defaults, to keep the YAML short. */
@@ -92,7 +99,7 @@ export const formDataToConfig = (
 
   const entries: Entry[] = [
     ...Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key)),
-    ...(values["theme"] && values["theme"] !== THEME_NAMES[0] ? [["theme", values["theme"]] as const] : []),
+    ...themesEntry(values["themes"]),
     ...TEXT_KEYS.filter((key) => isFilled(values[key])).map((key): Entry => [key, values[key]]),
     // A default end text is not stored, so it keeps following the language. Cleared: "".
     ...END_TEXT_KEYS.filter((key) => key in values)

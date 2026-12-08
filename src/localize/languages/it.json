@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Stelline della nanna",
     "close": "Chiudi",
+    "choose": "Scegli un tema",
     "goodnight_name": "Sogni d'oro, {name}",
     "watching": "Le stelle vegliano su di te",
     "warning_button": "Alcune azioni non sono riuscite",
@@ -18,7 +19,8 @@
     "warning_complete": "Quando tutte le stelle brillano"
   },
   "editor": {
-    "theme": "Tema",
+    "themes": "Temi",
+    "themes_helper": "Con più di uno, ne scegli uno ogni volta che si apre lo schermo.",
     "theme_stars": "Stelle",
     "theme_jungle": "Giungla",
     "title": "Titolo",

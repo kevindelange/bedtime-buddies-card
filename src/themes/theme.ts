@@ -37,6 +37,8 @@ export interface SceneTheme {
   renderFigure: (index: number, look: FigureLook, order: number | undefined) => SVGTemplateResult;
   /** In front of the figures, behind the end text. */
   front: SVGTemplateResult | typeof nothing;
-  /** The three little figures on the dashboard card, 64 × 30. */
+  /** The three little figures on the dashboard card and its choice button, 64 × 30. */
   icon: SVGTemplateResult;
+  /** CSS background of the dashboard card and of its choice button. */
+  swatch: string;
 }

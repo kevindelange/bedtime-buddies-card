@@ -50,13 +50,27 @@ const optionalBoolean = (raw: Record<string, unknown>, key: string, fallback: bo
 const isThemeName = (value: unknown): value is ThemeName =>
   THEME_NAMES.some((name) => name === value);
 
-const theme = (raw: Record<string, unknown>): ThemeName => {
-  const value = raw["theme"];
-  if (value === undefined || value === null) return THEME_NAMES[0];
-  if (!isThemeName(value)) {
-    throw new Error(`"theme" must be one of: ${THEME_NAMES.join(", ")}.`);
+const asList = (value: unknown): unknown[] => {
+  if (Array.isArray(value)) return value as unknown[];
+  return value === undefined || value === null ? [] : [value];
+};
+
+/**
+ * Never throws, for the editor: unknown names are left out, and the order is always that of
+ * THEME_NAMES (Home Assistant's checkboxes store them in the order they were ticked).
+ */
+export const themeList = (value: unknown): ResolvedConfig["themes"] => {
+  const names = asList(value);
+  const [first, ...rest] = THEME_NAMES.filter((name) => names.includes(name));
+  return first ? [first, ...rest] : [THEME_NAMES[0]];
+};
+
+const themes = (raw: Record<string, unknown>): ResolvedConfig["themes"] => {
+  const value = raw["themes"];
+  if (!asList(value).every(isThemeName)) {
+    throw new Error(`"themes" must be a list of: ${THEME_NAMES.join(", ")}.`);
   }
-  return value;
+  return themeList(value);
 };
 
 const autoClose = (raw: Record<string, unknown>): number => {
@@ -137,7 +151,7 @@ export const validateConfig = (raw: unknown): ValidationResult => {
 
   return {
     config: {
-      theme: theme(raw),
+      themes: themes(raw),
       title: optionalString(raw, "title"),
       subtitle: optionalString(raw, "subtitle"),
       childName: optionalString(raw, "child_name"),

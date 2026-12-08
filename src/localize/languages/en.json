@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Bedtime stars",
     "close": "Close",
+    "choose": "Choose a theme",
     "goodnight_name": "Sleep tight, {name}",
     "watching": "The stars are watching over you",
     "warning_button": "Some actions failed",
@@ -18,7 +19,8 @@
     "warning_complete": "When all stars are on"
   },
   "editor": {
-    "theme": "Theme",
+    "themes": "Themes",
+    "themes_helper": "With more than one, you choose one each time the screen opens.",
     "theme_stars": "Stars",
     "theme_jungle": "Jungle",
     "title": "Title",

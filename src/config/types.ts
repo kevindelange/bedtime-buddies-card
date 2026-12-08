@@ -3,7 +3,8 @@ import type { ThemeName } from "./defaults";
 
 export interface BedtimeStarsCardConfig {
   type: string;
-  theme?: ThemeName;
+  /** More than one: a parent picks one each time the screen opens. */
+  themes?: ThemeName | ThemeName[];
   title?: string;
   subtitle?: string;
   child_name?: string;
@@ -22,7 +23,8 @@ export interface BedtimeStarsCardConfig {
 }
 
 export interface ResolvedConfig {
-  theme: ThemeName;
+  /** In the order of THEME_NAMES, without duplicates; never empty. */
+  themes: readonly [ThemeName, ...ThemeName[]];
   title: string | undefined;
   subtitle: string | undefined;
   childName: string | undefined;

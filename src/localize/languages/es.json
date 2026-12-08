@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Estrellitas para dormir",
     "close": "Cerrar",
+    "choose": "Elige un tema",
     "goodnight_name": "Dulces sueños, {name}",
     "watching": "Las estrellas te cuidan",
     "warning_button": "Algunas acciones han fallado",
@@ -18,7 +19,8 @@
     "warning_complete": "Cuando todas las estrellas brillan"
   },
   "editor": {
-    "theme": "Tema",
+    "themes": "Temas",
+    "themes_helper": "Con más de uno, eliges uno cada vez que se abre la pantalla.",
     "theme_stars": "Estrellas",
     "theme_jungle": "Selva",
     "title": "Título",

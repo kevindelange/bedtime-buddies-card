@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
-import { createLocalize } from "../localize/localize";
+import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { SceneTheme } from "../themes/theme";
 import { TIMELINE } from "./ending/timeline";
@@ -11,12 +11,12 @@ import { BedtimeStarsScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
 
 const createScene = (
   raw: Record<string, unknown> = {},
-  theme: SceneTheme = starsTheme,
+  themes: SceneTheme[] = [starsTheme],
 ): BedtimeStarsScene => {
   const scene = document.createElement(SCENE_TAG);
   scene.config = validateConfig({ type: "custom:bedtime-stars-card", ...raw }).config;
-  scene.localize = createLocalize("en");
-  scene.theme = theme;
+  scene.themes = themes;
+  scene.language = "en";
   document.body.append(scene);
   return scene;
 };
@@ -60,6 +60,7 @@ const testTheme: SceneTheme = {
     </circle>`,
   front: svg`<g class="front"></g>`,
   icon: svg``,
+  swatch: "#000",
 };
 
 const styleText = (root: ShadowRoot): string =>
@@ -70,7 +71,7 @@ const styleText = (root: ShadowRoot): string =>
 
 describe("scene", () => {
   it("draws what its theme draws, with the theme's styles", async () => {
-    const scene = createScene({ child_name: "Mila" }, testTheme);
+    const scene = createScene({ child_name: "Mila" }, [testTheme]);
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelectorAll(".test-figure.waiting")).toHaveLength(3);
@@ -92,6 +93,40 @@ describe("scene", () => {
     await scene.updateComplete;
     expect(root.querySelectorAll(".test-figure.settled")).toHaveLength(3);
     expect(root.querySelector(".backdrop")?.getAttribute("data-phase")).toBe("settled");
+  });
+
+  it("lets a parent pick a theme first, then starts the ritual in it", async () => {
+    const scene = createScene({}, [starsTheme, jungleTheme]);
+    const done = vi.fn();
+    scene.addEventListener("figure-done", done);
+    await scene.updateComplete;
+    const root = scene.shadowRoot!;
+    expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .theme-button")];
+    expect(buttons.map((b) => b.querySelector(".title")?.textContent)).toEqual([
+      "Bedtime stars",
+      "Bedtime jungle",
+    ]);
+    expect(root.querySelector(".fg")).toBeNull();
+    scene.tapFigure(0);
+    expect(done).not.toHaveBeenCalled();
+
+    buttons[1]?.click();
+    await scene.updateComplete;
+    expect(scene.theme).toBe(jungleTheme);
+    expect(root.querySelector(".picker")).toBeNull();
+    expect(root.querySelector(".dialog")?.getAttribute("aria-label")).toBe("Bedtime jungle");
+    expect(root.querySelectorAll(".animal")).toHaveLength(3);
+    expect(styleText(root)).toContain(".animal");
+    scene.tapFigure(0);
+    expect(done).toHaveBeenCalledOnce();
+  });
+
+  it("skips the choice with a single theme", async () => {
+    const scene = createScene({}, [jungleTheme]);
+    await scene.updateComplete;
+    expect(scene.theme).toBe(jungleTheme);
+    expect(scene.shadowRoot?.querySelector(".picker")).toBeNull();
   });
 
   it("opens as a dialog on top of everything", async () => {

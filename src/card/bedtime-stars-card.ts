@@ -2,8 +2,7 @@ import { html, LitElement, type PropertyValues, type TemplateResult } from "lit"
 
 import { describeAction } from "../actions/perform-action";
 import { createStarActions, type FailedAction } from "../actions/star-actions";
-import { cardDots } from "../art/card/card";
-import { chevronIcon } from "../art/icons";
+import { renderThemeButton } from "../art/theme-button/theme-button";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
@@ -59,8 +58,9 @@ export class BedtimeStarsCard extends LitElement {
     return { columns: 12, rows: "auto", min_rows: 1 };
   }
 
+  /** The card looks like its first theme, also when a parent picks one each time. */
   private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass), this._config?.theme);
+    return createLocalize(hassLanguage(this.hass), this._config?.themes[0]);
   }
 
   /** `hass` changes on every state change in Home Assistant; it does not affect the card. */
@@ -73,11 +73,10 @@ export class BedtimeStarsCard extends LitElement {
   private open(): void {
     const config = this._config;
     if (!config || this.scene?.isConnected) return;
-    const localize = this.localize;
     const scene = document.createElement(SCENE_TAG);
     scene.config = config;
-    scene.localize = localize;
-    scene.theme = THEMES[config.theme];
+    scene.themes = config.themes.map((name) => THEMES[name]);
+    scene.language = hassLanguage(this.hass);
     // Inside this tap: iOS only allows audio after a user gesture.
     if (config.sound) {
       const audio = sharedAudioEngine();
@@ -86,6 +85,7 @@ export class BedtimeStarsCard extends LitElement {
     }
     // Outlives the scene on purpose: closing it early must not skip on_complete.
     const runStarActions = createStarActions(config, () => this.hass, (failure) => {
+      const localize = createLocalize(hassLanguage(this.hass), scene.theme?.id);
       const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
       warn(`${label} failed:`, failure.error);
       scene.addFailure(label, failure.error);
@@ -109,20 +109,15 @@ export class BedtimeStarsCard extends LitElement {
     const subtitle = this._config.subtitle ?? localize("card.subtitle");
     return html`
       <ha-card>
-        <button
-          type="button"
-          aria-label=${localize("card.open")}
-          @click=${() => {
+        ${renderThemeButton({
+          theme: THEMES[this._config.themes[0]],
+          title,
+          subtitle,
+          label: localize("card.open"),
+          onClick: () => {
             this.open();
-          }}
-        >
-          ${cardDots} ${THEMES[this._config.theme].icon}
-          <span class="text">
-            <span class="title">${title}</span>
-            <span class="subtitle">${subtitle}</span>
-          </span>
-          ${chevronIcon}
-        </button>
+          },
+        })}
       </ha-card>
     `;
   }

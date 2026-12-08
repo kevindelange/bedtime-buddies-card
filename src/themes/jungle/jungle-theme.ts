@@ -39,4 +39,5 @@ export const jungleTheme: SceneTheme = {
   renderFigure: (index, look) => renderAnimal(index, look),
   front,
   icon: miniAnimals,
+  swatch: "radial-gradient(90% 130% at 50% 130%, #a85a30 0%, #1f4b3d 55%, #0c2422 100%)",
 };

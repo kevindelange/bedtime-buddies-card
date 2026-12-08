@@ -9,6 +9,7 @@
   "scene": {
     "dialog": "Gute-Nacht-Sterne",
     "close": "Schließen",
+    "choose": "Wähle ein Thema",
     "goodnight_name": "Schlaf gut, {name}",
     "watching": "Die Sterne passen auf dich auf",
     "warning_button": "Einige Aktionen sind fehlgeschlagen",
@@ -18,7 +19,8 @@
     "warning_complete": "Wenn alle Sterne leuchten"
   },
   "editor": {
-    "theme": "Thema",
+    "themes": "Themen",
+    "themes_helper": "Bei mehr als einem wählst du beim Öffnen jedes Mal eins aus.",
     "theme_stars": "Sterne",
     "theme_jungle": "Dschungel",
     "title": "Titel",

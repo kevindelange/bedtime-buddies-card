@@ -33,12 +33,13 @@ describe("editor schema", () => {
     expect(schema[1]?.title).toBe("Dashboardkaart");
   });
 
-  it("offers the theme first, as a dropdown of every theme", () => {
-    const [theme] = buildSchema(t, { type: "custom:bedtime-stars-card" });
-    expect(theme?.name).toBe("theme");
-    expect(theme?.selector).toEqual({
+  it("offers the themes first, as checkboxes", () => {
+    const [themes] = buildSchema(t, { type: "custom:bedtime-stars-card" });
+    expect(themes?.name).toBe("themes");
+    expect(themes?.selector).toEqual({
       select: {
-        mode: "dropdown",
+        multiple: true,
+        mode: "list",
         options: [
           { value: "stars", label: "Sterren" },
           { value: "jungle", label: "Jungle" },
@@ -49,7 +50,7 @@ describe("editor schema", () => {
 
   it("names the actions after the theme's figures", () => {
     const jungle = createLocalize("nl", "jungle");
-    const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card" });
+    const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card", themes: ["jungle"] });
     const first = schema.find((item) => item.schema?.[0]?.name === "star_1");
     expect(first?.title).toBe("Actie bij het 1e dier");
   });
