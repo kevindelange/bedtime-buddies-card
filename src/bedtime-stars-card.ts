@@ -1,7 +1,6 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
 import { describeAction } from "./actions/perform-action";
-import { runAction } from "./actions/run-action";
-import { completeDelay, transitionSeconds } from "./actions/transition";
+import { runStarActions, type FailedAction } from "./actions/star-actions";
 import { chevronIcon, miniStars } from "./art/icons";
 import { sharedAudioEngine } from "./audio/engine";
 import type { ResolvedConfig } from "./config/types";
@@ -10,7 +9,7 @@ import { BedtimeStarsGame, GAME_TAG } from "./game/game-screen";
 import { vibrate } from "./game/haptics";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "./localize/localize";
 import { cardStyles } from "./styles/card-styles";
-import type { ActionConfig, HomeAssistant } from "./types/ha";
+import type { HomeAssistant } from "./types/ha";
 import { defineOnce } from "./utils/define";
 import { warn } from "./utils/log";
 import "./editor/bedtime-stars-card-editor";
@@ -25,6 +24,11 @@ const DOTS = [
   { left: "74%", top: "28%", delay: "-2.4s" },
   { left: "86%", top: "66%", delay: "-0.6s" },
 ];
+
+const failureLabel = (localize: LocalizeFunc, { slot }: FailedAction): string =>
+  slot.kind === "star"
+    ? localize("game.warning_star", { n: slot.order })
+    : localize("game.warning_complete");
 
 export class BedtimeStarsCard extends LitElement {
   static override styles = cardStyles;
@@ -86,48 +90,20 @@ export class BedtimeStarsCard extends LitElement {
       audio?.unlock();
       game.audio = audio;
     }
-    // When each star's action will have finished changing things: after its transition.
-    const ends: Promise<number>[] = [];
-    game.onStar = (order, complete) => {
-      const action = config.starActions[order - 1];
-      ends.push(
-        this.run(action, localize("game.warning_star", { n: order }), game).then(
-          () => Date.now() + transitionSeconds(action) * 1000,
-        ),
-      );
-      if (complete) {
-        void Promise.all(ends).then((done) => {
-          // A light told twice in a row may skip the first command, so on_complete waits until
-          // the last transition is over. The timer outlives the game screen on purpose: closing
-          // it early must not skip on_complete.
-          window.setTimeout(() => {
-            void this.run(config.onComplete, localize("game.warning_complete"), game);
-          }, completeDelay(done, Date.now()));
-        });
-      }
-    };
-    game.vibrate = () => {
-      vibrate(this.hass);
-    };
-    game.onClose = () => {
+    game.addEventListener("star-lit", ({ detail }) => {
+      if (config.vibration) vibrate(this.hass);
+      void runStarActions(config, detail, this.hass, (failure) => {
+        const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
+        warn(`${label} failed:`, failure.error);
+        game.addFailure(label, failure.error);
+      });
+    });
+    game.addEventListener("game-closed", () => {
       if (this.game === game) this.game = undefined;
       this.renderRoot.querySelector("button")?.focus({ preventScroll: true });
-    };
+    });
     this.game = game;
     document.body.append(game);
-  }
-
-  private async run(
-    action: ActionConfig | undefined,
-    label: string,
-    game: BedtimeStarsGame,
-  ): Promise<void> {
-    const result = await runAction(action, this.hass);
-    if (!result.ok && action) {
-      const what = describeAction(action);
-      warn(`${label} (${what}) failed:`, result.error);
-      game.addFailure(`${label} (${what})`, result.error);
-    }
   }
 
   protected override render(): TemplateResult | null {

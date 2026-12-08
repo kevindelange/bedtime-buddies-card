@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BedtimeStarsGame, GAME_TAG } from "./game-screen";
+import { BedtimeStarsGame, GAME_TAG, type StarLitDetail } from "./game-screen";
 import { TIMELINE } from "./timeline";
 import { validateConfig } from "../config/validate";
 import { createLocalize } from "../localize/localize";
@@ -44,20 +44,20 @@ describe("game screen", () => {
     expect(game.shadowRoot?.querySelectorAll(".is-off")).toHaveLength(3);
   });
 
-  it("rings, runs the star handler in lighting order and finishes once", async () => {
+  it("rings, fires star-lit in lighting order and finishes once", async () => {
     const { audio, engine } = fakeAudio();
     const game = createGame();
     game.audio = engine;
-    const onStar = vi.fn();
-    game.onStar = onStar;
+    const lit: StarLitDetail[] = [];
+    game.addEventListener("star-lit", ({ detail }) => lit.push(detail));
     game.lightStar(2);
     game.lightStar(2);
     game.lightStar(0);
     game.lightStar(1);
-    expect(onStar.mock.calls).toEqual([
-      [1, false],
-      [2, false],
-      [3, true],
+    expect(lit).toEqual([
+      { order: 1, complete: false },
+      { order: 2, complete: false },
+      { order: 3, complete: true },
     ]);
     expect(audio.starBell.mock.calls).toEqual([[1], [2], [3]]);
     await game.updateComplete;
@@ -132,27 +132,6 @@ describe("game screen", () => {
     expect(bells.audio.lullaby).not.toHaveBeenCalled();
   });
 
-  it("vibrates only when enabled", () => {
-    const vibrate = vi.fn(() => true);
-    Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });
-    createGame().lightStar(0);
-    expect(vibrate).toHaveBeenCalledWith(35);
-    vibrate.mockClear();
-    createGame({ vibration: false }).lightStar(0);
-    expect(vibrate).not.toHaveBeenCalled();
-  });
-
-  it("keeps playing when the star handler throws", () => {
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    const game = createGame();
-    game.onStar = () => {
-      throw new Error("boom");
-    };
-    expect(() => {
-      game.lightStar(0);
-    }).not.toThrow();
-  });
-
   it("stays open as a modal dialog when the browser asks it to close", async () => {
     const game = createGame();
     await game.updateComplete;
@@ -181,7 +160,7 @@ describe("game screen", () => {
     const onClose = vi.fn();
     const game = createGame({ auto_close: 1 });
     game.audio = engine;
-    game.onClose = onClose;
+    game.addEventListener("game-closed", onClose);
     await game.updateComplete;
     [0, 1, 2].forEach((i) => {
       game.lightStar(i);

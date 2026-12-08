@@ -118,6 +118,19 @@ describe("bedtime-stars-card", () => {
     expect(callService.mock.calls[2]?.[2]).toEqual({ brightness_pct: 1, transition: 300 });
   });
 
+  it("vibrates for every star, only when enabled", async () => {
+    const vibrate = vi.fn(() => true);
+    Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });
+    const on = await openGame(createCard().card);
+    on.lightStar(0);
+    expect(vibrate).toHaveBeenCalledWith(35);
+    on.close();
+    vibrate.mockClear();
+    const off = await openGame(createCard({ vibration: false }).card);
+    off.lightStar(0);
+    expect(vibrate).not.toHaveBeenCalled();
+  });
+
   it("warns parents when an action fails, without stopping the game", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const { card, callService } = createCard({

@@ -12,11 +12,9 @@ import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
 import { gameStyles } from "../styles/game-styles";
 import { defineOnce } from "../utils/define";
-import { warn } from "../utils/log";
 import { renderControls, type Failure } from "./controls";
 import { EndingController } from "./ending-controller";
 import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./game-state";
-import { vibrate } from "./haptics";
 import { HitTester, type TouchPhase } from "./hit-test";
 import { MissController } from "./miss-controller";
 import { ModalController } from "./modal-controller";
@@ -24,7 +22,19 @@ import { svgPoint } from "./svg-point";
 
 export const GAME_TAG = "bedtime-stars-game";
 
-/** Lives on `document.body`. A new element every time, so the game always starts over. */
+export interface StarLitDetail {
+  /** 1-based: the n-th star that was switched on. */
+  order: number;
+  /** True once: for the last star. */
+  complete: boolean;
+}
+
+/**
+ * Lives on `document.body`. A new element every time, so the game always starts over.
+ *
+ * @fires star-lit - A star was switched on.
+ * @fires game-closed - Closed with the close button or by `auto_close`, and removed.
+ */
 export class BedtimeStarsGame extends LitElement {
   static override styles = gameStyles;
 
@@ -37,13 +47,6 @@ export class BedtimeStarsGame extends LitElement {
   config!: ResolvedConfig;
   localize!: LocalizeFunc;
   audio: AudioEngine | undefined;
-  /** `order`: 1, 2 or 3. */
-  onStar: ((order: number, complete: boolean) => void) | undefined;
-  onClose: (() => void) | undefined;
-  /** Set by the card, which knows whether it runs in the Companion app. */
-  vibrate: () => void = () => {
-    vibrate(undefined);
-  };
 
   private _state = INITIAL_STATE;
   private _failures: readonly Failure[] = [];
@@ -68,7 +71,7 @@ export class BedtimeStarsGame extends LitElement {
     if (this.modal.released) return;
     this.modal.release();
     this.remove();
-    this.onClose?.();
+    this.dispatchEvent(new Event("game-closed"));
   }
 
   /** Public for tests and keyboard users. */
@@ -78,12 +81,12 @@ export class BedtimeStarsGame extends LitElement {
     if (!result) return;
     this._state = result.state;
     if (this.config.sound) this.audio?.starBell(result.order);
-    if (this.config.vibration) this.vibrate();
-    try {
-      this.onStar?.(result.order, result.complete);
-    } catch (error) {
-      warn("Star handler failed:", error);
-    }
+    // A listener that throws is reported by the browser, but does not stop the game.
+    this.dispatchEvent(
+      new CustomEvent<StarLitDetail>("star-lit", {
+        detail: { order: result.order, complete: result.complete },
+      }),
+    );
     if (result.complete) {
       this.ending.start({
         autoCloseMinutes: this.config.autoCloseMinutes,
@@ -177,5 +180,9 @@ defineOnce(GAME_TAG, BedtimeStarsGame);
 declare global {
   interface HTMLElementTagNameMap {
     "bedtime-stars-game": BedtimeStarsGame;
+  }
+  interface HTMLElementEventMap {
+    "star-lit": CustomEvent<StarLitDetail>;
+    "game-closed": Event;
   }
 }

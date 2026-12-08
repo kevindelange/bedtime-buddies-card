@@ -33,8 +33,9 @@
         game.config = config;
         game.localize = createLocalize(language);
         game.audio = audio;
-        game.onStar = (order, complete) => console.info(`Star ${order}${complete ? ", all on" : ""}`);
-        game.onClose = () => {
+        game.addEventListener("star-lit", ({ detail }) =>
+          console.info(`Star ${detail.order}${detail.complete ? ", all on" : ""}`));
+        game.addEventListener("game-closed", () => {
           // Wait for the history guard to step back before the next game pushes its entries.
           const again = () => {
             window.removeEventListener("popstate", again);
@@ -43,7 +44,7 @@
           };
           const timer = setTimeout(again, 500);
           window.addEventListener("popstate", again);
-        };
+        });
         document.body.append(game);
       };
       start();
