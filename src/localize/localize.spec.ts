@@ -19,14 +19,18 @@ describe("localize", () => {
     expect(resolveLanguage("nl-BE")).toBe("nl");
     expect(resolveLanguage("NL_nl")).toBe("nl");
     expect(resolveLanguage("en-GB")).toBe("en");
-    expect(resolveLanguage("de")).toBe("en");
+    expect(resolveLanguage("ja")).toBe("en");
+    expect(resolveLanguage("de-CH")).toBe("de");
+    expect(resolveLanguage("fr-BE")).toBe("fr");
+    expect(resolveLanguage("es-419")).toBe("es");
+    expect(resolveLanguage("it")).toBe("it");
     expect(resolveLanguage("constructor")).toBe("en");
     expect(resolveLanguage(undefined)).toBe("en");
   });
 
   it("translates to Dutch and falls back to English", () => {
     expect(createLocalize("nl")("card.title")).toBe("Slaapsterretjes");
-    expect(createLocalize("fr")("card.title")).toBe("Bedtime stars");
+    expect(createLocalize("ja")("card.title")).toBe("Bedtime stars");
   });
 
   it("returns the key for unknown keys", () => {
@@ -45,6 +49,18 @@ describe("localize", () => {
     expect(endTexts(createLocalize("nl"), { ...none, childName: undefined }).text).toBe(
       "Slaap lekker",
     );
+  });
+
+  it.each([
+    ["de", "Schlaf gut, Mila", "Schlaf gut"],
+    ["fr", "Dors bien, Mila", "Dors bien"],
+    ["es", "Dulces sueños, Mila", "Dulces sueños"],
+    ["it", "Sogni d'oro, Mila", "Sogni d'oro"],
+  ])("says good night in %s, with and without a name", (language, named, unnamed) => {
+    const none = { goodnightText: undefined, goodnightSubtext: undefined };
+    const localize = createLocalize(language);
+    expect(endTexts(localize, { ...none, childName: "Mila" }).text).toBe(named);
+    expect(endTexts(localize, { ...none, childName: undefined }).text).toBe(unnamed);
   });
 
   it("uses custom end texts, with the name filled in", () => {

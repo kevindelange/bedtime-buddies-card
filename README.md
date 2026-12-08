@@ -38,7 +38,8 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
   browsers.
 - **Only a parent closes it.** It closes with the button at the top right. The back button
   and Escape do nothing while it is open.
-- **Visual editor**, in English and Dutch (follows your Home Assistant language).
+- **Six languages**: English, Dutch, German, French, Spanish and Italian, following your Home
+  Assistant language. The visual editor is translated too.
 - **Reduced motion.** With reduced motion turned on in your phone's settings, the stars fade in
   instead of bouncing.
 
@@ -178,7 +179,8 @@ on_complete:
 | `star_actions`      |                                   | Up to 3 actions, in the order the stars wake up. Use `null` to skip one.            |
 | `on_complete`       |                                   | Runs after the action of the last star, once its transitions are over.              |
 
-Texts you do not set follow your Home Assistant language (English or Dutch).
+Texts you do not set follow your Home Assistant language (English, Dutch, German, French, Spanish
+or Italian; other languages get English).
 
 Actions use `perform-action`, the same format as the actions in Home Assistant's own cards.
 `confirmation` is ignored, because a child cannot confirm anything.

@@ -1,0 +1,44 @@
+{
+  "card": {
+    "name": "Bedtime Stars Card",
+    "description": "Un rituale della nanna per bambini piccoli: il tuo bimbo sveglia tre stelle che vegliano sulla notte, e ogni stella può avviare un'azione.",
+    "title": "Stelline della nanna",
+    "subtitle": "Facciamo brillare le stelle",
+    "open": "Apri le stelline della nanna"
+  },
+  "game": {
+    "dialog": "Stelline della nanna",
+    "close": "Chiudi",
+    "goodnight_name": "Sogni d'oro, {name}",
+    "watching": "Le stelle vegliano su di te",
+    "warning_button": "Alcune azioni non sono riuscite",
+    "warning_title": "Non tutte le azioni hanno funzionato",
+    "warning_text": "Il tuo bimbo non si è accorto di nulla. I dettagli sono nella console del browser.",
+    "warning_star": "Stella {n}",
+    "warning_complete": "Quando tutte le stelle brillano"
+  },
+  "editor": {
+    "title": "Titolo",
+    "subtitle": "Sottotitolo",
+    "card_texts": "Scheda della plancia",
+    "goodnight": "Testo della buonanotte",
+    "child_name": "Nome del bambino o della bambina",
+    "line_1": "Riga 1",
+    "line_2": "Riga 2",
+    "goodnight_helper": "{name} viene sostituito dal nome del tuo bimbo. Lascia vuota una riga per toglierla.",
+    "sound": "Suono",
+    "lullaby": "Ninna nanna alla fine",
+    "lullaby_helper": "Suona solo se il suono è attivo.",
+    "vibration": "Vibrazione",
+    "vibration_helper": "Funziona nell'app Home Assistant (Android e iPhone) e nei browser su Android.",
+    "auto_close": "Chiudi automaticamente dopo (minuti)",
+    "auto_close_helper": "Con 0 lo schermo resta aperto finché un genitore non lo chiude.",
+    "feedback": "Suono e vibrazione",
+    "action": "Azione",
+    "star_1": "Azione alla 1ª stella",
+    "star_2": "Azione alla 2ª stella",
+    "star_3": "Azione alla 3ª stella",
+    "on_complete": "Quando tutte le stelle brillano",
+    "actions_helper": "Le stelle si possono accendere in qualsiasi ordine. La prima stella che si accende avvia la prima azione."
+  }
+}

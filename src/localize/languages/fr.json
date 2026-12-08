@@ -1,0 +1,44 @@
+{
+  "card": {
+    "name": "Bedtime Stars Card",
+    "description": "Un rituel du coucher pour les jeunes enfants : votre enfant réveille trois étoiles qui veillent sur la nuit, et chaque étoile peut lancer une action.",
+    "title": "Étoiles du dodo",
+    "subtitle": "Faisons briller les étoiles",
+    "open": "Ouvrir les étoiles du dodo"
+  },
+  "game": {
+    "dialog": "Étoiles du dodo",
+    "close": "Fermer",
+    "goodnight_name": "Dors bien, {name}",
+    "watching": "Les étoiles veillent sur toi",
+    "warning_button": "Certaines actions ont échoué",
+    "warning_title": "Toutes les actions n'ont pas fonctionné",
+    "warning_text": "Votre enfant n'a rien remarqué. Les détails se trouvent dans la console du navigateur.",
+    "warning_star": "Étoile {n}",
+    "warning_complete": "Quand toutes les étoiles brillent"
+  },
+  "editor": {
+    "title": "Titre",
+    "subtitle": "Sous-titre",
+    "card_texts": "Carte du tableau de bord",
+    "goodnight": "Texte de bonne nuit",
+    "child_name": "Prénom de l'enfant",
+    "line_1": "Ligne 1",
+    "line_2": "Ligne 2",
+    "goodnight_helper": "{name} est remplacé par le prénom de votre enfant. Laissez une ligne vide pour la masquer.",
+    "sound": "Son",
+    "lullaby": "Berceuse à la fin",
+    "lullaby_helper": "Ne joue que si le son est activé.",
+    "vibration": "Vibration",
+    "vibration_helper": "Fonctionne dans l'application Home Assistant (Android et iPhone) et dans les navigateurs sur Android.",
+    "auto_close": "Fermer automatiquement après (minutes)",
+    "auto_close_helper": "Avec 0, l'écran reste ouvert jusqu'à ce qu'un parent le ferme.",
+    "feedback": "Son et vibration",
+    "action": "Action",
+    "star_1": "Action à la 1re étoile",
+    "star_2": "Action à la 2e étoile",
+    "star_3": "Action à la 3e étoile",
+    "on_complete": "Quand toutes les étoiles brillent",
+    "actions_helper": "Les étoiles peuvent s'allumer dans n'importe quel ordre. La première étoile qui s'allume lance la première action."
+  }
+}
