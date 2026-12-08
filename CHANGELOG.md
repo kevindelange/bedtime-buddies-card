@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `on_complete` no longer cuts off the last star's action when both change the same light. It
+  now waits until the last `transition` of the star actions is over, plus a second, and still
+  runs when the screen was closed in the meantime.
+
 ## [1.0.0] - 2026-12-07
 
 First release.

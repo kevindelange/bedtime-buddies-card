@@ -27,6 +27,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   document.body.innerHTML = "";
   vi.restoreAllMocks();
 });
@@ -77,6 +78,7 @@ describe("bedtime-stars-card", () => {
   });
 
   it("runs the n-th action for the n-th star, then on_complete", async () => {
+    vi.useFakeTimers();
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
       star_actions: [action("light.turn_off"), null, action("light.turn_on")],
@@ -86,12 +88,34 @@ describe("bedtime-stars-card", () => {
     game.lightStar(2);
     game.lightStar(1);
     game.lightStar(0);
-    await flush();
-    expect(callService.mock.calls.map((c) => `${c[0]}.${c[1]}`)).toEqual([
-      "light.turn_off",
-      "light.turn_on",
-      "script.turn_on",
-    ]);
+    const names = () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(names()).toEqual(["light.turn_off", "light.turn_on"]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(names()).toEqual(["light.turn_off", "light.turn_on", "script.turn_on"]);
+  });
+
+  it("starts on_complete only once the last transition is over, even if the game closed", async () => {
+    vi.useFakeTimers();
+    const dim = (pct: number, transition: number) => ({
+      action: "perform-action",
+      perform_action: "light.turn_on",
+      data: { brightness_pct: pct, transition },
+    });
+    const { card, callService } = createCard({
+      star_actions: [null, dim(35, 20), dim(5, 4)],
+      on_complete: dim(1, 300),
+    });
+    const game = await openGame(card);
+    game.lightStar(0);
+    game.lightStar(1);
+    game.lightStar(2);
+    game.close();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(callService).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(callService).toHaveBeenCalledTimes(3);
+    expect(callService.mock.calls[2]?.[2]).toEqual({ brightness_pct: 1, transition: 300 });
   });
 
   it("warns parents when an action fails, without stopping the game", async () => {

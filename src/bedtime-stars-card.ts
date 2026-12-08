@@ -1,5 +1,6 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
 import { runAction, describeAction } from "./actions/run-action";
+import { completeDelay, transitionSeconds } from "./actions/transition";
 import { chevronIcon, miniStars } from "./art/icons";
 import { sharedAudioEngine } from "./audio/engine";
 import type { ResolvedConfig } from "./config/types";
@@ -83,14 +84,24 @@ export class BedtimeStarsCard extends LitElement {
       audio?.unlock();
       game.audio = audio;
     }
+    // When each star's action will have finished changing things: after its transition.
+    const ends: Promise<number>[] = [];
     game.onStar = (order, complete) => {
-      const run = this.run(
-        config.starActions[order - 1],
-        localize("game.warning_star", { n: order }),
-        game,
+      const action = config.starActions[order - 1];
+      ends.push(
+        this.run(action, localize("game.warning_star", { n: order }), game).then(
+          () => Date.now() + transitionSeconds(action) * 1000,
+        ),
       );
       if (complete) {
-        void run.then(() => this.run(config.onComplete, localize("game.warning_complete"), game));
+        void Promise.all(ends).then((done) => {
+          // A light told twice in a row may skip the first command, so on_complete waits until
+          // the last transition is over. The timer outlives the game screen on purpose: closing
+          // it early must not skip on_complete.
+          window.setTimeout(() => {
+            void this.run(config.onComplete, localize("game.warning_complete"), game);
+          }, completeDelay(done, Date.now()));
+        });
       }
     };
     game.vibrate = () => {

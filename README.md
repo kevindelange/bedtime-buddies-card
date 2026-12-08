@@ -98,6 +98,40 @@ on_complete:
 
 This only works for lights that support transitions.
 
+### Several steps on one light
+
+When all stars are on, the card waits until the last `transition` of the star actions is over,
+plus a second, before it runs `on_complete`. So a light can go to 5% first and then fade to 1%,
+without the second command cutting off the first.
+
+The card can only see a `transition` in the action itself. To be sure the steps follow each
+other, for example when a light has a default transition of its own, put them in one script and
+run that script as `on_complete`:
+
+```yaml
+alias: Night light fades to sleep
+sequence:
+  - action: light.turn_on
+    target:
+      entity_id: light.nightlight
+    data:
+      brightness_pct: 5
+      transition: 2
+  - delay:
+      seconds: 4
+  - action: light.turn_on
+    target:
+      entity_id: light.nightlight
+    data:
+      brightness_pct: 1
+      transition: 300
+mode: restart
+```
+
+Home Assistant runs a script to the end, even when the phone locks. In a star action, run a
+script as `script.night_light_fades` rather than with `script.turn_on`: then the card waits until
+the script is done before it runs `on_complete`.
+
 ### YAML
 
 ```yaml
@@ -142,7 +176,7 @@ on_complete:
 | `vibration`         | `true`                            | A short vibration per star.                                                         |
 | `auto_close`        | `0`                               | Minutes after the last star before the screen closes by itself. `0` keeps it open.  |
 | `star_actions`      |                                   | Up to 3 actions, in the order the stars wake up. Use `null` to skip one.            |
-| `on_complete`       |                                   | Runs after the action of the last star.                                             |
+| `on_complete`       |                                   | Runs after the action of the last star, once its transitions are over.              |
 
 Texts you do not set follow your Home Assistant language (English or Dutch).
 
