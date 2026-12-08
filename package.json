@@ -1,6 +1,6 @@
 {
   "name": "bedtime-stars-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A bedtime ritual for young children on your Home Assistant dashboard: wake up three stars, and each one can run an action.",
   "type": "module",

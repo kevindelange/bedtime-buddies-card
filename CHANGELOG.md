@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-08
+
 ### Fixed
 
 - `on_complete` no longer cuts off the last star's action when both change the same light. It
@@ -40,5 +42,6 @@ First release.
 - English and Dutch, following the Home Assistant language.
 - Reduced motion support: stars fade in instead of bouncing.
 
-[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kevindelange/bedtime-stars-card/releases/tag/v1.0.0
