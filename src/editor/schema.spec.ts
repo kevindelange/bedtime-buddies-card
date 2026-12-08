@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildSchema } from "./bedtime-stars-card-editor";
 import { createLocalize } from "../localize/localize";
+import { buildSchema, fieldHelper, fieldLabel } from "./schema";
 
-const t = (key: string) => createLocalize("nl")(key);
+const t = createLocalize("nl");
 
 describe("editor schema", () => {
   it("puts every action in its own collapsible panel, showing what is set", () => {
@@ -35,5 +35,12 @@ describe("editor schema", () => {
   it("starts with every panel collapsed, so the editor fits in Home Assistant's dialog", () => {
     const schema = buildSchema(t, { type: "custom:bedtime-stars-card" });
     expect(schema.every((item) => item.type === "expandable" && !item.expanded)).toBe(true);
+  });
+
+  it("labels fields in the card's own language, and explains the actions once", () => {
+    expect(fieldLabel(t, { name: "goodnight_text" })).toBe("Regel 1");
+    expect(fieldLabel(t, { name: "unknown" })).toBe("unknown");
+    expect(fieldHelper(t, { name: "star_1" })).toBeDefined();
+    expect(fieldHelper(t, { name: "star_2" })).toBeUndefined();
   });
 });
