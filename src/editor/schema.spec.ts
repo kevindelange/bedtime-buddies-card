@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { createLocalize } from "../localize/localize";
 import { buildSchema, fieldHelper, fieldLabel } from "./schema";
 

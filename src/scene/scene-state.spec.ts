@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
   INITIAL_STATE,
   isComplete,
@@ -6,8 +7,8 @@ import {
   litCount,
   litStars,
   reached,
-  windowOpacity,
   type SceneState,
+  windowOpacity,
 } from "./scene-state";
 
 /** Lights stars in turn and keeps the results; a null result leaves the state as it was. */

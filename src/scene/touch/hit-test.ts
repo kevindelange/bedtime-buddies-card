@@ -1,4 +1,4 @@
-import { STAR_POSITIONS, VIEWBOX, type Point } from "../../art/layout";
+import { type Point, STAR_POSITIONS, VIEWBOX } from "../../art/layout";
 
 /** Generous on purpose: a star is about 55 units wide. */
 export const HIT_RADIUS = 84;

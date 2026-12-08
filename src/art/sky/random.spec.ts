@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+
+import { starPoints } from "../stars/stars";
 import { mulberry32 } from "./random";
 import { skyData } from "./sky";
-import { starPoints } from "../stars/stars";
 
 describe("mulberry32", () => {
   it("is deterministic and stays in [0, 1)", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { asRecord, isRecord } from "./record";
 
 describe("isRecord", () => {

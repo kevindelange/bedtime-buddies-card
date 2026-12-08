@@ -1,8 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BedtimeStarsCard } from "./bedtime-stars-card";
 import "../main";
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import type { BedtimeStarsScene } from "../scene/scene";
 import type { HomeAssistant } from "../types/ha";
+import { BedtimeStarsCard } from "./bedtime-stars-card";
 
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 

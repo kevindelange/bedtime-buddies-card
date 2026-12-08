@@ -1,14 +1,14 @@
+import { warn } from "../utils/log";
 import {
   BELL_ATTACK,
   BELL_PARTIALS,
   CHAIN,
   LULLABY_BELL,
   LULLABY_PAD,
+  lullabySchedule,
   STAR_BELL,
   STAR_BELLS,
-  lullabySchedule,
 } from "./music";
-import { warn } from "../utils/log";
 
 const SILENCE = 0.0001;
 

@@ -1,5 +1,6 @@
 import { html, type TemplateResult } from "lit";
 import { when } from "lit/directives/when.js";
+
 import { closeIcon, warningIcon } from "../../art/icons";
 import type { LocalizeFunc } from "../../localize/localize";
 

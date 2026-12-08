@@ -1,5 +1,6 @@
-import { CARD_TAG } from "./card/bedtime-stars-card";
 import "./editor/bedtime-stars-card-editor";
+
+import { CARD_TAG } from "./card/bedtime-stars-card";
 import { createLocalize } from "./localize/localize";
 
 declare const __CARD_VERSION__: string;

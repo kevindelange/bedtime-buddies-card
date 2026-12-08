@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { validateConfig } from "./validate";
 
 const base = { type: "custom:bedtime-stars-card" };

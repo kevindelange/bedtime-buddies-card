@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { configToFormData, formDataToConfig } from "./form-data";
 
 const action = { action: "perform-action" as const, perform_action: "light.turn_on" };

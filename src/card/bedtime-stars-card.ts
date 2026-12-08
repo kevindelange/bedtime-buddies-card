@@ -1,18 +1,19 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
+
 import { describeAction } from "../actions/perform-action";
-import { runStarActions, type FailedAction } from "../actions/star-actions";
+import { type FailedAction, runStarActions } from "../actions/star-actions";
 import { cardDots } from "../art/card/card";
 import { chevronIcon, miniStars } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
-import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
-import { vibrate } from "./haptics";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
-import { cardStyles } from "./bedtime-stars-card.styles";
+import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
+import { cardStyles } from "./bedtime-stars-card.styles";
+import { vibrate } from "./haptics";
 
 export const CARD_TAG = "bedtime-stars-card";
 

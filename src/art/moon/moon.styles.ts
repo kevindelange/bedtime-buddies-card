@@ -1,4 +1,5 @@
 import { css } from "lit";
+
 import { TIMELINE } from "../../scene/ending/timeline";
 
 export const moonStyles = css`

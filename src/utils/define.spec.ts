@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { defineOnce } from "./define";
 
 describe("defineOnce", () => {

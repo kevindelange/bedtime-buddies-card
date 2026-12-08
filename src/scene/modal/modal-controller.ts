@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveElement } from "lit";
+
 import { HistoryGuard } from "./history-guard";
 
 /** Scrolling, zooming, double-tap and the context menu. */

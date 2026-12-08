@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { HistoryGuard } from "./history-guard";
 
 const popstate = (state: unknown = window.history.state): void => {

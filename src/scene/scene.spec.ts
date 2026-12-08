@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BedtimeStarsScene, SCENE_TAG, type StarLitDetail } from "./scene";
-import { TIMELINE } from "./ending/timeline";
+
+import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
 import { createLocalize } from "../localize/localize";
-import type { AudioEngine } from "../audio/engine";
+import { TIMELINE } from "./ending/timeline";
+import { BedtimeStarsScene, SCENE_TAG, type StarLitDetail } from "./scene";
 
 const createScene = (raw: Record<string, unknown> = {}): BedtimeStarsScene => {
   const scene = document.createElement(SCENE_TAG);

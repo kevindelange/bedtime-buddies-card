@@ -1,8 +1,9 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
+
 import { STAR_POSITIONS } from "../layout";
-import { awakeFace, sleepingFace } from "./faces";
 import { sparklePath } from "../sky/sky";
+import { awakeFace, sleepingFace } from "./faces";
 
 export const starPoints = (outer = 46, inner = 23): string =>
   Array.from({ length: 10 }, (_, i) => {

@@ -1,9 +1,10 @@
 import { css, html, LitElement, type TemplateResult } from "lit";
+
 import type { BedtimeStarsCardConfig } from "../config/types";
 import { createLocalize, defaultEndTexts, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
-import { configToFormData, formDataToConfig, type EditorFormData } from "./form-data";
+import { configToFormData, type EditorFormData, formDataToConfig } from "./form-data";
 import { buildSchema, fieldHelper, fieldLabel, type SchemaItem } from "./schema";
 
 export const EDITOR_TAG = "bedtime-stars-card-editor";

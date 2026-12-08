@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { runAction } from "./run-action";
+
 import type { ActionConfig, HomeAssistant } from "../types/ha";
+import { runAction } from "./run-action";
 
 const fakeHass = (impl?: HomeAssistant["callService"]) => {
   const callService = vi.fn<HomeAssistant["callService"]>(impl ?? (() => Promise.resolve()));

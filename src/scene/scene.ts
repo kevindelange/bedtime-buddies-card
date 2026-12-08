@@ -1,6 +1,7 @@
 import { html, LitElement, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
+
 import { renderGoodnight } from "../art/goodnight/goodnight";
 import { goodnightStyles } from "../art/goodnight/goodnight.styles";
 import { renderHills } from "../art/hills/hills";
@@ -16,14 +17,14 @@ import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
 import { defineOnce } from "../utils/define";
-import { renderControls, type Failure } from "./controls/controls";
+import { type Failure, renderControls } from "./controls/controls";
 import { controlsStyles } from "./controls/controls.styles";
 import { EndingController } from "./ending/ending-controller";
+import { ModalController } from "./modal/modal-controller";
+import { sceneStyles } from "./scene.styles";
 import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./scene-state";
 import { HitTester, type TouchPhase } from "./touch/hit-test";
 import { MissController } from "./touch/miss-controller";
-import { sceneStyles } from "./scene.styles";
-import { ModalController } from "./modal/modal-controller";
 import { svgPoint } from "./touch/svg-point";
 
 export const SCENE_TAG = "bedtime-stars-scene";

@@ -1,6 +1,6 @@
+import { actionName, isPerformAction, parseActionName } from "../actions/perform-action";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
-import { actionName, isPerformAction, parseActionName } from "../actions/perform-action";
 import { DEFAULTS, KNOWN_KEYS, STAR_COUNT, SUPPORTED_ACTIONS } from "./defaults";
 import type { ResolvedConfig } from "./types";
 

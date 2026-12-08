@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { VIBRATE_MS, vibrate } from "./haptics";
+
 import type { HomeAssistant } from "../types/ha";
+import { vibrate, VIBRATE_MS } from "./haptics";
 
 const hass = (external: boolean): HomeAssistant => ({
   ...(external ? { auth: { external: {} } } : {}),

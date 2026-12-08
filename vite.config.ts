@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
+
+import { minifyTemplateLiterals } from "rollup-plugin-minify-template-literals";
 import type { PluginOption } from "vite";
 import { defineConfig } from "vitest/config";
-import { minifyTemplateLiterals } from "rollup-plugin-minify-template-literals";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
   version: string;

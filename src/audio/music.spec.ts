@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+
 import {
   BELL_PARTIALS,
   LULLABY_BEAT,
+  lullabySchedule,
   NOTE,
   STAR_BELLS,
-  lullabySchedule,
 } from "./music";
 
 describe("music data", () => {

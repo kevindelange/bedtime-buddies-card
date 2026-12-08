@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import en from "./languages/en.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
 

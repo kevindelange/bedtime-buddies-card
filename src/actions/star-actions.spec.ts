@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import type { ActionConfig, HomeAssistant } from "../types/ha";
 import { runStarActions } from "./star-actions";
 
