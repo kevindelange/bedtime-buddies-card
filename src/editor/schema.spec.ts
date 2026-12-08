@@ -43,6 +43,7 @@ describe("editor schema", () => {
         options: [
           { value: "stars", label: "Sterren" },
           { value: "jungle", label: "Jungle" },
+          { value: "mountains", label: "Bergen" },
         ],
       },
     });

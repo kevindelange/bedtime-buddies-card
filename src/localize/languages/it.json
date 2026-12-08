@@ -23,6 +23,7 @@
     "themes_helper": "Con più di uno, ne scegli uno ogni volta che si apre lo schermo.",
     "theme_stars": "Stelle",
     "theme_jungle": "Giungla",
+    "theme_mountains": "Montagne",
     "title": "Titolo",
     "subtitle": "Sottotitolo",
     "card_texts": "Scheda della plancia",
@@ -56,6 +57,26 @@
       "scene": {
         "dialog": "Giungla della nanna",
         "watching": "Le lucciole vegliano su di te",
+        "warning_star": "Animale {n}",
+        "warning_complete": "Quando tutti gli animali dormono"
+      },
+      "editor": {
+        "star_1": "Azione al 1º animale",
+        "star_2": "Azione al 2º animale",
+        "star_3": "Azione al 3º animale",
+        "on_complete": "Quando tutti gli animali dormono",
+        "actions_helper": "Gli animali si possono mettere a nanna in qualsiasi ordine. Il primo animale che si addormenta avvia la prima azione."
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Montagne della nanna",
+        "subtitle": "Rimbocchiamo le coperte agli animali",
+        "open": "Apri le montagne della nanna"
+      },
+      "scene": {
+        "dialog": "Montagne della nanna",
+        "watching": "L'aurora boreale veglia su di te",
         "warning_star": "Animale {n}",
         "warning_complete": "Quando tutti gli animali dormono"
       },

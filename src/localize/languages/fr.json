@@ -23,6 +23,7 @@
     "themes_helper": "Avec plusieurs thèmes, vous en choisissez un à chaque ouverture.",
     "theme_stars": "Étoiles",
     "theme_jungle": "Jungle",
+    "theme_mountains": "Montagnes",
     "title": "Titre",
     "subtitle": "Sous-titre",
     "card_texts": "Carte du tableau de bord",
@@ -56,6 +57,26 @@
       "scene": {
         "dialog": "Jungle du dodo",
         "watching": "Les lucioles veillent sur toi",
+        "warning_star": "Animal {n}",
+        "warning_complete": "Quand tous les animaux dorment"
+      },
+      "editor": {
+        "star_1": "Action au 1er animal",
+        "star_2": "Action au 2e animal",
+        "star_3": "Action au 3e animal",
+        "on_complete": "Quand tous les animaux dorment",
+        "actions_helper": "Les animaux peuvent être bordés dans n'importe quel ordre. Le premier animal qui s'endort lance la première action."
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Montagnes du dodo",
+        "subtitle": "Bordons les animaux ensemble",
+        "open": "Ouvrir les montagnes du dodo"
+      },
+      "scene": {
+        "dialog": "Montagnes du dodo",
+        "watching": "Les aurores boréales veillent sur toi",
         "warning_star": "Animal {n}",
         "warning_complete": "Quand tous les animaux dorment"
       },

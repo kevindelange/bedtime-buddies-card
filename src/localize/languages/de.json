@@ -23,6 +23,7 @@
     "themes_helper": "Bei mehr als einem wählst du beim Öffnen jedes Mal eins aus.",
     "theme_stars": "Sterne",
     "theme_jungle": "Dschungel",
+    "theme_mountains": "Berge",
     "title": "Titel",
     "subtitle": "Untertitel",
     "card_texts": "Dashboard-Karte",
@@ -56,6 +57,26 @@
       "scene": {
         "dialog": "Gute-Nacht-Dschungel",
         "watching": "Die Glühwürmchen passen auf dich auf",
+        "warning_star": "Tier {n}",
+        "warning_complete": "Wenn alle Tiere schlafen"
+      },
+      "editor": {
+        "star_1": "Aktion beim 1. Tier",
+        "star_2": "Aktion beim 2. Tier",
+        "star_3": "Aktion beim 3. Tier",
+        "on_complete": "Wenn alle Tiere schlafen",
+        "actions_helper": "Die Tiere können in beliebiger Reihenfolge zugedeckt werden. Das erste Tier, das einschläft, startet die erste Aktion."
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Gute-Nacht-Berge",
+        "subtitle": "Gemeinsam die Tiere zudecken",
+        "open": "Gute-Nacht-Berge öffnen"
+      },
+      "scene": {
+        "dialog": "Gute-Nacht-Berge",
+        "watching": "Das Nordlicht passt auf dich auf",
         "warning_star": "Tier {n}",
         "warning_complete": "Wenn alle Tiere schlafen"
       },
