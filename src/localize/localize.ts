@@ -1,22 +1,26 @@
 import type { HomeAssistant } from "../types/ha";
 import { isRecord } from "../utils/record";
 import en from "./languages/en.json";
-import nl from "./languages/nl.json";
 
-type Strings = typeof en;
+/**
+ * Every file in languages/, named by language tag ("de.json", "pt-BR.json"): a new language
+ * needs no code. Missing keys fall back to English.
+ */
+const LANGUAGES: Readonly<Record<string, unknown>> = Object.fromEntries(
+  Object.entries(import.meta.glob("./languages/*.json", { eager: true, import: "default" })).map(
+    ([path, strings]) => [path.slice(path.lastIndexOf("/") + 1, -".json".length).toLowerCase(), strings],
+  ),
+);
 
-const LANGUAGES: Record<string, Strings> = { en, nl };
-
-export type Language = "en" | "nl";
-
-/** Accepts tags such as "nl" and "en-GB". */
-export const resolveLanguage = (tag: string | undefined | null): Language => {
-  const base = (tag ?? "").toLowerCase().split(/[-_]/)[0];
-  return base === "nl" ? "nl" : "en";
+/** Accepts tags such as "nl", "en-GB" and "pt_BR": the full tag first, then the base language. */
+export const resolveLanguage = (tag: string | undefined | null): string => {
+  const full = (tag ?? "").toLowerCase().replace("_", "-");
+  const base = full.split("-")[0] ?? "";
+  return [full, base].find((candidate) => Object.hasOwn(LANGUAGES, candidate)) ?? "en";
 };
 
 /** "game.close" → strings.game.close */
-const lookup = (strings: Strings, key: string): string | undefined => {
+const lookup = (strings: unknown, key: string): string | undefined => {
   const value = key
     .split(".")
     .reduce<unknown>((node, part) => (isRecord(node) ? node[part] : undefined), strings);
@@ -27,7 +31,7 @@ export type LocalizeFunc = (key: string, vars?: Record<string, string | number>)
 
 /** Missing keys fall back to English, then to the key itself. */
 export const createLocalize = (language: string | undefined | null): LocalizeFunc => {
-  const strings = LANGUAGES[resolveLanguage(language)] ?? en;
+  const strings = LANGUAGES[resolveLanguage(language)];
   return (key, vars) => {
     const text = lookup(strings, key) ?? lookup(en, key) ?? key;
     if (!vars) return text;

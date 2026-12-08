@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import en from "./languages/en.json";
-import nl from "./languages/nl.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
+
+const languages = import.meta.glob<object>("./languages/*.json", {
+  eager: true,
+  import: "default",
+});
 
 const keys = (obj: object, prefix = ""): string[] =>
   Object.entries(obj).flatMap(([key, value]) =>
@@ -13,8 +17,10 @@ describe("localize", () => {
   it("resolves languages from Home Assistant tags", () => {
     expect(resolveLanguage("nl")).toBe("nl");
     expect(resolveLanguage("nl-BE")).toBe("nl");
+    expect(resolveLanguage("NL_nl")).toBe("nl");
     expect(resolveLanguage("en-GB")).toBe("en");
     expect(resolveLanguage("de")).toBe("en");
+    expect(resolveLanguage("constructor")).toBe("en");
     expect(resolveLanguage(undefined)).toBe("en");
   });
 
@@ -62,8 +68,8 @@ describe("localize", () => {
     expect(createLocalize("en")("game.warning_star", {})).toBe("Star {n}");
   });
 
-  it("has the same keys in every language", () => {
-    expect(keys(nl).sort()).toEqual(keys(en).sort());
+  it.each(Object.entries(languages))("%s has the same keys as English", (_, strings) => {
+    expect(keys(strings).sort()).toEqual(keys(en).sort());
   });
 });
 
