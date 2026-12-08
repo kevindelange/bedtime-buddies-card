@@ -1,31 +1,6 @@
 import { css } from "lit";
 
 export const frontStyles = css`
-  /* The leaves reach past the viewBox, to the edges of the screen. */
-  .fg {
-    overflow: visible;
-  }
-
-  .sway {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: sway 7s ease-in-out infinite alternate;
-  }
-  .sway.top {
-    transform-origin: 50% 0%;
-  }
-  .sway.late {
-    animation-delay: -3.5s;
-  }
-  @keyframes sway {
-    from {
-      transform: rotate(-2deg);
-    }
-    to {
-      transform: rotate(2deg);
-    }
-  }
-
   .firefly {
     opacity: 0;
     transition: opacity 1.4s ease var(--delay);
@@ -60,7 +35,6 @@ export const frontStyles = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sway,
     .drift {
       animation: none;
     }

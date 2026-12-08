@@ -7,6 +7,8 @@ import { ANIMAL_POSITIONS, renderAnimal } from "./animals/animal";
 import { animalStyles } from "./animals/animal.styles";
 import { renderBackdrop } from "./backdrop/backdrop";
 import { backdropStyles } from "./backdrop/backdrop.styles";
+import { corners } from "./corners/corners";
+import { cornerStyles } from "./corners/corners.styles";
 import { front } from "./front/front";
 import { frontStyles } from "./front/front.styles";
 import { miniAnimals } from "./icon";
@@ -20,7 +22,7 @@ export const jungleTheme: SceneTheme = {
   id: "jungle",
   figures: ANIMAL_POSITIONS,
   goodnight: { text: 560, subtext: 592 },
-  styles: [backdropStyles, animalStyles, frontStyles, moonStyles],
+  styles: [backdropStyles, animalStyles, frontStyles, cornerStyles, moonStyles],
   renderBackdrop: ({ done }) => renderBackdrop(done),
   defs: svg`
     ${moonDefs}
@@ -38,6 +40,7 @@ export const jungleTheme: SceneTheme = {
   scenery: moon,
   renderFigure: (index, look) => renderAnimal(index, look),
   front,
+  overlay: corners,
   icon: miniAnimals,
   swatch: "radial-gradient(90% 130% at 50% 130%, #a85a30 0%, #1f4b3d 55%, #0c2422 100%)",
 };

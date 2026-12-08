@@ -34,14 +34,6 @@ export const backdropStyles = css`
     transition: opacity 1.6s ease;
   }
 
-  .reflection {
-    opacity: 0;
-    transition: opacity 3s ease 1s;
-  }
-  .ending .reflection {
-    opacity: 1;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .glimmer {
       animation-duration: calc(var(--d) * 2.5);

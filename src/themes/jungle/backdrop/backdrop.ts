@@ -2,6 +2,8 @@ import { html, svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import { VIEWBOX_ATTRIBUTE } from "../../../art/layout";
 import { FIGURE_COUNT } from "../../../config/defaults";
+import { mulberry32 } from "../../../utils/random";
+import { LEAF } from "../leaves";
 
 /** Indexed by the number of animals asleep. */
 const SUNSET_OPACITY = [1, 0.65, 0.38, 0.16] as const;
@@ -15,7 +17,7 @@ export const duskOpacity = (asleep: number): number => step(DUSK_OPACITY, asleep
 
 const BRANCH = "#0f2b27";
 const TRUNK = "#0c2422";
-const LEAF = "#173f36";
+const BRANCH_LEAF = "#173f36";
 
 const SKY_STARS = [
   [40, 60, 1.4, 3.1],
@@ -30,6 +32,25 @@ const SKY_STARS = [
   [350, 110, 1.3, 3.6],
 ] as const;
 
+/**
+ * How far the jungle reaches past each side of the viewBox, for wide screens. On a phone none of
+ * it shows; a 21:9 screen needs about 700.
+ */
+const REACH = 720;
+
+const range = (from: number, step: number, count: number): number[] =>
+  Array.from({ length: count }, (_, i) => from + i * step);
+
+/** Beside the trees, where only a wide screen looks. */
+const wideSkyStars = (() => {
+  const random = mulberry32(17);
+  return range(0, 1, 16).map((i) => {
+    const side = i % 2 === 0 ? -1 : 1;
+    const x = side < 0 ? -REACH + random() * (REACH - 60) : 460 + random() * (REACH - 60);
+    return [x, 10 + random() * 320, 0.8 + random(), 2.6 + random() * 2.6] as const;
+  });
+})();
+
 const smallLeaf = (x: number, y: number, angle: number, scale: number): SVGTemplateResult =>
   svg`<path transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"
     d="M0 0C-12-8-14-26 0-36C14-26 12-8 0 0Z"></path>`;
@@ -37,39 +58,78 @@ const smallLeaf = (x: number, y: number, angle: number, scale: number): SVGTempl
 const branch = (d: string, width: number): SVGTemplateResult =>
   svg`<path d=${d} fill="none" stroke=${BRANCH} stroke-width=${width} stroke-linecap="round"></path>`;
 
+interface Layer {
+  /** Where the plants stand, in viewBox units; the ground is solid below it. */
+  base: number;
+  fill: string;
+  /** Height of a plant's middle leaf, as a leaf scale. */
+  size: number;
+  seed: number;
+}
+
+/** The further back, the lighter against the last sunlight. */
+const FAR: Layer = { base: 616, fill: "#10302f", size: 0.5, seed: 3 };
+const NEAR: Layer = { base: 770, fill: "#0a201f", size: 0.72, seed: 5 };
+
+/** A plant: a fan of leaves, the middle one the tallest, leaning a little and its own height. */
+const plant = (
+  x: number,
+  base: number,
+  size: number,
+  random: () => number,
+): SVGTemplateResult[] => {
+  const lean = (random() - 0.5) * 24;
+  const height = size * (0.7 + random() * 0.55);
+  return [-36, 0, 36].map((spread) => {
+    const angle = lean + spread + (random() - 0.5) * 18;
+    const scale = height * (1 - Math.abs(spread) / 110) * (0.85 + random() * 0.3);
+    return svg`<path transform="translate(${x} ${base}) rotate(${angle}) scale(${scale})"
+      d=${LEAF.outline}></path>`;
+  });
+};
+
+/** Where the plants beside the viewBox stand, for wide screens. */
+const WIDE_PLANTS = [...range(-96, -66, 10), ...range(496, 66, 10)];
+
+/**
+ * A row of plants on gently rolling ground, seeded so it looks the same every time. The plants
+ * beside the viewBox have their own seed, so the ones a phone shows stay as they are.
+ */
+const undergrowth = ({ base, fill, size, seed }: Layer): SVGTemplateResult => {
+  const random = mulberry32(seed);
+  const wide = mulberry32(seed + 100);
+  const plants = [
+    ...range(-30, 66, 8).map((x) => plant(x + random() * 30, base + 8, size, random)),
+    ...WIDE_PLANTS.map((x) => plant(x + wide() * 30, base + 8, size, wide)),
+  ];
+  // Starts a whole number of bumps before -160, so the ground a phone shows stays as it is.
+  return svg`<g fill=${fill}>
+    <path d=${`M-754 ${base}${"q27-16 54 0".repeat(36)}V1300H-754Z`}></path>${plants}
+  </g>`;
+};
+
+/** A tree further away, only beside the viewBox. */
+const distantTree = (x: number, width: number): SVGTemplateResult => svg`<path d=${
+  `M${x} 1300C${x + 4} 700 ${x - 6} 300 ${x + 2}-400H${x + 2 + width}`
+  + `C${x + width - 6} 300 ${x + width + 4} 700 ${x + width} 1300Z`}></path>`;
+
 /** Drawn like the foreground (`meet`) and beyond its edges, so it lines up and fills the screen. */
 const landscape = svg`
-  <path fill="#123638" d="M-400 760V520C-300 470-200 500-120 486C-40 472 0 500 30 482C60 452 110
-    470 140 488C170 462 220 458 250 484C280 462 330 456 360 480C400 462 520 470 800 500V760Z">
-  </path>
-  <path fill="#0e2b2e" d="M-400 760V560C-200 540-60 556 0 540C40 520 80 532 110 548C150 528 200
-    530 230 552C270 534 320 530 350 546C380 534 500 540 800 556V760Z"></path>
-  <path d="M232-20C222 60 262 120 248 196" fill="none" stroke="#1d4a3c" stroke-width="4"
-    stroke-linecap="round"></path>
-  <g fill="#1d4a3c">
-    ${smallLeaf(238, 60, -60, 0.6)}${smallLeaf(252, 120, 55, 0.55)}${smallLeaf(249, 182, -40, 0.5)}
+  <g fill="#0d2a2c">
+    ${distantTree(-210, 34)}${distantTree(-480, 46)}${distantTree(574, 36)}${distantTree(850, 44)}
   </g>
-  <path fill=${TRUNK} d="M352 1300C356 600 344 400 360-400H800V1300Z"></path>
-  <path fill=${TRUNK} d="M-400 1300V-400H4C16 200 8 480 22 1300Z"></path>
+  ${undergrowth(FAR)}
+  <path fill=${TRUNK} d="M352 1300C356 600 344 400 360-400H440C430 400 442 600 436 1300Z"></path>
+  <path fill=${TRUNK} d="M48 1300C44 600 56 400 40-400H-40C-30 400-42 600-36 1300Z"></path>
   ${branch("M356 324C300 314 230 316 140 330", 15)}
   ${branch("M356 438C330 434 300 434 266 442", 12)}
-  ${branch("M6 452C60 444 112 446 170 458", 13)}
-  <g fill=${LEAF}>
+  ${branch("M44 452C80 446 118 446 170 458", 13)}
+  <g fill=${BRANCH_LEAF}>
     ${smallLeaf(146, 328, -110, 0.8)}${smallLeaf(150, 334, -150, 0.7)}
     ${smallLeaf(270, 441, -120, 0.7)}
     ${smallLeaf(168, 457, -105, 0.7)}${smallLeaf(172, 461, -150, 0.6)}
   </g>
-  <path fill="#0a201f" d="M-400 1300V610C-200 596 0 608 60 600C140 588 260 590 340 604C420 596
-    600 600 800 610V1300Z"></path>
-  <ellipse cx="200" cy="676" rx="118" ry="24" fill="url(#jungle-pond)"></ellipse>
-  <g class="reflection" fill="#ffeaa0">
-    <ellipse cx="190" cy="672" rx="22" ry="4" opacity=".35"></ellipse>
-    <ellipse cx="196" cy="681" rx="12" ry="2.4" opacity=".25"></ellipse>
-  </g>
-  <g fill="#1f5544">
-    <path d="M128 680a14 6 0 1 0 1-1l-8 2z"></path>
-    <path d="M262 670a16 7 0 1 0 1-1l-9 3z"></path>
-  </g>
+  ${undergrowth(NEAR)}
 `;
 
 /** The last sunset light fades and the jungle darkens with every animal that falls asleep. */
@@ -82,19 +142,17 @@ export const renderBackdrop = (asleep: number): TemplateResult => html`
         <stop offset=".5" stop-color="#ff8a5a" stop-opacity=".28"></stop>
         <stop offset="1" stop-color="#ff8a5a" stop-opacity="0"></stop>
       </radialGradient>
-      <linearGradient id="jungle-pond" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#163f4f"></stop>
-        <stop offset="1" stop-color="#0d2c38"></stop>
-      </linearGradient>
     </defs>
     <g fill="#fff">
-      ${SKY_STARS.map(([x, y, r, d]) => svg`<circle class="glimmer" cx=${x} cy=${y} r=${r}
+      ${[...SKY_STARS, ...wideSkyStars].map(([x, y, r, d]) => svg`<circle class="glimmer"
+        cx=${x} cy=${y} r=${r}
         style="--d:${d}s"></circle>`)}
     </g>
     <ellipse class="sunset" cx="200" cy="520" rx="300" ry="150" fill="url(#jungle-sunset)"
       style="opacity:${sunsetOpacity(asleep)}"></ellipse>
     ${landscape}
-    <rect class="dusk" x="-400" y="-400" width="1200" height="1700" fill="#020a12"
+    <rect class="dusk" x=${-REACH - 400} y="-400" width=${400 + 2 * REACH + 800} height="1700"
+      fill="#020a12"
       style="opacity:${duskOpacity(asleep)}"></rect>
   </svg>
 `;
