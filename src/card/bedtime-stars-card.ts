@@ -3,13 +3,13 @@ import { html, LitElement, type PropertyValues, type TemplateResult } from "lit"
 import { describeAction } from "../actions/perform-action";
 import { createStarActions, type FailedAction } from "../actions/star-actions";
 import { cardDots } from "../art/card/card";
-import { chevronIcon, miniStars } from "../art/icons";
+import { chevronIcon } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
-import { starsTheme } from "../themes/stars/stars-theme";
+import { THEMES } from "../themes/themes";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
@@ -60,7 +60,7 @@ export class BedtimeStarsCard extends LitElement {
   }
 
   private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass));
+    return createLocalize(hassLanguage(this.hass), this._config?.theme);
   }
 
   /** `hass` changes on every state change in Home Assistant; it does not affect the card. */
@@ -77,7 +77,7 @@ export class BedtimeStarsCard extends LitElement {
     const scene = document.createElement(SCENE_TAG);
     scene.config = config;
     scene.localize = localize;
-    scene.theme = starsTheme;
+    scene.theme = THEMES[config.theme];
     // Inside this tap: iOS only allows audio after a user gesture.
     if (config.sound) {
       const audio = sharedAudioEngine();
@@ -116,7 +116,7 @@ export class BedtimeStarsCard extends LitElement {
             this.open();
           }}
         >
-          ${cardDots} ${miniStars}
+          ${cardDots} ${THEMES[this._config.theme].icon}
           <span class="text">
             <span class="title">${title}</span>
             <span class="subtitle">${subtitle}</span>

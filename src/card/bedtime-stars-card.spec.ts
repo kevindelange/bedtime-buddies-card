@@ -3,6 +3,7 @@ import "../main";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { BedtimeStarsScene } from "../scene/scene";
+import { jungleTheme } from "../themes/jungle/jungle-theme";
 import type { HomeAssistant } from "../types/ha";
 import { BedtimeStarsCard } from "./bedtime-stars-card";
 
@@ -67,6 +68,14 @@ describe("bedtime-stars-card", () => {
     card.setConfig({ type: "custom:bedtime-stars-card", title: "Time for bed" });
     await card.updateComplete;
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Time for bed");
+  });
+
+  it("uses the theme's own texts and opens the scene with that theme", async () => {
+    const { card } = createCard({ theme: "jungle" }, "nl");
+    await card.updateComplete;
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapjungle");
+    const scene = await openScene(card);
+    expect(scene.theme).toBe(jungleTheme);
   });
 
   it("opens the scene on body and opens a fresh scene every time", async () => {

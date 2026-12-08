@@ -1,6 +1,11 @@
 /** Always three: three stars, or three animals in another theme. */
 export const FIGURE_COUNT = 3;
 
+/** The first is the default. */
+export const THEME_NAMES = ["stars", "jungle"] as const;
+
+export type ThemeName = (typeof THEME_NAMES)[number];
+
 export const DEFAULTS = {
   sound: true,
   lullaby: true,
@@ -10,6 +15,7 @@ export const DEFAULTS = {
 
 export const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "type",
+  "theme",
   "title",
   "subtitle",
   "child_name",

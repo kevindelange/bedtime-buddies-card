@@ -1,10 +1,11 @@
-import { DEFAULTS } from "../config/defaults";
+import { DEFAULTS, THEME_NAMES, type ThemeName } from "../config/defaults";
 import type { BedtimeStarsCardConfig } from "../config/types";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
 
 /** ha-form cannot address list items: `star_actions[0..2]` become `star_1..star_3`. */
 export interface EditorFormData {
+  theme?: ThemeName;
   title?: string;
   subtitle?: string;
   child_name?: string;
@@ -29,6 +30,7 @@ export const STAR_KEYS = ["star_1", "star_2", "star_3"] as const;
 
 /** Every key the editor writes; other keys (written in YAML) are kept as they are. */
 const MANAGED_KEYS: ReadonlySet<string> = new Set([
+  "theme",
   ...TEXT_KEYS,
   ...END_TEXT_KEYS,
   ...TOGGLE_KEYS,
@@ -60,6 +62,7 @@ export const configToFormData = (
   defaults: EndTextDefaults,
 ): EditorFormData => {
   const entries: Entry[] = [
+    ["theme", config.theme ?? THEME_NAMES[0]],
     ["title", config.title],
     ["subtitle", config.subtitle],
     ["child_name", config.child_name],
@@ -89,6 +92,7 @@ export const formDataToConfig = (
 
   const entries: Entry[] = [
     ...Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key)),
+    ...(values["theme"] && values["theme"] !== THEME_NAMES[0] ? [["theme", values["theme"]] as const] : []),
     ...TEXT_KEYS.filter((key) => isFilled(values[key])).map((key): Entry => [key, values[key]]),
     // A default end text is not stored, so it keeps following the language. Cleared: "".
     ...END_TEXT_KEYS.filter((key) => key in values)

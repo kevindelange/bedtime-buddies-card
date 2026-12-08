@@ -13,6 +13,7 @@ describe("editor form data", () => {
         defaults,
       ),
     ).toEqual({
+      theme: "stars",
       goodnight_text: "Sleep tight, {name}",
       goodnight_subtext: "The stars are watching over you",
       sound: true,
@@ -47,6 +48,13 @@ describe("editor form data", () => {
       lullaby: false,
       star_actions: [null, action],
     });
+  });
+
+  it("stores the theme only when it is not the default", () => {
+    const base = { type: "custom:bedtime-stars-card" as const };
+    expect(formDataToConfig(base, { theme: "jungle" }, defaults)).toEqual({ ...base, theme: "jungle" });
+    expect(formDataToConfig({ ...base, theme: "jungle" }, { theme: "stars" }, defaults)).toEqual(base);
+    expect(configToFormData({ ...base, theme: "jungle" }, defaults).theme).toBe("jungle");
   });
 
   it("removes star_actions when all are empty", () => {

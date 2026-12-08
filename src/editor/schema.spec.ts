@@ -30,12 +30,35 @@ describe("editor schema", () => {
       "goodnight_text",
       "goodnight_subtext",
     ]);
-    expect(schema[0]?.title).toBe("Dashboardkaart");
+    expect(schema[1]?.title).toBe("Dashboardkaart");
+  });
+
+  it("offers the theme first, as a dropdown of every theme", () => {
+    const [theme] = buildSchema(t, { type: "custom:bedtime-stars-card" });
+    expect(theme?.name).toBe("theme");
+    expect(theme?.selector).toEqual({
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "stars", label: "Sterren" },
+          { value: "jungle", label: "Jungle" },
+        ],
+      },
+    });
+  });
+
+  it("names the actions after the theme's figures", () => {
+    const jungle = createLocalize("nl", "jungle");
+    const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card" });
+    const first = schema.find((item) => item.schema?.[0]?.name === "star_1");
+    expect(first?.title).toBe("Actie bij het 1e dier");
   });
 
   it("starts with every panel collapsed, so the editor fits in Home Assistant's dialog", () => {
     const schema = buildSchema(t, { type: "custom:bedtime-stars-card" });
-    expect(schema.every((item) => item.type === "expandable" && !item.expanded)).toBe(true);
+    const panels = schema.filter((item) => item.type === "expandable");
+    expect(panels.length).toBe(schema.length - 1);
+    expect(panels.every((item) => !item.expanded)).toBe(true);
   });
 
   it("labels fields in the card's own language, and explains the actions once", () => {

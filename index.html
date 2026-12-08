@@ -17,13 +17,18 @@
       import { sharedAudioEngine } from "/src/audio/engine.ts";
       import { validateConfig } from "/src/config/validate.ts";
       import { SCENE_TAG } from "/src/scene/scene.ts";
-      import { starsTheme } from "/src/themes/stars/stars-theme.ts";
       import { createLocalize } from "/src/localize/localize.ts";
+      import { THEMES } from "/src/themes/themes.ts";
 
       // The scene on its own, to play with. Actions, the editor and the Companion app
-      // are tested in Home Assistant. ?lang=nl for Dutch.
-      const language = new URLSearchParams(location.search).get("lang") ?? "en";
-      const { config } = validateConfig({ type: "custom:bedtime-stars-card", child_name: "Mila" });
+      // are tested in Home Assistant. ?lang=nl for Dutch, ?theme=jungle for the jungle.
+      const query = new URLSearchParams(location.search);
+      const language = query.get("lang") ?? "en";
+      const { config } = validateConfig({
+        type: "custom:bedtime-stars-card",
+        child_name: "Mila",
+        theme: query.get("theme") ?? undefined,
+      });
       const audio = sharedAudioEngine();
 
       // Browsers only allow audio after a user gesture; in Home Assistant that is the tap on the card.
@@ -32,8 +37,8 @@
       const start = () => {
         const scene = document.createElement(SCENE_TAG);
         scene.config = config;
-        scene.localize = createLocalize(language);
-        scene.theme = starsTheme;
+        scene.localize = createLocalize(language, config.theme);
+        scene.theme = THEMES[config.theme];
         scene.audio = audio;
         scene.addEventListener("figure-done", ({ detail }) =>
           console.info(`Figure ${detail.order}${detail.complete ? ", all done" : ""}`));

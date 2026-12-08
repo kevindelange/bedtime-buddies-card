@@ -39,13 +39,13 @@ afterEach(() => {
 });
 
 const testTheme: SceneTheme = {
+  id: "stars",
   figures: [
     { x: 50, y: 50 },
     { x: 200, y: 50 },
     { x: 350, y: 50 },
   ],
   goodnight: { text: 600, subtext: 640 },
-  watchingKey: "editor.title",
   styles: css`
     .test-figure {
       fill: red;
@@ -59,6 +59,7 @@ const testTheme: SceneTheme = {
     svg`<circle class=${`test-figure ${look}`} data-index=${index} data-order=${order ?? ""}>
     </circle>`,
   front: svg`<g class="front"></g>`,
+  icon: svg``,
 };
 
 const styleText = (root: ShadowRoot): string =>
@@ -75,7 +76,6 @@ describe("scene", () => {
     expect(root.querySelectorAll(".test-figure.waiting")).toHaveLength(3);
     expect(["defs", "scenery", "front"].map((c) => root.querySelector(`.${c}`))).not.toContain(null);
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
-    expect(root.querySelector(".goodnight-sub")?.textContent.trim()).toBe("Title");
     expect(styleText(root)).toContain(".test-figure");
     expect(styleText(root)).toContain(".controls");
     expect(styleText(root)).not.toContain(".star");

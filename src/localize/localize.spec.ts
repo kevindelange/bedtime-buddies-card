@@ -3,8 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import en from "./languages/en.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
 
-const WATCHING = "scene.watching";
-
 const languages = import.meta.glob<object>("./languages/*.json", {
   eager: true,
   import: "default",
@@ -36,20 +34,27 @@ describe("localize", () => {
     expect(createLocalize("ja")("card.title")).toBe("Bedtime stars");
   });
 
+  it("prefers a theme's own texts, and falls back to the shared ones", () => {
+    expect(createLocalize("nl", "jungle")("card.title")).toBe("Slaapjungle");
+    expect(createLocalize("de", "jungle")("scene.warning_star", { n: 2 })).toBe("Tier 2");
+    expect(createLocalize("nl", "jungle")("scene.close")).toBe("Sluiten");
+    expect(createLocalize("nl", "stars")("card.title")).toBe("Slaapsterretjes");
+  });
+
   it("returns the key for unknown keys", () => {
     expect(createLocalize("nl")("does.not.exist")).toBe("does.not.exist");
   });
 
   it("fills in the child's name", () => {
     const none = { goodnightText: undefined, goodnightSubtext: undefined };
-    expect(endTexts(createLocalize("en"), { ...none, childName: "Mila" }, WATCHING)).toEqual({
+    expect(endTexts(createLocalize("en"), { ...none, childName: "Mila" })).toEqual({
       text: "Sleep tight, Mila",
       subtext: "The stars are watching over you",
     });
-    expect(endTexts(createLocalize("nl"), { ...none, childName: "Mila" }, WATCHING).text).toBe(
+    expect(endTexts(createLocalize("nl"), { ...none, childName: "Mila" }).text).toBe(
       "Slaap lekker, Mila",
     );
-    expect(endTexts(createLocalize("nl"), { ...none, childName: undefined }, WATCHING).text).toBe(
+    expect(endTexts(createLocalize("nl"), { ...none, childName: undefined }).text).toBe(
       "Slaap lekker",
     );
   });
@@ -62,8 +67,8 @@ describe("localize", () => {
   ])("says good night in %s, with and without a name", (language, named, unnamed) => {
     const none = { goodnightText: undefined, goodnightSubtext: undefined };
     const localize = createLocalize(language);
-    expect(endTexts(localize, { ...none, childName: "Mila" }, WATCHING).text).toBe(named);
-    expect(endTexts(localize, { ...none, childName: undefined }, WATCHING).text).toBe(unnamed);
+    expect(endTexts(localize, { ...none, childName: "Mila" }).text).toBe(named);
+    expect(endTexts(localize, { ...none, childName: undefined }).text).toBe(unnamed);
   });
 
   it("uses custom end texts, with the name filled in", () => {
@@ -72,7 +77,7 @@ describe("localize", () => {
         childName: "Mila",
         goodnightText: "Welterusten {name}",
         goodnightSubtext: "{name}, de sterren waken over je",
-      }, WATCHING),
+      }),
     ).toEqual({ text: "Welterusten Mila", subtext: "Mila, de sterren waken over je" });
   });
 

@@ -2,7 +2,6 @@ import { css, html, LitElement, type TemplateResult } from "lit";
 
 import type { BedtimeStarsCardConfig } from "../config/types";
 import { createLocalize, defaultEndTexts, hassLanguage, type LocalizeFunc } from "../localize/localize";
-import { starsTheme } from "../themes/stars/stars-theme";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { configToFormData, type EditorFormData, formDataToConfig } from "./form-data";
@@ -35,7 +34,7 @@ export class BedtimeStarsCardEditor extends LitElement {
   }
 
   private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass));
+    return createLocalize(hassLanguage(this.hass), this._config?.theme);
   }
 
   private readonly computeLabel = (item: SchemaItem): string => fieldLabel(this.localize, item);
@@ -46,7 +45,7 @@ export class BedtimeStarsCardEditor extends LitElement {
   private readonly valueChanged = (event: CustomEvent<{ value: EditorFormData }>): void => {
     event.stopPropagation();
     if (!this._config) return;
-    const defaults = defaultEndTexts(this.localize, starsTheme.watchingKey);
+    const defaults = defaultEndTexts(this.localize);
     const config = formDataToConfig(this._config, event.detail.value, defaults);
     this._config = config;
     this.dispatchEvent(
@@ -60,7 +59,7 @@ export class BedtimeStarsCardEditor extends LitElement {
     return html`
       <ha-form
         .hass=${this.hass}
-        .data=${configToFormData(this._config, defaultEndTexts(localize, starsTheme.watchingKey))}
+        .data=${configToFormData(this._config, defaultEndTexts(localize))}
         .schema=${buildSchema(localize, this._config)}
         .computeLabel=${this.computeLabel}
         .computeHelper=${this.computeHelper}

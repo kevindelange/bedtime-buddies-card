@@ -1,0 +1,42 @@
+import { svg } from "lit";
+
+import { moon, moonDefs } from "../../art/moon/moon";
+import { moonStyles } from "../../art/moon/moon.styles";
+import type { SceneTheme } from "../theme";
+import { ANIMAL_POSITIONS, renderAnimal } from "./animals/animal";
+import { animalStyles } from "./animals/animal.styles";
+import { renderBackdrop } from "./backdrop/backdrop";
+import { backdropStyles } from "./backdrop/backdrop.styles";
+import { front } from "./front/front";
+import { frontStyles } from "./front/front.styles";
+import { miniAnimals } from "./icon";
+
+/**
+ * The child tucks in three animals on their branches: a tiger cub, a monkey and a toucan.
+ * The last sunset light fades with every animal; at the end the moon rises and the fireflies
+ * keep watch.
+ */
+export const jungleTheme: SceneTheme = {
+  id: "jungle",
+  figures: ANIMAL_POSITIONS,
+  goodnight: { text: 560, subtext: 592 },
+  styles: [backdropStyles, animalStyles, frontStyles, moonStyles],
+  renderBackdrop: ({ done }) => renderBackdrop(done),
+  defs: svg`
+    ${moonDefs}
+    <linearGradient id="jungle-beak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a3d"></stop>
+      <stop offset=".55" stop-color="#ffb347"></stop>
+      <stop offset="1" stop-color="#ffd166"></stop>
+    </linearGradient>
+    <radialGradient id="jungle-firefly">
+      <stop offset="0" stop-color="#f6ffa8" stop-opacity=".95"></stop>
+      <stop offset=".35" stop-color="#e4ff7a" stop-opacity=".35"></stop>
+      <stop offset="1" stop-color="#e4ff7a" stop-opacity="0"></stop>
+    </radialGradient>
+  `,
+  scenery: moon,
+  renderFigure: (index, look) => renderAnimal(index, look),
+  front,
+  icon: miniAnimals,
+};

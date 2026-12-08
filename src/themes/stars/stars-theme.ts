@@ -7,6 +7,7 @@ import { reached } from "../../scene/scene-state";
 import type { SceneTheme } from "../theme";
 import { renderHills, windowOpacity } from "./hills/hills";
 import { hillStyles } from "./hills/hills.styles";
+import { miniStars } from "./icon";
 import { sky } from "./sky/sky";
 import { skyStyles } from "./sky/sky.styles";
 import { renderStar, STAR_POSITIONS, starDefs } from "./star/star";
@@ -17,9 +18,9 @@ import { starStyles } from "./star/star.styles";
  * The house's window dims with every star; at the end the house and the moon fall asleep.
  */
 export const starsTheme: SceneTheme = {
+  id: "stars",
   figures: STAR_POSITIONS,
   goodnight: { text: 478, subtext: 512 },
-  watchingKey: "scene.watching",
   styles: [skyStyles, hillStyles, starStyles, moonStyles],
   renderBackdrop: ({ done, phase }) => html`
     <svg class="sky" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid slice"
@@ -30,4 +31,5 @@ export const starsTheme: SceneTheme = {
   scenery: svg`${shootingStar} ${moon}`,
   renderFigure: renderStar,
   front: nothing,
+  icon: miniStars,
 };

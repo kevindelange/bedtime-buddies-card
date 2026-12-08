@@ -1,7 +1,14 @@
 import { actionName, isPerformAction, parseActionName } from "../actions/perform-action";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
-import { DEFAULTS, FIGURE_COUNT, KNOWN_KEYS, SUPPORTED_ACTIONS } from "./defaults";
+import {
+  DEFAULTS,
+  FIGURE_COUNT,
+  KNOWN_KEYS,
+  SUPPORTED_ACTIONS,
+  THEME_NAMES,
+  type ThemeName,
+} from "./defaults";
 import type { ResolvedConfig } from "./types";
 
 export interface ValidationResult {
@@ -36,6 +43,18 @@ const optionalBoolean = (raw: Record<string, unknown>, key: string, fallback: bo
   if (value === undefined || value === null) return fallback;
   if (typeof value !== "boolean") {
     throw new Error(`"${key}" must be true or false.`);
+  }
+  return value;
+};
+
+const isThemeName = (value: unknown): value is ThemeName =>
+  THEME_NAMES.some((name) => name === value);
+
+const theme = (raw: Record<string, unknown>): ThemeName => {
+  const value = raw["theme"];
+  if (value === undefined || value === null) return THEME_NAMES[0];
+  if (!isThemeName(value)) {
+    throw new Error(`"theme" must be one of: ${THEME_NAMES.join(", ")}.`);
   }
   return value;
 };
@@ -118,6 +137,7 @@ export const validateConfig = (raw: unknown): ValidationResult => {
 
   return {
     config: {
+      theme: theme(raw),
       title: optionalString(raw, "title"),
       subtitle: optionalString(raw, "subtitle"),
       childName: optionalString(raw, "child_name"),

@@ -29,11 +29,20 @@ const lookup = (strings: unknown, key: string): string | undefined => {
 
 export type LocalizeFunc = (key: string, vars?: Record<string, string | number>) => string;
 
-/** Missing keys fall back to English, then to the key itself. */
-export const createLocalize = (language: string | undefined | null): LocalizeFunc => {
+/**
+ * Missing keys fall back to English, then to the key itself. With a theme, its own texts come
+ * first: `themes.jungle.card.title` before `card.title`.
+ */
+export const createLocalize = (
+  language: string | undefined | null,
+  theme?: string,
+): LocalizeFunc => {
   const strings = LANGUAGES[resolveLanguage(language)];
+  const candidates = (key: string): string[] => (theme ? [`themes.${theme}.${key}`, key] : [key]);
   return (key, vars) => {
-    const text = lookup(strings, key) ?? lookup(en, key) ?? key;
+    const text = candidates(key)
+      .map((candidate) => lookup(strings, candidate) ?? lookup(en, candidate))
+      .find((found) => found !== undefined) ?? key;
     if (!vars) return text;
     return text.replace(/\{(\w+)\}/g, (match, name: string) =>
       name in vars ? String(vars[name]) : match);
@@ -52,16 +61,10 @@ export const fillName = (template: string, name: string | undefined): string => 
     .trim();
 };
 
-/**
- * With `{name}` still in them, as the editor shows them. `watchingKey`: the theme's second
- * line, such as "scene.watching".
- */
-export const defaultEndTexts = (
-  localize: LocalizeFunc,
-  watchingKey: string,
-): { text: string; subtext: string } => ({
+/** With `{name}` still in them, as the editor shows them. */
+export const defaultEndTexts = (localize: LocalizeFunc): { text: string; subtext: string } => ({
   text: localize("scene.goodnight_name"),
-  subtext: localize(watchingKey),
+  subtext: localize("scene.watching"),
 });
 
 export const endTexts = (
@@ -71,9 +74,8 @@ export const endTexts = (
     goodnightText: string | undefined;
     goodnightSubtext: string | undefined;
   },
-  watchingKey: string,
 ): { text: string; subtext: string } => {
-  const defaults = defaultEndTexts(localize, watchingKey);
+  const defaults = defaultEndTexts(localize);
   return {
     text: fillName(config.goodnightText ?? defaults.text, config.childName),
     subtext: fillName(config.goodnightSubtext ?? defaults.subtext, config.childName),

@@ -1,6 +1,7 @@
 import type { CSSResultGroup, nothing, SVGTemplateResult, TemplateResult } from "lit";
 
 import type { Point } from "../art/layout";
+import type { ThemeName } from "../config/defaults";
 import type { Phase } from "../scene/scene-state";
 
 /** Before its tap, after it, and once the scene has settled at the end. */
@@ -20,12 +21,12 @@ export interface SceneProgress {
  * Everything below the backdrop is inside the foreground <svg> (viewBox 400 × 760, `meet`).
  */
 export interface SceneTheme {
+  /** Its own texts are under `themes.<id>` in the language files (see createLocalize). */
+  id: ThemeName;
   /** Per figure, in viewBox units; a touch within HIT_RADIUS counts. */
   figures: readonly Point[];
   /** Baselines of the two end lines, in viewBox units. */
   goodnight: { text: number; subtext: number };
-  /** The default second end line, as a localize key. */
-  watchingKey: string;
   styles: CSSResultGroup;
   /** Behind the foreground <svg>, filling the screen. */
   renderBackdrop: (progress: SceneProgress) => TemplateResult;
@@ -36,4 +37,6 @@ export interface SceneTheme {
   renderFigure: (index: number, look: FigureLook, order: number | undefined) => SVGTemplateResult;
   /** In front of the figures, behind the end text. */
   front: SVGTemplateResult | typeof nothing;
+  /** The three little figures on the dashboard card, 64 × 30. */
+  icon: SVGTemplateResult;
 }

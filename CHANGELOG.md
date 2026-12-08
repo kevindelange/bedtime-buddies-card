@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- A jungle theme (`theme: jungle`): tuck in a tiger cub, a monkey and a toucan, one by one. The
+  last sunlight fades with every animal, and at the end fireflies keep watch under the sleeping
+  moon. Pick it in the visual editor; the dashboard card, texts and editor labels follow it.
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including
   regional variants such as de-CH or es-419.
 

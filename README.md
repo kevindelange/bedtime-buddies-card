@@ -33,6 +33,8 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
 - **An optional action per star.** The stars can be woken in any order: the first star that
   wakes up runs the first action, the second star the second action, and so on.
 - **One more action at the end**, when all stars are awake.
+- **Two themes.** Wake three sleeping stars, or tuck in a tiger cub, a monkey and a toucan in
+  the jungle (`theme: jungle`), while fireflies keep watch.
 - **Gentle sound.** Soft bells and a short lullaby. No audio files, so it also works offline.
 - **A short vibration per star** in the Home Assistant app (Android and iPhone) and in Android
   browsers.
@@ -167,6 +169,7 @@ on_complete:
 
 | Option              | Default                           | Description                                                                         |
 | ------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
+| `theme`             | `stars`                           | `stars` or `jungle`. The jungle has its own default texts.                          |
 | `title`             | "Bedtime stars"                   | Title on the dashboard card.                                                        |
 | `subtitle`          | "Let the stars shine together"    | Subtitle on the dashboard card.                                                     |
 | `child_name`        |                                   | Your child's name, used in the good-night text.                                     |

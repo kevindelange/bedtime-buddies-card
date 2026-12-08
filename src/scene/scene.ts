@@ -33,7 +33,7 @@ export interface FigureDoneDetail {
 
 /**
  * Lives on `document.body`. A new element every time, so the scene always starts over.
- * Set `theme` before adding it to the page.
+ * Set `theme` before adding it to the page, and a `localize` made for that theme.
  *
  * @fires figure-done - A figure was tapped for the first time.
  * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
@@ -142,7 +142,7 @@ export class BedtimeStarsScene extends LitElement {
   protected override render(): TemplateResult {
     const theme = this.theme;
     const phase = this.ending.phase;
-    const { text, subtext } = endTexts(this.localize, this.config, theme.watchingKey);
+    const { text, subtext } = endTexts(this.localize, this.config);
     const classes = {
       dialog: true,
       ending: reached(phase, "ending"),

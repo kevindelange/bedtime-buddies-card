@@ -1,4 +1,5 @@
 import { describeAction } from "../actions/perform-action";
+import { THEME_NAMES } from "../config/defaults";
 import type { BedtimeStarsCardConfig } from "../config/types";
 import type { LocalizeFunc } from "../localize/localize";
 import type { ActionConfig } from "../types/ha";
@@ -40,11 +41,25 @@ const actionPanel = (
   ]);
 };
 
-/** Every panel starts collapsed: a long editor overflows Home Assistant's dialog. */
+const themeField = (localize: LocalizeFunc): SchemaItem => ({
+  name: "theme",
+  selector: {
+    select: {
+      mode: "dropdown",
+      options: THEME_NAMES.map((value) => ({ value, label: localize(`editor.theme_${value}`) })),
+    },
+  },
+});
+
+/**
+ * The theme first, as it changes what the rest is about. Every panel starts collapsed: a long
+ * editor overflows Home Assistant's dialog.
+ */
 export const buildSchema = (
   localize: LocalizeFunc,
   config: BedtimeStarsCardConfig,
 ): SchemaItem[] => [
+  themeField(localize),
   panel(localize("editor.card_texts"), [
     { name: "title", selector: text },
     { name: "subtitle", selector: text },
@@ -70,6 +85,7 @@ export const buildSchema = (
 ];
 
 const LABELS: Record<string, string> = {
+  theme: "editor.theme",
   title: "editor.title",
   subtitle: "editor.subtitle",
   child_name: "editor.child_name",

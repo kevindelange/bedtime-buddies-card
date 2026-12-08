@@ -1,7 +1,9 @@
 import type { ActionConfig } from "../types/ha";
+import type { ThemeName } from "./defaults";
 
 export interface BedtimeStarsCardConfig {
   type: string;
+  theme?: ThemeName;
   title?: string;
   subtitle?: string;
   child_name?: string;
@@ -20,6 +22,7 @@ export interface BedtimeStarsCardConfig {
 }
 
 export interface ResolvedConfig {
+  theme: ThemeName;
   title: string | undefined;
   subtitle: string | undefined;
   childName: string | undefined;
