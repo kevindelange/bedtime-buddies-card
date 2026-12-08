@@ -15,18 +15,19 @@
   <body>
     <script type="module">
       import { sharedAudioEngine } from "/src/audio/engine.ts";
+      import { THEME_NAMES } from "/src/config/defaults.ts";
       import { validateConfig } from "/src/config/validate.ts";
       import { SCENE_TAG } from "/src/scene/scene.ts";
       import { THEMES } from "/src/themes/themes.ts";
 
       // The scene on its own, to play with. Actions, the editor and the Companion app
-      // are tested in Home Assistant. ?lang=nl for Dutch, ?themes=stars,jungle to pick a theme first.
+      // are tested in Home Assistant. Every theme is offered; ?themes=jungle for one, ?lang=nl for Dutch.
       const query = new URLSearchParams(location.search);
       const language = query.get("lang") ?? "en";
       const { config } = validateConfig({
         type: "custom:bedtime-stars-card",
         child_name: "Mila",
-        themes: query.get("themes")?.split(","),
+        themes: query.get("themes")?.split(",") ?? THEME_NAMES,
       });
       const audio = sharedAudioEngine();
 
