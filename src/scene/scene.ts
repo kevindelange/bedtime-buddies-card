@@ -88,7 +88,7 @@ export class BedtimeStarsScene extends LitElement {
     this.dispatchEvent(new Event("scene-closed"));
   }
 
-  /** Public for tests and keyboard users. */
+  /** Public for tests. */
   lightStar(index: number): void {
     if (this.modal.released) return;
     const result = lightStar(this._state, index);

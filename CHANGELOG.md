@@ -11,10 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including
   regional variants such as de-CH or es-419.
 
-### Fixed
-
-- Tapping quickly next to the stars no longer makes a sparkle disappear before it has played.
-
 ## [1.0.1] - 2026-12-08
 
 ### Fixed
