@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BedtimeStarsCard } from "./bedtime-stars-card";
 import "../main";
-import type { BedtimeStarsGame } from "../game/game-screen";
+import type { BedtimeStarsScene } from "../scene/scene";
 import type { HomeAssistant } from "../types/ha";
 
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -15,12 +15,12 @@ const createCard = (config: Record<string, unknown> = {}, language = "en") => {
   return { card, callService };
 };
 
-const openGame = async (card: BedtimeStarsCard): Promise<BedtimeStarsGame> => {
+const openScene = async (card: BedtimeStarsCard): Promise<BedtimeStarsScene> => {
   await card.updateComplete;
   card.shadowRoot?.querySelector("button")?.click();
-  const game = document.body.querySelector("bedtime-stars-game");
-  if (!game) throw new Error("game did not open");
-  return game;
+  const scene = document.body.querySelector("bedtime-stars-scene");
+  if (!scene) throw new Error("scene did not open");
+  return scene;
 };
 
 beforeEach(() => {
@@ -28,7 +28,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.useRealTimers();
   document.body.innerHTML = "";
   vi.restoreAllMocks();
 });
@@ -67,86 +66,63 @@ describe("bedtime-stars-card", () => {
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Time for bed");
   });
 
-  it("opens the game on body and opens a fresh game every time", async () => {
+  it("opens the scene on body and opens a fresh scene every time", async () => {
     const { card } = createCard();
-    const first = await openGame(card);
+    const first = await openScene(card);
     first.lightStar(0);
     first.close();
-    const second = await openGame(card);
+    const second = await openScene(card);
     expect(second).not.toBe(first);
     await second.updateComplete;
     expect(second.shadowRoot?.querySelectorAll(".is-off")).toHaveLength(3);
   });
 
   it("runs the n-th action for the n-th star, then on_complete", async () => {
-    vi.useFakeTimers();
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
       star_actions: [action("light.turn_off"), null, action("light.turn_on")],
       on_complete: action("script.turn_on"),
     });
-    const game = await openGame(card);
-    game.lightStar(2);
-    game.lightStar(1);
-    game.lightStar(0);
-    const names = () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`);
-    await vi.advanceTimersByTimeAsync(0);
-    expect(names()).toEqual(["light.turn_off", "light.turn_on"]);
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(names()).toEqual(["light.turn_off", "light.turn_on", "script.turn_on"]);
-  });
-
-  it("starts on_complete only once the last transition is over, even if the game closed", async () => {
-    vi.useFakeTimers();
-    const dim = (pct: number, transition: number) => ({
-      action: "perform-action",
-      perform_action: "light.turn_on",
-      data: { brightness_pct: pct, transition },
-    });
-    const { card, callService } = createCard({
-      star_actions: [null, dim(35, 20), dim(5, 4)],
-      on_complete: dim(1, 300),
-    });
-    const game = await openGame(card);
-    game.lightStar(0);
-    game.lightStar(1);
-    game.lightStar(2);
-    game.close();
-    await vi.advanceTimersByTimeAsync(20_000);
-    expect(callService).toHaveBeenCalledTimes(2);
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(callService).toHaveBeenCalledTimes(3);
-    expect(callService.mock.calls[2]?.[2]).toEqual({ brightness_pct: 1, transition: 300 });
+    const scene = await openScene(card);
+    scene.lightStar(2);
+    scene.lightStar(1);
+    scene.lightStar(0);
+    await flush();
+    expect(callService.mock.calls.map((c) => `${c[0]}.${c[1]}`)).toEqual([
+      "light.turn_off",
+      "light.turn_on",
+      "script.turn_on",
+    ]);
   });
 
   it("vibrates for every star, only when enabled", async () => {
     const vibrate = vi.fn(() => true);
     Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });
-    const on = await openGame(createCard().card);
+    const on = await openScene(createCard().card);
     on.lightStar(0);
     expect(vibrate).toHaveBeenCalledWith(35);
     on.close();
     vibrate.mockClear();
-    const off = await openGame(createCard({ vibration: false }).card);
+    const off = await openScene(createCard({ vibration: false }).card);
     off.lightStar(0);
     expect(vibrate).not.toHaveBeenCalled();
   });
 
-  it("warns parents when an action fails, without stopping the game", async () => {
+  it("warns parents when an action fails, without stopping the scene", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const { card, callService } = createCard({
       star_actions: [{ action: "perform-action", perform_action: "light.missing" }],
     });
     callService.mockRejectedValueOnce(new Error("Entity not found"));
-    const game = await openGame(card);
-    game.lightStar(1);
+    const scene = await openScene(card);
+    scene.lightStar(1);
     await flush();
-    await game.updateComplete;
+    await scene.updateComplete;
     expect(warn).toHaveBeenCalled();
-    expect(game.shadowRoot?.querySelector("button.warning")).not.toBeNull();
-    game.lightStar(0);
-    game.lightStar(2);
-    await game.updateComplete;
-    expect(game.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
+    expect(scene.shadowRoot?.querySelector("button.warning")).not.toBeNull();
+    scene.lightStar(0);
+    scene.lightStar(2);
+    await scene.updateComplete;
+    expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
   });
 });

@@ -1,7 +1,7 @@
 import { css } from "lit";
 import { roundedFont } from "../styles/fonts";
 
-export const gameScreenStyles = css`
+export const sceneStyles = css`
   :host {
     position: fixed;
     inset: 0;

@@ -1,6 +1,6 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
-import type { Point } from "../art/layout";
-import { Timers } from "../utils/timers";
+import type { Point } from "../../art/layout";
+import { Timers } from "../../utils/timers";
 
 const LIFETIME_MS = 700;
 

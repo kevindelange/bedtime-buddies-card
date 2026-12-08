@@ -1,4 +1,4 @@
-import { asRecord } from "../utils/record";
+import { asRecord } from "../../utils/record";
 
 const MARKER = "bedtimeStarsGuard";
 const BUFFER = "bedtimeStarsBuffer";
@@ -9,12 +9,12 @@ const HA_DIALOG_KEYS = ["dialog", "dialogData"] as const;
 let counter = 0;
 
 /**
- * Makes the back button do nothing while the game is open.
+ * Makes the back button do nothing while the scene is open.
  *
  * When the browser lands on the history entry of a Home Assistant dialog (such as the card
  * editor), Home Assistant treats it as stale, goes back once more and closes the dialog.
  * Our popstate listener cannot run before Home Assistant's, so the browser must never land
- * on that entry because of the game:
+ * on that entry because of the scene:
  *
  * - engage pushes a buffer and the guard. Back lands on the buffer, which Home Assistant
  *   ignores, and the guard is pushed again.

@@ -1,13 +1,13 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
 import { describeAction } from "../actions/perform-action";
 import { runStarActions, type FailedAction } from "../actions/star-actions";
-import { cardDots } from "../art/card";
+import { cardDots } from "../art/card/card";
 import { chevronIcon, miniStars } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
-import { BedtimeStarsGame, GAME_TAG } from "../game/game-screen";
-import { vibrate } from "../game/haptics";
+import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
+import { vibrate } from "./haptics";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import { cardStyles } from "./bedtime-stars-card.styles";
 import type { HomeAssistant } from "../types/ha";
@@ -18,8 +18,8 @@ export const CARD_TAG = "bedtime-stars-card";
 
 const failureLabel = (localize: LocalizeFunc, { slot }: FailedAction): string =>
   slot.kind === "star"
-    ? localize("game.warning_star", { n: slot.order })
-    : localize("game.warning_complete");
+    ? localize("scene.warning_star", { n: slot.order })
+    : localize("scene.warning_complete");
 
 export class BedtimeStarsCard extends LitElement {
   static override styles = cardStyles;
@@ -31,7 +31,7 @@ export class BedtimeStarsCard extends LitElement {
 
   hass: HomeAssistant | undefined;
   private _config: ResolvedConfig | undefined;
-  private game: BedtimeStarsGame | undefined;
+  private scene: BedtimeStarsScene | undefined;
 
   static getConfigElement(): HTMLElement {
     return document.createElement("bedtime-stars-card-editor");
@@ -70,31 +70,31 @@ export class BedtimeStarsCard extends LitElement {
 
   private open(): void {
     const config = this._config;
-    if (!config || this.game?.isConnected) return;
+    if (!config || this.scene?.isConnected) return;
     const localize = this.localize;
-    const game = document.createElement(GAME_TAG);
-    game.config = config;
-    game.localize = localize;
+    const scene = document.createElement(SCENE_TAG);
+    scene.config = config;
+    scene.localize = localize;
     // Inside this tap: iOS only allows audio after a user gesture.
     if (config.sound) {
       const audio = sharedAudioEngine();
       audio?.unlock();
-      game.audio = audio;
+      scene.audio = audio;
     }
-    game.addEventListener("star-lit", ({ detail }) => {
+    scene.addEventListener("star-lit", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
       void runStarActions(config, detail, this.hass, (failure) => {
         const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
         warn(`${label} failed:`, failure.error);
-        game.addFailure(label, failure.error);
+        scene.addFailure(label, failure.error);
       });
     });
-    game.addEventListener("game-closed", () => {
-      if (this.game === game) this.game = undefined;
+    scene.addEventListener("scene-closed", () => {
+      if (this.scene === scene) this.scene = undefined;
       this.renderRoot.querySelector("button")?.focus({ preventScroll: true });
     });
-    this.game = game;
-    document.body.append(game);
+    this.scene = scene;
+    document.body.append(scene);
   }
 
   protected override render(): TemplateResult | null {

@@ -15,6 +15,6 @@ export const vibrate = (hass: HomeAssistant | undefined, win: Window = window): 
     }
     if ("vibrate" in win.navigator) win.navigator.vibrate(VIBRATE_MS);
   } catch {
-    // Never let vibration stop the game.
+    // Never let vibration stop the scene.
   }
 };

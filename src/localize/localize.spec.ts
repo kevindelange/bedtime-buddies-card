@@ -81,7 +81,7 @@ describe("localize", () => {
   });
 
   it("leaves unknown placeholders alone", () => {
-    expect(createLocalize("en")("game.warning_star", {})).toBe("Star {n}");
+    expect(createLocalize("en")("scene.warning_star", {})).toBe("Star {n}");
   });
 
   it.each(Object.entries(languages))("%s has the same keys as English", (_, strings) => {

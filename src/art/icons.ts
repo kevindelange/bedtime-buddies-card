@@ -1,5 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
-import { starPoints } from "./stars";
+import { starPoints } from "./stars/stars";
 
 export const closeIcon = svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"
   stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>`;

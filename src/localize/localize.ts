@@ -19,7 +19,7 @@ export const resolveLanguage = (tag: string | undefined | null): string => {
   return [full, base].find((candidate) => Object.hasOwn(LANGUAGES, candidate)) ?? "en";
 };
 
-/** "game.close" → strings.game.close */
+/** "scene.close" → strings.scene.close */
 const lookup = (strings: unknown, key: string): string | undefined => {
   const value = key
     .split(".")
@@ -54,8 +54,8 @@ export const fillName = (template: string, name: string | undefined): string => 
 
 /** With `{name}` still in them, as the editor shows them. */
 export const defaultEndTexts = (localize: LocalizeFunc): { text: string; subtext: string } => ({
-  text: localize("game.goodnight_name"),
-  subtext: localize("game.watching"),
+  text: localize("scene.goodnight_name"),
+  subtext: localize("scene.watching"),
 });
 
 export const endTexts = (

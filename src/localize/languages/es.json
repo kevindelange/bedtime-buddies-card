@@ -6,7 +6,7 @@
     "subtitle": "Hagamos brillar las estrellas",
     "open": "Abrir las estrellitas para dormir"
   },
-  "game": {
+  "scene": {
     "dialog": "Estrellitas para dormir",
     "close": "Cerrar",
     "goodnight_name": "Dulces sueños, {name}",

@@ -6,7 +6,7 @@
     "subtitle": "Laat samen de sterren schijnen",
     "open": "Slaapsterretjes openen"
   },
-  "game": {
+  "scene": {
     "dialog": "Slaapsterretjes",
     "close": "Sluiten",
     "goodnight_name": "Slaap lekker, {name}",

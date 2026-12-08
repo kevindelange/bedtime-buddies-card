@@ -17,7 +17,7 @@ const errorMessage = (error: unknown): string => {
   return String(error);
 };
 
-/** Never throws or rejects: a failing action must not stop the game. */
+/** Never throws or rejects: a failing action must not stop the scene. */
 export const runAction = async (
   action: ActionConfig | undefined,
   hass: HomeAssistant | undefined,

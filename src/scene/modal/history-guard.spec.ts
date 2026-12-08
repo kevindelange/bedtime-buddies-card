@@ -67,7 +67,7 @@ describe("HistoryGuard", () => {
     expect(go).not.toHaveBeenCalled();
   });
 
-  it("leaves a buffer of another game alone", () => {
+  it("leaves a buffer of another scene alone", () => {
     window.history.pushState({ dialog: "hui-dialog-edit-card" }, "", window.location.href);
     const guard = new HistoryGuard();
     guard.engage();

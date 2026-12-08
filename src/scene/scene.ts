@@ -1,32 +1,32 @@
 import { html, LitElement, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
-import { renderGoodnight } from "../art/goodnight";
-import { goodnightStyles } from "../art/goodnight.styles";
-import { renderHills } from "../art/hills";
-import { hillStyles } from "../art/hills.styles";
+import { renderGoodnight } from "../art/goodnight/goodnight";
+import { goodnightStyles } from "../art/goodnight/goodnight.styles";
+import { renderHills } from "../art/hills/hills";
+import { hillStyles } from "../art/hills/hills.styles";
 import { STAR_POSITIONS, VIEWBOX_ATTRIBUTE } from "../art/layout";
-import { moon, moonDefs, shootingStar } from "../art/moon";
-import { moonStyles } from "../art/moon.styles";
-import { renderMiss, sky } from "../art/sky";
-import { skyStyles } from "../art/sky.styles";
-import { renderStar, starDefs, type StarLook } from "../art/stars";
-import { starStyles } from "../art/stars.styles";
+import { moon, moonDefs, shootingStar } from "../art/moon/moon";
+import { moonStyles } from "../art/moon/moon.styles";
+import { renderMiss, sky } from "../art/sky/sky";
+import { skyStyles } from "../art/sky/sky.styles";
+import { renderStar, starDefs, type StarLook } from "../art/stars/stars";
+import { starStyles } from "../art/stars/stars.styles";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
 import { defineOnce } from "../utils/define";
-import { renderControls, type Failure } from "./controls";
-import { controlsStyles } from "./controls.styles";
-import { EndingController } from "./ending-controller";
-import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./game-state";
-import { HitTester, type TouchPhase } from "./hit-test";
-import { MissController } from "./miss-controller";
-import { gameScreenStyles } from "./game-screen.styles";
-import { ModalController } from "./modal-controller";
-import { svgPoint } from "./svg-point";
+import { renderControls, type Failure } from "./controls/controls";
+import { controlsStyles } from "./controls/controls.styles";
+import { EndingController } from "./ending/ending-controller";
+import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./scene-state";
+import { HitTester, type TouchPhase } from "./touch/hit-test";
+import { MissController } from "./touch/miss-controller";
+import { sceneStyles } from "./scene.styles";
+import { ModalController } from "./modal/modal-controller";
+import { svgPoint } from "./touch/svg-point";
 
-export const GAME_TAG = "bedtime-stars-game";
+export const SCENE_TAG = "bedtime-stars-scene";
 
 export interface StarLitDetail {
   /** 1-based: the n-th star that was switched on. */
@@ -36,14 +36,14 @@ export interface StarLitDetail {
 }
 
 /**
- * Lives on `document.body`. A new element every time, so the game always starts over.
+ * Lives on `document.body`. A new element every time, so the scene always starts over.
  *
  * @fires star-lit - A star was switched on.
- * @fires game-closed - Closed with the close button or by `auto_close`, and removed.
+ * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
  */
-export class BedtimeStarsGame extends LitElement {
+export class BedtimeStarsScene extends LitElement {
   static override styles = [
-    gameScreenStyles,
+    sceneStyles,
     skyStyles,
     hillStyles,
     starStyles,
@@ -85,7 +85,7 @@ export class BedtimeStarsGame extends LitElement {
     if (this.modal.released) return;
     this.modal.release();
     this.remove();
-    this.dispatchEvent(new Event("game-closed"));
+    this.dispatchEvent(new Event("scene-closed"));
   }
 
   /** Public for tests and keyboard users. */
@@ -95,7 +95,7 @@ export class BedtimeStarsGame extends LitElement {
     if (!result) return;
     this._state = result.state;
     if (this.config.sound) this.audio?.starBell(result.order);
-    // A listener that throws is reported by the browser, but does not stop the game.
+    // A listener that throws is reported by the browser, but does not stop the scene.
     this.dispatchEvent(
       new CustomEvent<StarLitDetail>("star-lit", {
         detail: { order: result.order, complete: result.complete },
@@ -149,7 +149,7 @@ export class BedtimeStarsGame extends LitElement {
     };
 
     return html`
-      <dialog class=${classMap(classes)} aria-label=${this.localize("game.dialog")} tabindex="-1">
+      <dialog class=${classMap(classes)} aria-label=${this.localize("scene.dialog")} tabindex="-1">
         <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
           <svg
             class="sky"
@@ -189,14 +189,14 @@ export class BedtimeStarsGame extends LitElement {
   }
 }
 
-defineOnce(GAME_TAG, BedtimeStarsGame);
+defineOnce(SCENE_TAG, BedtimeStarsScene);
 
 declare global {
   interface HTMLElementTagNameMap {
-    "bedtime-stars-game": BedtimeStarsGame;
+    "bedtime-stars-scene": BedtimeStarsScene;
   }
   interface HTMLElementEventMap {
     "star-lit": CustomEvent<StarLitDetail>;
-    "game-closed": Event;
+    "scene-closed": Event;
   }
 }

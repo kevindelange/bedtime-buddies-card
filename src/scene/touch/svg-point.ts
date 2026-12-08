@@ -1,4 +1,4 @@
-import type { Point } from "../art/layout";
+import type { Point } from "../../art/layout";
 import { clientToViewBox } from "./hit-test";
 
 /** Screen pixels → the SVG's viewBox units. */

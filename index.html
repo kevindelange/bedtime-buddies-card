@@ -16,10 +16,10 @@
     <script type="module">
       import { sharedAudioEngine } from "/src/audio/engine.ts";
       import { validateConfig } from "/src/config/validate.ts";
-      import { GAME_TAG } from "/src/game/game-screen.ts";
+      import { SCENE_TAG } from "/src/scene/scene.ts";
       import { createLocalize } from "/src/localize/localize.ts";
 
-      // The game screen on its own, to play with. Actions, the editor and the Companion app
+      // The scene on its own, to play with. Actions, the editor and the Companion app
       // are tested in Home Assistant. ?lang=nl for Dutch.
       const language = new URLSearchParams(location.search).get("lang") ?? "en";
       const { config } = validateConfig({ type: "custom:bedtime-stars-card", child_name: "Mila" });
@@ -29,14 +29,14 @@
       window.addEventListener("pointerdown", () => audio?.unlock(), true);
 
       const start = () => {
-        const game = document.createElement(GAME_TAG);
-        game.config = config;
-        game.localize = createLocalize(language);
-        game.audio = audio;
-        game.addEventListener("star-lit", ({ detail }) =>
+        const scene = document.createElement(SCENE_TAG);
+        scene.config = config;
+        scene.localize = createLocalize(language);
+        scene.audio = audio;
+        scene.addEventListener("star-lit", ({ detail }) =>
           console.info(`Star ${detail.order}${detail.complete ? ", all on" : ""}`));
-        game.addEventListener("game-closed", () => {
-          // Wait for the history guard to step back before the next game pushes its entries.
+        scene.addEventListener("scene-closed", () => {
+          // Wait for the history guard to step back before the next scene pushes its entries.
           const again = () => {
             window.removeEventListener("popstate", again);
             clearTimeout(timer);
@@ -45,7 +45,7 @@
           const timer = setTimeout(again, 500);
           window.addEventListener("popstate", again);
         });
-        document.body.append(game);
+        document.body.append(scene);
       };
       start();
     </script>

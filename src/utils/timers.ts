@@ -1,4 +1,4 @@
-/** Keeps every timer, so closing the game can stop them all. */
+/** Keeps every timer, so closing the scene can stop them all. */
 export class Timers {
   private readonly ids = new Set<ReturnType<typeof setTimeout>>();
 

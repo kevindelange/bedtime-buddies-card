@@ -1,5 +1,5 @@
 import { nothing, svg, type SVGTemplateResult } from "lit";
-import { GOODNIGHT_POSITION } from "./layout";
+import { GOODNIGHT_POSITION } from "../layout";
 
 interface LineStyle {
   maxWidth: number;

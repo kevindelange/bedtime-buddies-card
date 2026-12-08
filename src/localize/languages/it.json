@@ -6,7 +6,7 @@
     "subtitle": "Facciamo brillare le stelle",
     "open": "Apri le stelline della nanna"
   },
-  "game": {
+  "scene": {
     "dialog": "Stelline della nanna",
     "close": "Chiudi",
     "goodnight_name": "Sogni d'oro, {name}",

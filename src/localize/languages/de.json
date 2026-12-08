@@ -6,7 +6,7 @@
     "subtitle": "Gemeinsam die Sterne leuchten lassen",
     "open": "Gute-Nacht-Sterne öffnen"
   },
-  "game": {
+  "scene": {
     "dialog": "Gute-Nacht-Sterne",
     "close": "Schließen",
     "goodnight_name": "Schlaf gut, {name}",

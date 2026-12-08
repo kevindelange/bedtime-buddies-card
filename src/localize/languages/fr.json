@@ -6,7 +6,7 @@
     "subtitle": "Faisons briller les étoiles",
     "open": "Ouvrir les étoiles du dodo"
   },
-  "game": {
+  "scene": {
     "dialog": "Étoiles du dodo",
     "close": "Fermer",
     "goodnight_name": "Dors bien, {name}",

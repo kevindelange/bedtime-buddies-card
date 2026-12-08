@@ -7,12 +7,12 @@ import {
   litStars,
   reached,
   windowOpacity,
-  type GameState,
-} from "./game-state";
+  type SceneState,
+} from "./scene-state";
 
 /** Lights stars in turn and keeps the results; a null result leaves the state as it was. */
 const lightAll = (indexes: number[]) =>
-  indexes.reduce<{ state: GameState; results: ReturnType<typeof lightStar>[] }>(
+  indexes.reduce<{ state: SceneState; results: ReturnType<typeof lightStar>[] }>(
     ({ state, results }, index) => {
       const result = lightStar(state, index);
       return { state: result?.state ?? state, results: [...results, result] };
@@ -20,7 +20,7 @@ const lightAll = (indexes: number[]) =>
     { state: INITIAL_STATE, results: [] },
   );
 
-describe("game state", () => {
+describe("scene state", () => {
   it("starts with three sleeping stars", () => {
     expect(litStars(INITIAL_STATE)).toEqual([false, false, false]);
     expect(litCount(INITIAL_STATE)).toBe(0);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { STAR_POSITIONS } from "../art/layout";
+import { STAR_POSITIONS } from "../../art/layout";
 import { COOLDOWN_MS, HIT_RADIUS, HitTester, clientToViewBox, findStar } from "./hit-test";
 
 const none = [false, false, false];

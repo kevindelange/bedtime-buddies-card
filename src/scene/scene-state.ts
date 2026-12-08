@@ -1,24 +1,24 @@
 import { STAR_COUNT } from "../config/defaults";
 
 /** Immutable: `lightStar` returns a new state, so a Lit property can hold it as it is. */
-export interface GameState {
+export interface SceneState {
   /** Per star (by position): the n-th star that was switched on, 1-based, or undefined. */
   readonly order: readonly (number | undefined)[];
 }
 
-export const INITIAL_STATE: GameState = {
+export const INITIAL_STATE: SceneState = {
   order: Array.from({ length: STAR_COUNT }, () => undefined),
 };
 
-export const litStars = (state: GameState): boolean[] =>
+export const litStars = (state: SceneState): boolean[] =>
   state.order.map((order) => order !== undefined);
 
-export const litCount = (state: GameState): number => litStars(state).filter(Boolean).length;
+export const litCount = (state: SceneState): number => litStars(state).filter(Boolean).length;
 
-export const isComplete = (state: GameState): boolean => litCount(state) === STAR_COUNT;
+export const isComplete = (state: SceneState): boolean => litCount(state) === STAR_COUNT;
 
 export interface LightResult {
-  state: GameState;
+  state: SceneState;
   /** 1-based: the n-th star that was switched on. */
   order: number;
   /** True exactly once: when the last star is switched on. */
@@ -26,7 +26,7 @@ export interface LightResult {
 }
 
 /** null when the star was already on or does not exist. */
-export const lightStar = (state: GameState, index: number): LightResult | null => {
+export const lightStar = (state: SceneState, index: number): LightResult | null => {
   if (!Number.isInteger(index) || index < 0 || index >= STAR_COUNT) return null;
   if (state.order[index] !== undefined) return null;
   const order = litCount(state) + 1;

@@ -1,5 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
-import type { Point } from "./layout";
+import type { Point } from "../layout";
 import { mulberry32 } from "./random";
 
 export interface SkyDot {

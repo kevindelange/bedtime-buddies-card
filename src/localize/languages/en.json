@@ -6,7 +6,7 @@
     "subtitle": "Let the stars shine together",
     "open": "Open bedtime stars"
   },
-  "game": {
+  "scene": {
     "dialog": "Bedtime stars",
     "close": "Close",
     "goodnight_name": "Sleep tight, {name}",

@@ -1,7 +1,7 @@
 import { html, type TemplateResult } from "lit";
 import { when } from "lit/directives/when.js";
-import { closeIcon, warningIcon } from "../art/icons";
-import type { LocalizeFunc } from "../localize/localize";
+import { closeIcon, warningIcon } from "../../art/icons";
+import type { LocalizeFunc } from "../../localize/localize";
 
 export interface Failure {
   label: string;
@@ -30,21 +30,21 @@ export const renderControls = ({
       ${when(failed, () => html`
         <button
           class="warning"
-          aria-label=${localize("game.warning_button")}
+          aria-label=${localize("scene.warning_button")}
           aria-expanded=${panelOpen ? "true" : "false"}
           @click=${onTogglePanel}
         >
           ${warningIcon}
         </button>
       `)}
-      <button class="close" aria-label=${localize("game.close")} @click=${onClose}>
+      <button class="close" aria-label=${localize("scene.close")} @click=${onClose}>
         ${closeIcon}
       </button>
     </div>
     ${when(failed && panelOpen, () => html`
       <div class="panel" role="status">
-        <strong>${localize("game.warning_title")}</strong>
-        ${localize("game.warning_text")}
+        <strong>${localize("scene.warning_title")}</strong>
+        ${localize("scene.warning_text")}
         <ul>
           ${failures.map((f) => html`<li>${f.label}: ${f.message}</li>`)}
         </ul>
