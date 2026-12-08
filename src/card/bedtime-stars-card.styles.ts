@@ -1,5 +1,5 @@
 import { css } from "lit";
-import { roundedFont } from "./fonts";
+import { roundedFont } from "../styles/fonts";
 
 export const cardStyles = css`
   :host {

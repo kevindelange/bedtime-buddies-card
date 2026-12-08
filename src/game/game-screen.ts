@@ -2,21 +2,27 @@ import { html, LitElement, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
 import { renderGoodnight } from "../art/goodnight";
+import { goodnightStyles } from "../art/goodnight.styles";
 import { renderHills } from "../art/hills";
+import { hillStyles } from "../art/hills.styles";
 import { STAR_POSITIONS, VIEWBOX_ATTRIBUTE } from "../art/layout";
 import { moon, moonDefs, shootingStar } from "../art/moon";
+import { moonStyles } from "../art/moon.styles";
 import { renderMiss, sky } from "../art/sky";
+import { skyStyles } from "../art/sky.styles";
 import { renderStar, starDefs, type StarLook } from "../art/stars";
+import { starStyles } from "../art/stars.styles";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
-import { gameStyles } from "../styles/game-styles";
 import { defineOnce } from "../utils/define";
 import { renderControls, type Failure } from "./controls";
+import { controlsStyles } from "./controls.styles";
 import { EndingController } from "./ending-controller";
 import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./game-state";
 import { HitTester, type TouchPhase } from "./hit-test";
 import { MissController } from "./miss-controller";
+import { gameScreenStyles } from "./game-screen.styles";
 import { ModalController } from "./modal-controller";
 import { svgPoint } from "./svg-point";
 
@@ -36,7 +42,15 @@ export interface StarLitDetail {
  * @fires game-closed - Closed with the close button or by `auto_close`, and removed.
  */
 export class BedtimeStarsGame extends LitElement {
-  static override styles = gameStyles;
+  static override styles = [
+    gameScreenStyles,
+    skyStyles,
+    hillStyles,
+    starStyles,
+    moonStyles,
+    goodnightStyles,
+    controlsStyles,
+  ];
 
   static override properties = {
     _state: { state: true },

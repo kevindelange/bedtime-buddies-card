@@ -9,7 +9,7 @@ import { validateConfig } from "../config/validate";
 import { BedtimeStarsGame, GAME_TAG } from "../game/game-screen";
 import { vibrate } from "../game/haptics";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
-import { cardStyles } from "../styles/card-styles";
+import { cardStyles } from "./bedtime-stars-card.styles";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
