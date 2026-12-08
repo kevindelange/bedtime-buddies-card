@@ -3,6 +3,7 @@ import { classMap } from "lit/directives/class-map.js";
 
 import type { FigureLook } from "../figure";
 import type { Point } from "../layout";
+import { sparklePath } from "../sparkle/sparkle";
 import { zzz } from "./parts";
 
 /** Drawn around 0,0; both poses stand on the same spot. */
@@ -16,7 +17,38 @@ export interface Animal {
   asleep: SVGTemplateResult;
 }
 
-/** Both poses are always there; the asleep one fades in, so nothing jumps. */
+/** Where the little stars of the tuck-in float to, from above the head. */
+const PUFF = [
+  { dx: -40, dy: -44, size: 7 },
+  { dx: -14, dy: -66, size: 5.5 },
+  { dx: 14, dy: -60, size: 8 },
+  { dx: 38, dy: -40, size: 5.5 },
+  { dx: -52, dy: -14, size: 5 },
+  { dx: 50, dy: -12, size: 5 },
+] as const;
+
+/** A soft light behind every animal asleep, so it shows which ones are tucked in. */
+export const animalDefs = svg`
+  <radialGradient id="animal-nightlight">
+    <stop offset="0" stop-color="#ffd98a" stop-opacity=".34"></stop>
+    <stop offset=".55" stop-color="#ffc56b" stop-opacity=".12"></stop>
+    <stop offset="1" stop-color="#ffc56b" stop-opacity="0"></stop>
+  </radialGradient>
+`;
+
+/** The moment an animal is tucked in: little stars and one big "Z" float up, once. */
+const tuckIn = ({ x, y }: Point): SVGTemplateResult => svg`
+  <g class="tuck-in" transform="translate(${x} ${y})">
+    ${PUFF.map(({ dx, dy, size }) => svg`<path class="puff" d=${sparklePath(size)}
+      style="--dx:${dx}px;--dy:${dy}px"></path>`)}
+    <text class="big-z" font-size="30">Z</text>
+  </g>
+`;
+
+/**
+ * Both poses are always there, so nothing jumps: when tucked in, the awake one stretches as if
+ * yawning and fades, and the asleep one flops down in its place.
+ */
 export const animalRenderer = (animals: readonly Animal[]) =>
   (index: number, look: FigureLook): SVGTemplateResult => {
     const animal = animals[index];
@@ -25,11 +57,15 @@ export const animalRenderer = (animals: readonly Animal[]) =>
     return svg`
       <g transform="translate(${animal.at.x} ${animal.at.y}) scale(${animal.scale ?? 1})">
         <g class=${classMap(classes)}>
-          <g class="pose awake"><g class="fidget">${animal.awake}</g></g>
+          <circle class="nightlight" r="66" fill="url(#animal-nightlight)"></circle>
+          <g class="pose awake">
+            <g class="stretch"><g class="fidget">${animal.awake}</g></g>
+          </g>
           <g class="pose asleep">
             <g class="settle"><g class="breathe">${animal.asleep}</g></g>
             ${zzz(animal.z)}
           </g>
+          ${tuckIn(animal.z)}
         </g>
       </g>
     `;

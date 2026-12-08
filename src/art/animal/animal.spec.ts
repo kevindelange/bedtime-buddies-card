@@ -32,6 +32,13 @@ describe("animalRenderer", () => {
     expect(drawn?.querySelector(".asleep")).not.toBeNull();
   });
 
+  it("has a tuck-in of little stars and a big Z, and a light that shows it is asleep", () => {
+    const drawn = draw(2, "done");
+    expect(drawn?.querySelectorAll(".tuck-in .puff")).toHaveLength(6);
+    expect(drawn?.querySelector(".tuck-in .big-z")?.textContent).toBe("Z");
+    expect(drawn?.querySelector(".nightlight")).not.toBeNull();
+  });
+
   it("draws nothing for a figure it does not have", () => {
     expect(draw(3, "waiting")).toBeNull();
   });

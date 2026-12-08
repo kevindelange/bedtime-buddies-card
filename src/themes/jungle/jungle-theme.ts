@@ -1,6 +1,6 @@
 import { svg } from "lit";
 
-import { animalRenderer } from "../../art/animal/animal";
+import { animalDefs, animalRenderer } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moon, moonDefs } from "../../art/moon/moon";
@@ -28,6 +28,7 @@ export const jungleTheme: SceneTheme = {
   renderBackdrop: ({ done }) => renderBackdrop(done),
   defs: svg`
     ${moonDefs}
+    ${animalDefs}
     <linearGradient id="jungle-beak" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ff7a3d"></stop>
       <stop offset=".55" stop-color="#ffb347"></stop>
