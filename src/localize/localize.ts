@@ -52,10 +52,16 @@ export const fillName = (template: string, name: string | undefined): string => 
     .trim();
 };
 
-/** With `{name}` still in them, as the editor shows them. */
-export const defaultEndTexts = (localize: LocalizeFunc): { text: string; subtext: string } => ({
+/**
+ * With `{name}` still in them, as the editor shows them. `watchingKey`: the theme's second
+ * line, such as "scene.watching".
+ */
+export const defaultEndTexts = (
+  localize: LocalizeFunc,
+  watchingKey: string,
+): { text: string; subtext: string } => ({
   text: localize("scene.goodnight_name"),
-  subtext: localize("scene.watching"),
+  subtext: localize(watchingKey),
 });
 
 export const endTexts = (
@@ -65,8 +71,9 @@ export const endTexts = (
     goodnightText: string | undefined;
     goodnightSubtext: string | undefined;
   },
+  watchingKey: string,
 ): { text: string; subtext: string } => {
-  const defaults = defaultEndTexts(localize);
+  const defaults = defaultEndTexts(localize, watchingKey);
   return {
     text: fillName(config.goodnightText ?? defaults.text, config.childName),
     subtext: fillName(config.goodnightSubtext ?? defaults.subtext, config.childName),

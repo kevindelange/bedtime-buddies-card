@@ -1,7 +1,7 @@
 import { actionName, isPerformAction, parseActionName } from "../actions/perform-action";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
-import { DEFAULTS, KNOWN_KEYS, STAR_COUNT, SUPPORTED_ACTIONS } from "./defaults";
+import { DEFAULTS, FIGURE_COUNT, KNOWN_KEYS, SUPPORTED_ACTIONS } from "./defaults";
 import type { ResolvedConfig } from "./types";
 
 export interface ValidationResult {
@@ -94,11 +94,11 @@ const starActions = (
   const value = raw["star_actions"];
   if (value === undefined || value === null) return [undefined, undefined, undefined];
   if (!Array.isArray(value)) {
-    throw new Error(`"star_actions" must be a list of up to ${STAR_COUNT} actions.`);
+    throw new Error(`"star_actions" must be a list of up to ${FIGURE_COUNT} actions.`);
   }
-  if (value.length > STAR_COUNT) {
+  if (value.length > FIGURE_COUNT) {
     throw new Error(
-      `"star_actions" has ${value.length} items, but there are only ${STAR_COUNT} stars.`,
+      `"star_actions" has ${value.length} items, but there are only ${FIGURE_COUNT} stars.`,
     );
   }
   const items = value as unknown[];

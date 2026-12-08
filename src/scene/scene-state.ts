@@ -1,53 +1,43 @@
-import { STAR_COUNT } from "../config/defaults";
+import { FIGURE_COUNT } from "../config/defaults";
 
-/** Immutable: `lightStar` returns a new state, so a Lit property can hold it as it is. */
+/** Immutable: `tapFigure` returns a new state, so a Lit property can hold it as it is. */
 export interface SceneState {
-  /** Per star (by position): the n-th star that was switched on, 1-based, or undefined. */
+  /** Per figure (by position): the n-th figure that was tapped, 1-based, or undefined. */
   readonly order: readonly (number | undefined)[];
 }
 
 export const INITIAL_STATE: SceneState = {
-  order: Array.from({ length: STAR_COUNT }, () => undefined),
+  order: Array.from({ length: FIGURE_COUNT }, () => undefined),
 };
 
-export const litStars = (state: SceneState): boolean[] =>
+export const doneFigures = (state: SceneState): boolean[] =>
   state.order.map((order) => order !== undefined);
 
-export const litCount = (state: SceneState): number => litStars(state).filter(Boolean).length;
+export const doneCount = (state: SceneState): number => doneFigures(state).filter(Boolean).length;
 
-export const isComplete = (state: SceneState): boolean => litCount(state) === STAR_COUNT;
+export const isComplete = (state: SceneState): boolean => doneCount(state) === FIGURE_COUNT;
 
-export interface LightResult {
+export interface TapResult {
   state: SceneState;
-  /** 1-based: the n-th star that was switched on. */
+  /** 1-based: the n-th figure that was tapped. */
   order: number;
-  /** True exactly once: when the last star is switched on. */
+  /** True exactly once: for the last figure. */
   complete: boolean;
 }
 
-/** null when the star was already on or does not exist. */
-export const lightStar = (state: SceneState, index: number): LightResult | null => {
-  if (!Number.isInteger(index) || index < 0 || index >= STAR_COUNT) return null;
+/** null when the figure was already done or does not exist. */
+export const tapFigure = (state: SceneState, index: number): TapResult | null => {
+  if (!Number.isInteger(index) || index < 0 || index >= FIGURE_COUNT) return null;
   if (state.order[index] !== undefined) return null;
-  const order = litCount(state) + 1;
+  const order = doneCount(state) + 1;
   const next = { order: state.order.map((o, i) => (i === index ? order : o)) };
-  return { state: next, order, complete: order === STAR_COUNT };
+  return { state: next, order, complete: order === FIGURE_COUNT };
 };
 
-/** After the third star, in this order (see TIMELINE). */
-export const PHASES = ["lighting", "moon", "settled", "shooting"] as const;
+/** Before and after the last figure, in this order (see TIMELINE). */
+export const PHASES = ["ritual", "ending", "settled", "night"] as const;
 
 export type Phase = (typeof PHASES)[number];
 
 export const reached = (phase: Phase, target: Phase): boolean =>
   PHASES.indexOf(phase) >= PHASES.indexOf(target);
-
-/** Indexed by the number of lit stars. */
-export const WINDOW_OPACITY = [1, 0.7, 0.45, 0.22] as const;
-
-export const NIGHT_LIGHT_OPACITY = 0.12;
-
-export const windowOpacity = (litCount: number, houseAsleep = false): number =>
-  houseAsleep
-    ? NIGHT_LIGHT_OPACITY
-    : (WINDOW_OPACITY[Math.max(0, Math.min(STAR_COUNT, litCount))] ?? 1);

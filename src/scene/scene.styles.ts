@@ -32,9 +32,7 @@ export const sceneStyles = css`
     color: inherit;
     overflow: hidden;
     outline: none;
-    background:
-      radial-gradient(70% 45% at 50% 42%, rgba(107, 91, 214, 0.28), transparent),
-      linear-gradient(#070b2a 0%, #151a52 45%, #2f2766 80%, #45306f 100%);
+    background: #070b2a;
   }
 
   .dialog::backdrop {
@@ -51,7 +49,6 @@ export const sceneStyles = css`
     display: block;
   }
 
-  .sky,
   .fg {
     position: absolute;
     inset: 0;

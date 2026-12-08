@@ -1,38 +1,45 @@
-import { type Point, STAR_POSITIONS, VIEWBOX } from "../../art/layout";
+import { type Point, VIEWBOX } from "../../art/layout";
 
-/** Generous on purpose: a star is about 55 units wide. */
+/** Generous on purpose: a figure is about 55 units wide. */
 export const HIT_RADIUS = 84;
 
 export const COOLDOWN_MS = 700;
 
-/** The closest star that is still off and within the hitbox. */
-export const findStar = (point: Point, lit: readonly boolean[]): number | null => {
-  const [closest] = STAR_POSITIONS
-    .map((star, index) => ({ index, distance: Math.hypot(point.x - star.x, point.y - star.y) }))
-    .filter(({ index, distance }) => !lit[index] && distance <= HIT_RADIUS)
+/** The closest figure that is not done yet and within the hitbox. */
+export const findFigure = (
+  point: Point,
+  figures: readonly Point[],
+  done: readonly boolean[],
+): number | null => {
+  const [closest] = figures
+    .map(({ x, y }, index) => ({ index, distance: Math.hypot(point.x - x, point.y - y) }))
+    .filter(({ index, distance }) => !done[index] && distance <= HIT_RADIUS)
     .sort((a, b) => a.distance - b.distance);
   return closest?.index ?? null;
 };
 
 export type TouchPhase = "start" | "end";
 
-export type TouchOutcome = { kind: "star"; index: number } | { kind: "miss" } | { kind: "ignored" };
+export type TouchOutcome = { kind: "figure"; index: number } | { kind: "miss" } | { kind: "ignored" };
 
 /**
- * A touch counts when it starts or ends on a star, so long presses and swipes work too.
+ * A touch counts when it starts or ends on a figure, so long presses and swipes work too.
  * A miss only twinkles at the start, so one tap never twinkles twice.
  */
 export class HitTester {
   private cooldownUntil = -Infinity;
 
-  constructor(private readonly cooldownMs = COOLDOWN_MS) {}
+  constructor(
+    private readonly figures: readonly Point[],
+    private readonly cooldownMs = COOLDOWN_MS,
+  ) {}
 
-  test(point: Point, phase: TouchPhase, now: number, lit: readonly boolean[]): TouchOutcome {
+  test(point: Point, phase: TouchPhase, now: number, done: readonly boolean[]): TouchOutcome {
     if (now < this.cooldownUntil) return { kind: "ignored" };
-    const index = findStar(point, lit);
+    const index = findFigure(point, this.figures, done);
     if (index !== null) {
       this.cooldownUntil = now + this.cooldownMs;
-      return { kind: "star", index };
+      return { kind: "figure", index };
     }
     return phase === "start" ? { kind: "miss" } : { kind: "ignored" };
   }

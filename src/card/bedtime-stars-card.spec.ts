@@ -72,7 +72,7 @@ describe("bedtime-stars-card", () => {
   it("opens the scene on body and opens a fresh scene every time", async () => {
     const { card } = createCard();
     const first = await openScene(card);
-    first.lightStar(0);
+    first.tapFigure(0);
     first.close();
     const second = await openScene(card);
     expect(second).not.toBe(first);
@@ -88,9 +88,9 @@ describe("bedtime-stars-card", () => {
     });
     vi.useFakeTimers();
     const scene = await openScene(card);
-    scene.lightStar(2);
-    scene.lightStar(1);
-    scene.lightStar(0);
+    scene.tapFigure(2);
+    scene.tapFigure(1);
+    scene.tapFigure(0);
     const names = () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`);
     await vi.advanceTimersByTimeAsync(0);
     expect(names()).toEqual(["light.turn_off", "light.turn_on"]);
@@ -105,9 +105,9 @@ describe("bedtime-stars-card", () => {
       on_complete: { action: "perform-action", perform_action: "script.turn_on" },
     });
     const scene = await openScene(card);
-    scene.lightStar(0);
-    scene.lightStar(1);
-    scene.lightStar(2);
+    scene.tapFigure(0);
+    scene.tapFigure(1);
+    scene.tapFigure(2);
     scene.close();
     await vi.advanceTimersByTimeAsync(1000);
     expect(callService).toHaveBeenCalledTimes(2);
@@ -117,12 +117,12 @@ describe("bedtime-stars-card", () => {
     const vibrate = vi.fn(() => true);
     Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });
     const on = await openScene(createCard().card);
-    on.lightStar(0);
+    on.tapFigure(0);
     expect(vibrate).toHaveBeenCalledWith(35);
     on.close();
     vibrate.mockClear();
     const off = await openScene(createCard({ vibration: false }).card);
-    off.lightStar(0);
+    off.tapFigure(0);
     expect(vibrate).not.toHaveBeenCalled();
   });
 
@@ -133,13 +133,13 @@ describe("bedtime-stars-card", () => {
     });
     callService.mockRejectedValueOnce(new Error("Entity not found"));
     const scene = await openScene(card);
-    scene.lightStar(1);
+    scene.tapFigure(1);
     await flush();
     await scene.updateComplete;
     expect(warn).toHaveBeenCalled();
     expect(scene.shadowRoot?.querySelector("button.warning")).not.toBeNull();
-    scene.lightStar(0);
-    scene.lightStar(2);
+    scene.tapFigure(0);
+    scene.tapFigure(2);
     await scene.updateComplete;
     expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
   });

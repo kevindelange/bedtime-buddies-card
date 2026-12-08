@@ -1,4 +1,5 @@
-export const STAR_COUNT = 3;
+/** Always three: three stars, or three animals in another theme. */
+export const FIGURE_COUNT = 3;
 
 export const DEFAULTS = {
   sound: true,

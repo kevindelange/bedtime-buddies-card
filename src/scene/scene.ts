@@ -1,57 +1,45 @@
-import { html, LitElement, type TemplateResult } from "lit";
+import { adoptStyles, html, LitElement, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
 
 import { renderGoodnight } from "../art/goodnight/goodnight";
 import { goodnightStyles } from "../art/goodnight/goodnight.styles";
-import { renderHills } from "../art/hills/hills";
-import { hillStyles } from "../art/hills/hills.styles";
-import { STAR_POSITIONS, VIEWBOX_ATTRIBUTE } from "../art/layout";
-import { moon, moonDefs, shootingStar } from "../art/moon/moon";
-import { moonStyles } from "../art/moon/moon.styles";
-import { renderMiss, sky } from "../art/sky/sky";
-import { skyStyles } from "../art/sky/sky.styles";
-import { renderStar, starDefs, type StarLook } from "../art/stars/stars";
-import { starStyles } from "../art/stars/stars.styles";
+import { VIEWBOX_ATTRIBUTE } from "../art/layout";
+import { renderMiss } from "../art/sparkle/sparkle";
+import { sparkleStyles } from "../art/sparkle/sparkle.styles";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
+import type { FigureLook, SceneTheme } from "../themes/theme";
 import { defineOnce } from "../utils/define";
 import { type Failure, renderControls } from "./controls/controls";
 import { controlsStyles } from "./controls/controls.styles";
 import { EndingController } from "./ending/ending-controller";
 import { ModalController } from "./modal/modal-controller";
 import { sceneStyles } from "./scene.styles";
-import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./scene-state";
+import { doneCount, doneFigures, INITIAL_STATE, reached, tapFigure } from "./scene-state";
 import { HitTester, type TouchPhase } from "./touch/hit-test";
 import { MissController } from "./touch/miss-controller";
 import { svgPoint } from "./touch/svg-point";
 
 export const SCENE_TAG = "bedtime-stars-scene";
 
-export interface StarLitDetail {
-  /** 1-based: the n-th star that was switched on. */
+export interface FigureDoneDetail {
+  /** 1-based: the n-th figure that was tapped. */
   order: number;
-  /** True once: for the last star. */
+  /** True once: for the last figure. */
   complete: boolean;
 }
 
 /**
  * Lives on `document.body`. A new element every time, so the scene always starts over.
+ * Set `theme` before adding it to the page.
  *
- * @fires star-lit - A star was switched on.
+ * @fires figure-done - A figure was tapped for the first time.
  * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
  */
 export class BedtimeStarsScene extends LitElement {
-  static override styles = [
-    sceneStyles,
-    skyStyles,
-    hillStyles,
-    starStyles,
-    moonStyles,
-    goodnightStyles,
-    controlsStyles,
-  ];
+  static override styles = [sceneStyles, sparkleStyles, goodnightStyles, controlsStyles];
 
   static override properties = {
     _state: { state: true },
@@ -61,6 +49,7 @@ export class BedtimeStarsScene extends LitElement {
 
   config!: ResolvedConfig;
   localize!: LocalizeFunc;
+  theme!: SceneTheme;
   audio: AudioEngine | undefined;
 
   private _state = INITIAL_STATE;
@@ -70,7 +59,17 @@ export class BedtimeStarsScene extends LitElement {
   private readonly modal = new ModalController(this);
   private readonly ending = new EndingController(this);
   private readonly misses = new MissController(this);
-  private readonly hits = new HitTester();
+  private hits: HitTester | undefined;
+
+  /** The theme's styles follow the scene's own, per element: each scene has its own theme. */
+  protected override createRenderRoot(): HTMLElement | DocumentFragment {
+    const root = super.createRenderRoot();
+    adoptStyles(
+      root as ShadowRoot,
+      BedtimeStarsScene.finalizeStyles([BedtimeStarsScene.styles, this.theme.styles]),
+    );
+    return root;
+  }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
@@ -90,22 +89,22 @@ export class BedtimeStarsScene extends LitElement {
   }
 
   /** Public for tests. */
-  lightStar(index: number): void {
+  tapFigure(index: number): void {
     if (this.modal.released) return;
-    const result = lightStar(this._state, index);
+    const result = tapFigure(this._state, index);
     if (!result) return;
     this._state = result.state;
     if (this.config.sound) this.audio?.starBell(result.order);
     // A listener that throws is reported by the browser, but does not stop the scene.
     this.dispatchEvent(
-      new CustomEvent<StarLitDetail>("star-lit", {
+      new CustomEvent<FigureDoneDetail>("figure-done", {
         detail: { order: result.order, complete: result.complete },
       }),
     );
     if (result.complete) {
       this.ending.start({
         autoCloseMinutes: this.config.autoCloseMinutes,
-        onMoonRise: () => {
+        onEnding: () => {
           if (this.config.sound && this.config.lullaby) this.audio?.lullaby();
         },
         onAutoClose: () => {
@@ -121,8 +120,9 @@ export class BedtimeStarsScene extends LitElement {
     const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
     const point = fg && svgPoint(fg, event.clientX, event.clientY);
     if (!point) return;
-    const outcome = this.hits.test(point, phase, performance.now(), litStars(this._state));
-    if (outcome.kind === "star") this.lightStar(outcome.index);
+    this.hits ??= new HitTester(this.theme.figures);
+    const outcome = this.hits.test(point, phase, performance.now(), doneFigures(this._state));
+    if (outcome.kind === "figure") this.tapFigure(outcome.index);
     else if (outcome.kind === "miss") this.misses.add(point);
   }
 
@@ -134,44 +134,39 @@ export class BedtimeStarsScene extends LitElement {
     this.handlePointer(event, "end");
   };
 
-  private starLook(index: number): StarLook {
-    if (this._state.order[index] === undefined) return "off";
-    return reached(this.ending.phase, "settled") ? "watch" : "on";
+  private figureLook(index: number): FigureLook {
+    if (this._state.order[index] === undefined) return "waiting";
+    return reached(this.ending.phase, "settled") ? "settled" : "done";
   }
 
   protected override render(): TemplateResult {
+    const theme = this.theme;
     const phase = this.ending.phase;
-    const { text, subtext } = endTexts(this.localize, this.config);
+    const { text, subtext } = endTexts(this.localize, this.config, theme.watchingKey);
     const classes = {
-      "dialog": true,
-      "moon-up": reached(phase, "moon"),
-      "settled": reached(phase, "settled"),
-      "shooting": reached(phase, "shooting"),
+      dialog: true,
+      ending: reached(phase, "ending"),
+      settled: reached(phase, "settled"),
+      night: reached(phase, "night"),
     };
 
     return html`
       <dialog class=${classMap(classes)} aria-label=${this.localize("scene.dialog")} tabindex="-1">
         <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
-          <svg
-            class="sky"
-            viewBox=${VIEWBOX_ATTRIBUTE}
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            ${sky}
-          </svg>
-          ${renderHills(windowOpacity(litCount(this._state), reached(phase, "settled")))}
+          ${theme.renderBackdrop({ done: doneCount(this._state), phase })}
           <svg
             class="fg"
             viewBox=${VIEWBOX_ATTRIBUTE}
             preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
-            <defs>${starDefs}${moonDefs}</defs>
-            ${shootingStar} ${moon}
-            ${STAR_POSITIONS.map((_, i) => renderStar(i, this.starLook(i), this._state.order[i]))}
+            <defs>${theme.defs}</defs>
+            ${theme.scenery}
+            ${theme.figures.map((_, i) =>
+              theme.renderFigure(i, this.figureLook(i), this._state.order[i]))}
+            ${theme.front}
             ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
-            ${renderGoodnight(text, subtext)}
+            ${renderGoodnight(text, subtext, theme.goodnight)}
           </svg>
         </div>
         ${renderControls({
@@ -197,7 +192,7 @@ declare global {
     "bedtime-stars-scene": BedtimeStarsScene;
   }
   interface HTMLElementEventMap {
-    "star-lit": CustomEvent<StarLitDetail>;
+    "figure-done": CustomEvent<FigureDoneDetail>;
     "scene-closed": Event;
   }
 }

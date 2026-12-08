@@ -1,9 +1,16 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 
-import { STAR_POSITIONS } from "../layout";
-import { sparklePath } from "../sky/sky";
+import type { Point } from "../../../art/layout";
+import { sparklePath } from "../../../art/sparkle/sparkle";
+import type { FigureLook } from "../../theme";
 import { awakeFace, sleepingFace } from "./faces";
+
+export const STAR_POSITIONS: readonly Point[] = [
+  { x: 92, y: 345 },
+  { x: 200, y: 262 },
+  { x: 308, y: 345 },
+];
 
 export const starPoints = (outer = 46, inner = 23): string =>
   Array.from({ length: 10 }, (_, i) => {
@@ -29,8 +36,6 @@ export const starDefs = svg`
   </filter>
 `;
 
-export type StarLook = "off" | "on" | "watch";
-
 export const POP_SCALES = [1.32, 1.2, 1.1] as const;
 
 const SPARKS = Array.from({ length: 12 }, (_, i) => {
@@ -54,16 +59,20 @@ const burst = svg`
 `;
 
 /** `order`: 1, 2 or 3, when this star was switched on. */
-export const renderStar = (index: number, look: StarLook, order?: number): SVGTemplateResult => {
+export const renderStar = (
+  index: number,
+  look: FigureLook,
+  order: number | undefined,
+): SVGTemplateResult => {
   const pop = order === undefined ? POP_SCALES[0] : (POP_SCALES[order - 1] ?? POP_SCALES[0]);
   const position = STAR_POSITIONS[index] ?? { x: 0, y: 0 };
-  const on = look !== "off";
+  const on = look !== "waiting";
   const classes = {
     "star": true,
     [`star-${index}`]: true,
     "is-on": on,
     "is-off": !on,
-    "is-watch": look === "watch",
+    "is-watch": look === "settled",
   };
   return svg`
     <g transform="translate(${position.x} ${position.y})">

@@ -1,6 +1,6 @@
 import { nothing, svg, type SVGTemplateResult } from "lit";
 
-import { GOODNIGHT_POSITION } from "../layout";
+import { VIEWBOX } from "../layout";
 
 interface LineStyle {
   maxWidth: number;
@@ -25,13 +25,17 @@ const line = (
   className: string,
 ): SVGTemplateResult | typeof nothing =>
   text
-    ? svg`<text class=${className} x=${GOODNIGHT_POSITION.x} y=${y} text-anchor="middle"
+    ? svg`<text class=${className} x=${VIEWBOX.width / 2} y=${y} text-anchor="middle"
         fill="#fff6d5" font-size=${fitFontSize(text, style)} font-weight=${style.weight}
         >${text}</text>`
     : nothing;
 
-/** An empty line is left out. */
-export const renderGoodnight = (text: string, subtext: string): SVGTemplateResult => svg`
-  ${line(text, GOODNIGHT_POSITION.text, TEXT, "goodnight")}
-  ${line(subtext, GOODNIGHT_POSITION.subtext, SUBTEXT, "goodnight goodnight-sub")}
+/** Centred; `baselines` in viewBox units. An empty line is left out. */
+export const renderGoodnight = (
+  text: string,
+  subtext: string,
+  baselines: { text: number; subtext: number },
+): SVGTemplateResult => svg`
+  ${line(text, baselines.text, TEXT, "goodnight")}
+  ${line(subtext, baselines.subtext, SUBTEXT, "goodnight goodnight-sub")}
 `;

@@ -15,7 +15,7 @@ export const moonStyles = css`
       opacity ${TIMELINE.moonRiseDuration}ms ease-out,
       transform ${TIMELINE.moonRiseDuration}ms ease-out;
   }
-  .moon-up .moon {
+  .ending .moon {
     opacity: 1;
     transform: none;
   }
@@ -35,7 +35,7 @@ export const moonStyles = css`
   .shooting-star {
     opacity: 0;
   }
-  .shooting .shooting-star {
+  .night .shooting-star {
     animation: shoot ${TIMELINE.shootingStarLoop}ms linear infinite;
   }
   @keyframes shoot {

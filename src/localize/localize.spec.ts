@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import en from "./languages/en.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
 
+const WATCHING = "scene.watching";
+
 const languages = import.meta.glob<object>("./languages/*.json", {
   eager: true,
   import: "default",
@@ -40,14 +42,14 @@ describe("localize", () => {
 
   it("fills in the child's name", () => {
     const none = { goodnightText: undefined, goodnightSubtext: undefined };
-    expect(endTexts(createLocalize("en"), { ...none, childName: "Mila" })).toEqual({
+    expect(endTexts(createLocalize("en"), { ...none, childName: "Mila" }, WATCHING)).toEqual({
       text: "Sleep tight, Mila",
       subtext: "The stars are watching over you",
     });
-    expect(endTexts(createLocalize("nl"), { ...none, childName: "Mila" }).text).toBe(
+    expect(endTexts(createLocalize("nl"), { ...none, childName: "Mila" }, WATCHING).text).toBe(
       "Slaap lekker, Mila",
     );
-    expect(endTexts(createLocalize("nl"), { ...none, childName: undefined }).text).toBe(
+    expect(endTexts(createLocalize("nl"), { ...none, childName: undefined }, WATCHING).text).toBe(
       "Slaap lekker",
     );
   });
@@ -60,8 +62,8 @@ describe("localize", () => {
   ])("says good night in %s, with and without a name", (language, named, unnamed) => {
     const none = { goodnightText: undefined, goodnightSubtext: undefined };
     const localize = createLocalize(language);
-    expect(endTexts(localize, { ...none, childName: "Mila" }).text).toBe(named);
-    expect(endTexts(localize, { ...none, childName: undefined }).text).toBe(unnamed);
+    expect(endTexts(localize, { ...none, childName: "Mila" }, WATCHING).text).toBe(named);
+    expect(endTexts(localize, { ...none, childName: undefined }, WATCHING).text).toBe(unnamed);
   });
 
   it("uses custom end texts, with the name filled in", () => {
@@ -70,7 +72,7 @@ describe("localize", () => {
         childName: "Mila",
         goodnightText: "Welterusten {name}",
         goodnightSubtext: "{name}, de sterren waken over je",
-      }),
+      }, WATCHING),
     ).toEqual({ text: "Welterusten Mila", subtext: "Mila, de sterren waken over je" });
   });
 

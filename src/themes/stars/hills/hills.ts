@@ -1,5 +1,17 @@
 import { html, type TemplateResult } from "lit";
 
+import { FIGURE_COUNT } from "../../../config/defaults";
+
+/** Indexed by the number of stars that are on. */
+export const WINDOW_OPACITY = [1, 0.7, 0.45, 0.22] as const;
+
+export const NIGHT_LIGHT_OPACITY = 0.12;
+
+export const windowOpacity = (starsOn: number, houseAsleep = false): number =>
+  houseAsleep
+    ? NIGHT_LIGHT_OPACITY
+    : (WINDOW_OPACITY[Math.max(0, Math.min(FIGURE_COUNT, starsOn))] ?? 1);
+
 export const renderHills = (windowOpacity: number): TemplateResult => html`
   <div class="hills" aria-hidden="true">
     <svg class="hill" viewBox="0 0 400 200" preserveAspectRatio="none">

@@ -1,6 +1,20 @@
 import { css } from "lit";
 
 export const skyStyles = css`
+  .dialog {
+    background:
+      radial-gradient(70% 45% at 50% 42%, rgba(107, 91, 214, 0.28), transparent),
+      linear-gradient(#070b2a 0%, #151a52 45%, #2f2766 80%, #45306f 100%);
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
   .twinkle {
     animation: twinkle var(--d) ease-in-out var(--delay) infinite alternate;
   }
@@ -10,26 +24,6 @@ export const skyStyles = css`
     }
     to {
       opacity: 1;
-    }
-  }
-
-  .miss {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .miss {
-    opacity: 0;
-    animation: miss 0.6s ease-out forwards;
-  }
-  @keyframes miss {
-    0% {
-      opacity: 0.9;
-      transform: scale(0.3);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.2) rotate(45deg);
     }
   }
 

@@ -1,8 +1,8 @@
-/** Milliseconds after the third star. */
+/** Milliseconds after the last figure. */
 export const TIMELINE = {
-  moon: 900,
+  ending: 900,
   moonRiseDuration: 2200,
-  settle: 3400,
-  shootingStars: 9000,
+  settled: 3400,
+  night: 9000,
   shootingStarLoop: 9000,
 } as const;

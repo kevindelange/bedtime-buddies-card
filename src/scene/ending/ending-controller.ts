@@ -5,21 +5,22 @@ import type { Phase } from "../scene-state";
 import { TIMELINE } from "./timeline";
 
 const PHASE_TIMES: readonly (readonly [Phase, number])[] = [
-  ["moon", TIMELINE.moon],
-  ["settled", TIMELINE.settle],
-  ["shooting", TIMELINE.shootingStars],
+  ["ending", TIMELINE.ending],
+  ["settled", TIMELINE.settled],
+  ["night", TIMELINE.night],
 ];
 
 export interface EndingOptions {
   /** 0: stay open. */
   autoCloseMinutes: number;
-  onMoonRise: () => void;
+  /** When the ending starts: the moment for the lullaby. */
+  onEnding: () => void;
   onAutoClose: () => void;
 }
 
-/** What happens after the third star, on a timeline. */
+/** What happens after the last figure, on a timeline. */
 export class EndingController implements ReactiveController {
-  private _phase: Phase = "lighting";
+  private _phase: Phase = "ritual";
   private started = false;
   private readonly timers = new Timers();
 
@@ -31,7 +32,7 @@ export class EndingController implements ReactiveController {
     return this._phase;
   }
 
-  start({ autoCloseMinutes, onMoonRise, onAutoClose }: EndingOptions): void {
+  start({ autoCloseMinutes, onEnding, onAutoClose }: EndingOptions): void {
     if (this.started) return;
     this.started = true;
     PHASE_TIMES.forEach(([phase, ms]) => {
@@ -40,7 +41,7 @@ export class EndingController implements ReactiveController {
         this.host.requestUpdate();
       }, ms);
     });
-    this.timers.set(onMoonRise, TIMELINE.moon);
+    this.timers.set(onEnding, TIMELINE.ending);
     if (autoCloseMinutes > 0) this.timers.set(onAutoClose, autoCloseMinutes * 60_000);
   }
 

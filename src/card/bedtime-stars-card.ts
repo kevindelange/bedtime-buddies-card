@@ -9,6 +9,7 @@ import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
+import { starsTheme } from "../themes/stars/stars-theme";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
@@ -76,6 +77,7 @@ export class BedtimeStarsCard extends LitElement {
     const scene = document.createElement(SCENE_TAG);
     scene.config = config;
     scene.localize = localize;
+    scene.theme = starsTheme;
     // Inside this tap: iOS only allows audio after a user gesture.
     if (config.sound) {
       const audio = sharedAudioEngine();
@@ -88,7 +90,7 @@ export class BedtimeStarsCard extends LitElement {
       warn(`${label} failed:`, failure.error);
       scene.addFailure(label, failure.error);
     });
-    scene.addEventListener("star-lit", ({ detail }) => {
+    scene.addEventListener("figure-done", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
       void runStarActions(detail);
     });

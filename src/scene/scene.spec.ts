@@ -1,15 +1,22 @@
+import { css, html, svg } from "lit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
 import { createLocalize } from "../localize/localize";
+import { starsTheme } from "../themes/stars/stars-theme";
+import type { SceneTheme } from "../themes/theme";
 import { TIMELINE } from "./ending/timeline";
-import { BedtimeStarsScene, SCENE_TAG, type StarLitDetail } from "./scene";
+import { BedtimeStarsScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
 
-const createScene = (raw: Record<string, unknown> = {}): BedtimeStarsScene => {
+const createScene = (
+  raw: Record<string, unknown> = {},
+  theme: SceneTheme = starsTheme,
+): BedtimeStarsScene => {
   const scene = document.createElement(SCENE_TAG);
   scene.config = validateConfig({ type: "custom:bedtime-stars-card", ...raw }).config;
   scene.localize = createLocalize("en");
+  scene.theme = theme;
   document.body.append(scene);
   return scene;
 };
@@ -31,7 +38,62 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const testTheme: SceneTheme = {
+  figures: [
+    { x: 50, y: 50 },
+    { x: 200, y: 50 },
+    { x: 350, y: 50 },
+  ],
+  goodnight: { text: 600, subtext: 640 },
+  watchingKey: "editor.title",
+  styles: css`
+    .test-figure {
+      fill: red;
+    }
+  `,
+  renderBackdrop: ({ done, phase }) =>
+    html`<div class="backdrop" data-done=${done} data-phase=${phase}></div>`,
+  defs: svg`<g class="defs"></g>`,
+  scenery: svg`<g class="scenery"></g>`,
+  renderFigure: (index, look, order) =>
+    svg`<circle class=${`test-figure ${look}`} data-index=${index} data-order=${order ?? ""}>
+    </circle>`,
+  front: svg`<g class="front"></g>`,
+};
+
+const styleText = (root: ShadowRoot): string =>
+  [
+    ...root.adoptedStyleSheets.flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText)),
+    ...[...root.querySelectorAll("style")].map((style) => style.textContent),
+  ].join("\n");
+
 describe("scene", () => {
+  it("draws what its theme draws, with the theme's styles", async () => {
+    const scene = createScene({ child_name: "Mila" }, testTheme);
+    await scene.updateComplete;
+    const root = scene.shadowRoot!;
+    expect(root.querySelectorAll(".test-figure.waiting")).toHaveLength(3);
+    expect(["defs", "scenery", "front"].map((c) => root.querySelector(`.${c}`))).not.toContain(null);
+    expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
+    expect(root.querySelector(".goodnight-sub")?.textContent.trim()).toBe("Title");
+    expect(styleText(root)).toContain(".test-figure");
+    expect(styleText(root)).toContain(".controls");
+    expect(styleText(root)).not.toContain(".star");
+
+    scene.tapFigure(2);
+    await scene.updateComplete;
+    const done = root.querySelector(".test-figure.done");
+    expect([done?.getAttribute("data-index"), done?.getAttribute("data-order")]).toEqual(["2", "1"]);
+    expect(root.querySelector(".backdrop")?.getAttribute("data-done")).toBe("1");
+
+    scene.tapFigure(0);
+    scene.tapFigure(1);
+    vi.advanceTimersByTime(TIMELINE.settled);
+    await scene.updateComplete;
+    expect(root.querySelectorAll(".test-figure.settled")).toHaveLength(3);
+    expect(root.querySelector(".backdrop")?.getAttribute("data-phase")).toBe("settled");
+  });
+
   it("opens as a dialog on top of everything", async () => {
     const scene = createScene({ child_name: "Mila" });
     await scene.updateComplete;
@@ -45,17 +107,17 @@ describe("scene", () => {
     expect(scene.shadowRoot?.querySelectorAll(".is-off")).toHaveLength(3);
   });
 
-  it("rings, fires star-lit in lighting order and finishes once", async () => {
+  it("rings, fires figure-done in tapping order and finishes once", async () => {
     const { audio, engine } = fakeAudio();
     const scene = createScene();
     scene.audio = engine;
-    const lit: StarLitDetail[] = [];
-    scene.addEventListener("star-lit", ({ detail }) => lit.push(detail));
-    scene.lightStar(2);
-    scene.lightStar(2);
-    scene.lightStar(0);
-    scene.lightStar(1);
-    expect(lit).toEqual([
+    const done: FigureDoneDetail[] = [];
+    scene.addEventListener("figure-done", ({ detail }) => done.push(detail));
+    scene.tapFigure(2);
+    scene.tapFigure(2);
+    scene.tapFigure(0);
+    scene.tapFigure(1);
+    expect(done).toEqual([
       { order: 1, complete: false },
       { order: 2, complete: false },
       { order: 3, complete: true },
@@ -64,15 +126,15 @@ describe("scene", () => {
     await scene.updateComplete;
     expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
 
-    vi.advanceTimersByTime(TIMELINE.moon);
+    vi.advanceTimersByTime(TIMELINE.ending);
     expect(audio.lullaby).toHaveBeenCalledTimes(1);
     await scene.updateComplete;
-    expect(scene.shadowRoot?.querySelector(".dialog")?.classList.contains("moon-up")).toBe(true);
-    vi.advanceTimersByTime(TIMELINE.shootingStars);
+    expect(scene.shadowRoot?.querySelector(".dialog")?.classList.contains("ending")).toBe(true);
+    vi.advanceTimersByTime(TIMELINE.night);
     await scene.updateComplete;
     const classes = scene.shadowRoot?.querySelector(".dialog")?.classList;
     expect(classes?.contains("settled")).toBe(true);
-    expect(classes?.contains("shooting")).toBe(true);
+    expect(classes?.contains("night")).toBe(true);
     expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
     expect(scene.shadowRoot?.querySelector<SVGGElement>(".window")?.style.opacity).toBe("0.12");
     expect(scene.shadowRoot?.querySelector(".dim")).toBeNull();
@@ -80,9 +142,9 @@ describe("scene", () => {
 
   it("pops each next star a little less", async () => {
     const scene = createScene();
-    scene.lightStar(1);
-    scene.lightStar(2);
-    scene.lightStar(0);
+    scene.tapFigure(1);
+    scene.tapFigure(2);
+    scene.tapFigure(0);
     await scene.updateComplete;
     const pop = (i: number) =>
       scene.shadowRoot?.querySelector<SVGGElement>(`.star-${i}`)?.style.getPropertyValue("--pop");
@@ -115,9 +177,9 @@ describe("scene", () => {
     const scene = createScene({ sound: false });
     scene.audio = silent.engine;
     [0, 1, 2].forEach((i) => {
-      scene.lightStar(i);
+      scene.tapFigure(i);
     });
-    vi.advanceTimersByTime(TIMELINE.moon);
+    vi.advanceTimersByTime(TIMELINE.ending);
     expect(silent.audio.starBell).not.toHaveBeenCalled();
     expect(silent.audio.lullaby).not.toHaveBeenCalled();
     scene.close();
@@ -126,9 +188,9 @@ describe("scene", () => {
     const second = createScene({ lullaby: false });
     second.audio = bells.engine;
     [0, 1, 2].forEach((i) => {
-      second.lightStar(i);
+      second.tapFigure(i);
     });
-    vi.advanceTimersByTime(TIMELINE.moon);
+    vi.advanceTimersByTime(TIMELINE.ending);
     expect(bells.audio.starBell).toHaveBeenCalledTimes(3);
     expect(bells.audio.lullaby).not.toHaveBeenCalled();
   });
@@ -164,7 +226,7 @@ describe("scene", () => {
     scene.addEventListener("scene-closed", onClose);
     await scene.updateComplete;
     [0, 1, 2].forEach((i) => {
-      scene.lightStar(i);
+      scene.tapFigure(i);
     });
     expect(vi.getTimerCount()).toBeGreaterThan(0);
 
@@ -194,7 +256,7 @@ describe("scene", () => {
   it("closes by itself after auto_close minutes", () => {
     const scene = createScene({ auto_close: 2 });
     [0, 1, 2].forEach((i) => {
-      scene.lightStar(i);
+      scene.tapFigure(i);
     });
     vi.advanceTimersByTime(2 * 60_000 - 1);
     expect(scene.isConnected).toBe(true);
@@ -206,7 +268,7 @@ describe("scene", () => {
   it("stays open with auto_close 0", () => {
     const scene = createScene();
     [0, 1, 2].forEach((i) => {
-      scene.lightStar(i);
+      scene.tapFigure(i);
     });
     vi.advanceTimersByTime(60 * 60_000);
     expect(scene.isConnected).toBe(true);
@@ -214,7 +276,7 @@ describe("scene", () => {
 
   it("cleans up when removed from the page without the close button", () => {
     const scene = createScene();
-    scene.lightStar(0);
+    scene.tapFigure(0);
     scene.remove();
     expect(vi.getTimerCount()).toBe(0);
   });
