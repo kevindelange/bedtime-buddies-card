@@ -1,37 +1,46 @@
 import { STAR_COUNT } from "../config/defaults";
 
+/** Immutable: `lightStar` returns a new state, so a Lit property can hold it as it is. */
+export interface GameState {
+  /** Per star (by position): the n-th star that was switched on, 1-based, or undefined. */
+  readonly order: readonly (number | undefined)[];
+}
+
+export const INITIAL_STATE: GameState = {
+  order: Array.from({ length: STAR_COUNT }, () => undefined),
+};
+
+export const litStars = (state: GameState): boolean[] =>
+  state.order.map((order) => order !== undefined);
+
+export const litCount = (state: GameState): number => litStars(state).filter(Boolean).length;
+
+export const isComplete = (state: GameState): boolean => litCount(state) === STAR_COUNT;
+
 export interface LightResult {
+  state: GameState;
   /** 1-based: the n-th star that was switched on. */
   order: number;
   /** True exactly once: when the last star is switched on. */
   complete: boolean;
 }
 
-export class GameState {
-  private readonly litStars: boolean[] = Array.from({ length: STAR_COUNT }, () => false);
-  private litCount = 0;
+/** null when the star was already on or does not exist. */
+export const lightStar = (state: GameState, index: number): LightResult | null => {
+  if (!Number.isInteger(index) || index < 0 || index >= STAR_COUNT) return null;
+  if (state.order[index] !== undefined) return null;
+  const order = litCount(state) + 1;
+  const next = { order: state.order.map((o, i) => (i === index ? order : o)) };
+  return { state: next, order, complete: order === STAR_COUNT };
+};
 
-  get lit(): readonly boolean[] {
-    return this.litStars;
-  }
+/** After the third star, in this order (see TIMELINE). */
+export const PHASES = ["playing", "moon", "settled", "shooting"] as const;
 
-  get count(): number {
-    return this.litCount;
-  }
+export type Phase = (typeof PHASES)[number];
 
-  get complete(): boolean {
-    return this.litCount === STAR_COUNT;
-  }
-
-  /** null when the star was already on or does not exist. */
-  light(index: number): LightResult | null {
-    if (!Number.isInteger(index) || index < 0 || index >= STAR_COUNT) return null;
-    if (this.litStars[index]) return null;
-    this.litStars[index] = true;
-    this.litCount += 1;
-    return { order: this.litCount, complete: this.litCount === STAR_COUNT };
-  }
-}
+export const reached = (phase: Phase, target: Phase): boolean =>
+  PHASES.indexOf(phase) >= PHASES.indexOf(target);
 
 /** Indexed by the number of lit stars. */
 export const WINDOW_OPACITY = [1, 0.7, 0.45, 0.22] as const;

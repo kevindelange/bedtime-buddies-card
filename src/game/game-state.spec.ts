@@ -1,43 +1,72 @@
 import { describe, expect, it } from "vitest";
-import { GameState, windowOpacity } from "./game-state";
+import {
+  INITIAL_STATE,
+  isComplete,
+  lightStar,
+  litCount,
+  litStars,
+  reached,
+  windowOpacity,
+  type GameState,
+} from "./game-state";
 
-describe("GameState", () => {
+/** Lights stars in turn and keeps the results; a null result leaves the state as it was. */
+const lightAll = (indexes: number[]) =>
+  indexes.reduce<{ state: GameState; results: ReturnType<typeof lightStar>[] }>(
+    ({ state, results }, index) => {
+      const result = lightStar(state, index);
+      return { state: result?.state ?? state, results: [...results, result] };
+    },
+    { state: INITIAL_STATE, results: [] },
+  );
+
+describe("game state", () => {
   it("starts with three sleeping stars", () => {
-    const state = new GameState();
-    expect(state.lit).toEqual([false, false, false]);
-    expect(state.count).toBe(0);
-    expect(state.complete).toBe(false);
+    expect(litStars(INITIAL_STATE)).toEqual([false, false, false]);
+    expect(litCount(INITIAL_STATE)).toBe(0);
+    expect(isComplete(INITIAL_STATE)).toBe(false);
   });
 
   it("lets any star go first and counts in lighting order", () => {
-    const state = new GameState();
-    expect(state.light(2)).toEqual({ order: 1, complete: false });
-    expect(state.light(0)).toEqual({ order: 2, complete: false });
-    expect(state.light(1)).toEqual({ order: 3, complete: true });
-    expect(state.lit).toEqual([true, true, true]);
-    expect(state.complete).toBe(true);
+    const { state, results } = lightAll([2, 0, 1]);
+    expect(results.map((r) => r && { order: r.order, complete: r.complete })).toEqual([
+      { order: 1, complete: false },
+      { order: 2, complete: false },
+      { order: 3, complete: true },
+    ]);
+    expect(state.order).toEqual([2, 3, 1]);
+    expect(isComplete(state)).toBe(true);
+  });
+
+  it("never changes a state, but returns a new one", () => {
+    const result = lightStar(INITIAL_STATE, 1);
+    expect(result?.state).not.toBe(INITIAL_STATE);
+    expect(litCount(INITIAL_STATE)).toBe(0);
   });
 
   it("ignores a star that is already on", () => {
-    const state = new GameState();
-    state.light(1);
-    expect(state.light(1)).toBeNull();
-    expect(state.count).toBe(1);
+    const { state, results } = lightAll([1, 1]);
+    expect(results[1]).toBeNull();
+    expect(litCount(state)).toBe(1);
   });
 
   it("never counts more than three and completes only once", () => {
-    const state = new GameState();
-    const results = [0, 1, 2, 0, 1, 2].map((i) => state.light(i));
+    const { state, results } = lightAll([0, 1, 2, 0, 1, 2]);
     expect(results.filter((r) => r?.complete)).toHaveLength(1);
-    expect(state.count).toBe(3);
+    expect(litCount(state)).toBe(3);
   });
 
   it("ignores invalid indexes", () => {
-    const state = new GameState();
-    expect(state.light(-1)).toBeNull();
-    expect(state.light(3)).toBeNull();
-    expect(state.light(1.5)).toBeNull();
-    expect(state.count).toBe(0);
+    expect([-1, 3, 1.5].map((i) => lightStar(INITIAL_STATE, i))).toEqual([null, null, null]);
+  });
+});
+
+describe("reached", () => {
+  it("follows the phases in order", () => {
+    expect(reached("playing", "moon")).toBe(false);
+    expect(reached("moon", "moon")).toBe(true);
+    expect(reached("shooting", "settled")).toBe(true);
+    expect(reached("settled", "shooting")).toBe(false);
   });
 });
 

@@ -9,7 +9,16 @@ import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
 import { gameStyles } from "../styles/game-styles";
-import { GameState, windowOpacity } from "./game-state";
+import {
+  INITIAL_STATE,
+  lightStar,
+  litCount,
+  litStars,
+  reached,
+  windowOpacity,
+  type GameState,
+  type Phase,
+} from "./game-state";
 import { vibrate } from "./haptics";
 import { HistoryGuard } from "./history-guard";
 import { HitTester, clientToViewBox, type TouchPhase } from "./hit-test";
@@ -62,11 +71,8 @@ export class BedtimeStarsGame extends LitElement {
   static override styles = gameStyles;
 
   static override properties = {
-    _lit: { state: true },
-    _moonUp: { state: true },
-    _settled: { state: true },
-    _order: { state: true },
-    _shooting: { state: true },
+    _state: { state: true },
+    _phase: { state: true },
     _misses: { state: true },
     _failures: { state: true },
     _panelOpen: { state: true },
@@ -83,17 +89,12 @@ export class BedtimeStarsGame extends LitElement {
     vibrate(undefined);
   };
 
-  private _lit: readonly boolean[] = [false, false, false];
-  private _moonUp = false;
-  private _settled = false;
-  /** Per star index: when it was switched on (1, 2 or 3). */
-  private _order: readonly (number | undefined)[] = [undefined, undefined, undefined];
-  private _shooting = false;
+  private _state: GameState = INITIAL_STATE;
+  private _phase: Phase = "playing";
   private _misses: Miss[] = [];
   private _failures: Failure[] = [];
   private _panelOpen = false;
 
-  private readonly state = new GameState();
   private readonly hits = new HitTester();
   private readonly timers = new Timers();
   private readonly guard = new HistoryGuard();
@@ -198,7 +199,7 @@ export class BedtimeStarsGame extends LitElement {
     if (phase === "start" && event.cancelable) event.preventDefault();
     const point = this.toViewBox(event.clientX, event.clientY);
     if (!point) return;
-    const outcome = this.hits.test(point, phase, performance.now(), this.state.lit);
+    const outcome = this.hits.test(point, phase, performance.now(), litStars(this._state));
     if (outcome.kind === "star") this.lightStar(outcome.index);
     else if (outcome.kind === "miss") this.twinkle(point);
   }
@@ -206,10 +207,9 @@ export class BedtimeStarsGame extends LitElement {
   /** Public for tests and keyboard users. */
   lightStar(index: number): void {
     if (this.closed) return;
-    const result = this.state.light(index);
+    const result = lightStar(this._state, index);
     if (!result) return;
-    this._lit = [...this.state.lit];
-    this._order = this._order.map((o, i) => (i === index ? result.order : o));
+    this._state = result.state;
     if (this.config.sound) this.audio?.starBell(result.order);
     if (this.config.vibration) this.vibrate();
     try {
@@ -222,14 +222,14 @@ export class BedtimeStarsGame extends LitElement {
 
   private finish(): void {
     this.timers.set(() => {
-      this._moonUp = true;
+      this._phase = "moon";
       if (this.config.sound && this.config.lullaby) this.audio?.lullaby();
     }, TIMELINE.moon);
     this.timers.set(() => {
-      this._settled = true;
+      this._phase = "settled";
     }, TIMELINE.settle);
     this.timers.set(() => {
-      this._shooting = true;
+      this._phase = "shooting";
     }, TIMELINE.shootingStars);
     if (this.config.autoCloseMinutes > 0) {
       this.timers.set(() => {
@@ -248,8 +248,8 @@ export class BedtimeStarsGame extends LitElement {
   }
 
   private starLook(index: number): StarLook {
-    if (!this._lit[index]) return "off";
-    return this._settled ? "watch" : "on";
+    if (this._state.order[index] === undefined) return "off";
+    return reached(this._phase, "settled") ? "watch" : "on";
   }
 
   protected override render(): TemplateResult {
@@ -258,11 +258,10 @@ export class BedtimeStarsGame extends LitElement {
     const subFontSize = fitFontSize(subtext, END_SUBTEXT);
     const classes = [
       "dialog",
-      this._moonUp ? "moon-up" : "",
-      this._settled ? "settled" : "",
-      this._shooting ? "shooting" : "",
+      reached(this._phase, "moon") ? "moon-up" : "",
+      reached(this._phase, "settled") ? "settled" : "",
+      reached(this._phase, "shooting") ? "shooting" : "",
     ].join(" ");
-    const count = this._lit.filter(Boolean).length;
 
     return html`
       <dialog
@@ -289,7 +288,7 @@ export class BedtimeStarsGame extends LitElement {
           >
             ${renderSky()}
           </svg>
-          ${renderHills(windowOpacity(count, this._settled))}
+          ${renderHills(windowOpacity(litCount(this._state), reached(this._phase, "settled")))}
           <svg
             class="fg"
             viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}"
@@ -298,7 +297,7 @@ export class BedtimeStarsGame extends LitElement {
           >
             <defs>${starDefs}${moonDefs}</defs>
             ${renderShootingStar()} ${renderMoon()}
-            ${STAR_POSITIONS.map((_, i) => renderStar(i, this.starLook(i), this._order[i]))}
+            ${STAR_POSITIONS.map((_, i) => renderStar(i, this.starLook(i), this._state.order[i]))}
             ${this._misses.map(
               (miss) => svg`<g transform="translate(${miss.x} ${miss.y})">
                 <path class="miss" d=${sparklePath(8)} fill="#fff6d0"></path></g>`,
