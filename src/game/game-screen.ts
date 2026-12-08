@@ -1,5 +1,6 @@
 import { html, LitElement, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { renderHills } from "../art/hills";
+import { GOODNIGHT_POSITION, STAR_POSITIONS, VIEWBOX, type Point } from "../art/layout";
 import { closeIcon, warningIcon } from "../art/icons";
 import { moonDefs, renderMoon, renderShootingStar } from "../art/moon";
 import { renderSky, sparklePath } from "../art/sky";
@@ -11,15 +12,9 @@ import { gameStyles } from "../styles/game-styles";
 import { GameState, windowOpacity } from "./game-state";
 import { vibrate } from "./haptics";
 import { HistoryGuard } from "./history-guard";
-import {
-  HitTester,
-  STAR_POSITIONS,
-  VIEWBOX,
-  clientToViewBox,
-  type Point,
-  type TouchPhase,
-} from "./hit-test";
+import { HitTester, clientToViewBox, type TouchPhase } from "./hit-test";
 import { TIMELINE } from "./timeline";
+import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
 import { Timers } from "../utils/timers";
 
@@ -310,13 +305,14 @@ export class BedtimeStarsGame extends LitElement {
             )}
             ${
               text
-                ? svg`<text class="goodnight" x="200" y="478" text-anchor="middle" fill="#fff6d5"
+                ? svg`<text class="goodnight" x=${GOODNIGHT_POSITION.x} y=${GOODNIGHT_POSITION.text} text-anchor="middle" fill="#fff6d5"
                   font-size=${fontSize} font-weight="700">${text}</text>`
                 : nothing
             }
             ${
               subtext
-                ? svg`<text class="goodnight goodnight-sub" x="200" y="512" text-anchor="middle"
+                ? svg`<text class="goodnight goodnight-sub" x=${GOODNIGHT_POSITION.x}
+                  y=${GOODNIGHT_POSITION.subtext} text-anchor="middle"
                   fill="#fff6d5" font-size=${subFontSize} font-weight="600">${subtext}</text>`
                 : nothing
             }
@@ -361,7 +357,7 @@ export class BedtimeStarsGame extends LitElement {
   }
 }
 
-if (!customElements.get(GAME_TAG)) customElements.define(GAME_TAG, BedtimeStarsGame);
+defineOnce(GAME_TAG, BedtimeStarsGame);
 
 declare global {
   interface HTMLElementTagNameMap {

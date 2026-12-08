@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  COOLDOWN_MS,
-  HIT_RADIUS,
-  HitTester,
-  STAR_POSITIONS,
-  clientToViewBox,
-  findStar,
-} from "./hit-test";
+import { STAR_POSITIONS } from "../art/layout";
+import { COOLDOWN_MS, HIT_RADIUS, HitTester, clientToViewBox, findStar } from "./hit-test";
 
 const none = [false, false, false];
 

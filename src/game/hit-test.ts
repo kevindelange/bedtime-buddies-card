@@ -1,15 +1,4 @@
-/** Coordinates are in the foreground SVG's viewBox (0 0 400 760). */
-
-export interface Point {
-  x: number;
-  y: number;
-}
-
-export const STAR_POSITIONS: readonly Point[] = [
-  { x: 92, y: 345 },
-  { x: 200, y: 262 },
-  { x: 308, y: 345 },
-];
+import { STAR_POSITIONS, VIEWBOX, type Point } from "../art/layout";
 
 /** Generous on purpose: a star is about 55 units wide. */
 export const HIT_RADIUS = 84;
@@ -48,8 +37,6 @@ export class HitTester {
     return phase === "start" ? { kind: "miss" } : { kind: "ignored" };
   }
 }
-
-export const VIEWBOX = { width: 400, height: 760 } as const;
 
 /** For `preserveAspectRatio="xMidYMid meet"`. Fallback for when `getScreenCTM()` is unavailable. */
 export const clientToViewBox = (

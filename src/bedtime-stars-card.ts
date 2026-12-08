@@ -1,5 +1,6 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
-import { runAction, describeAction } from "./actions/run-action";
+import { describeAction } from "./actions/perform-action";
+import { runAction } from "./actions/run-action";
 import { completeDelay, transitionSeconds } from "./actions/transition";
 import { chevronIcon, miniStars } from "./art/icons";
 import { sharedAudioEngine } from "./audio/engine";
@@ -10,6 +11,7 @@ import { vibrate } from "./game/haptics";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "./localize/localize";
 import { cardStyles } from "./styles/card-styles";
 import type { ActionConfig, HomeAssistant } from "./types/ha";
+import { defineOnce } from "./utils/define";
 import { warn } from "./utils/log";
 import "./editor/bedtime-stars-card-editor";
 
@@ -162,7 +164,7 @@ export class BedtimeStarsCard extends LitElement {
 }
 
 if (!customElements.get(CARD_TAG)) {
-  customElements.define(CARD_TAG, BedtimeStarsCard);
+  defineOnce(CARD_TAG, BedtimeStarsCard);
   const localize = createLocalize(navigator.language);
   window.customCards ??= [];
   window.customCards.push({

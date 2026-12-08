@@ -1,8 +1,9 @@
 import { css, html, LitElement, type TemplateResult } from "lit";
-import { describeAction } from "../actions/run-action";
+import { describeAction } from "../actions/perform-action";
 import type { BedtimeStarsCardConfig } from "../config/types";
 import { createLocalize, defaultEndTexts, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import type { ActionConfig, HomeAssistant } from "../types/ha";
+import { defineOnce } from "../utils/define";
 import {
   configToFormData,
   formDataToConfig,
@@ -176,7 +177,7 @@ export class BedtimeStarsCardEditor extends LitElement {
   }
 }
 
-if (!customElements.get(EDITOR_TAG)) customElements.define(EDITOR_TAG, BedtimeStarsCardEditor);
+defineOnce(EDITOR_TAG, BedtimeStarsCardEditor);
 
 declare global {
   interface HTMLElementTagNameMap {

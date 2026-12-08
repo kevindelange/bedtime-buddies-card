@@ -1,6 +1,6 @@
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
-import { actionName, isPerformAction } from "../actions/perform-action";
+import { actionName, isPerformAction, parseActionName } from "../actions/perform-action";
 import { DEFAULTS, KNOWN_KEYS, STAR_COUNT, SUPPORTED_ACTIONS } from "./defaults";
 import type { ResolvedConfig } from "./types";
 
@@ -77,7 +77,7 @@ export const validateAction = (
       warnings.push(`${where}: no action chosen yet, so it does nothing.`);
       return undefined;
     }
-    if (typeof name !== "string" || !/^[a-z0-9_]+\.[a-z0-9_]+$/i.test(name.trim())) {
+    if (typeof name !== "string" || !parseActionName(name)) {
       throw new Error(
         `${where}: "perform_action" must look like "domain.action", for example "light.turn_on".`,
       );

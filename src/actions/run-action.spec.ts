@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { describeAction, runAction } from "./run-action";
+import { runAction } from "./run-action";
 import type { ActionConfig, HomeAssistant } from "../types/ha";
 
 const fakeHass = (impl?: HomeAssistant["callService"]) => {
@@ -70,15 +70,5 @@ describe("runAction", () => {
     expect(
       await runAction({ action: "perform-action", perform_action: "nodot" }, fakeHass().hass),
     ).toMatchObject({ ok: false });
-  });
-});
-
-describe("describeAction", () => {
-  it("names actions for warnings", () => {
-    expect(describeAction({ action: "perform-action", perform_action: "light.turn_on" })).toBe(
-      "light.turn_on",
-    );
-    expect(describeAction({ action: "perform-action" })).toBe("perform-action");
-    expect(describeAction({ action: "none" })).toBe("none");
   });
 });

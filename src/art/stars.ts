@@ -1,5 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
-import { STAR_POSITIONS } from "../game/hit-test";
+import { STAR_POSITIONS } from "./layout";
 import { awakeFace, sleepingFace } from "./faces";
 import { sparklePath } from "./sky";
 
