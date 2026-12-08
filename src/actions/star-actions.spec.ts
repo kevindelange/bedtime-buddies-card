@@ -41,4 +41,18 @@ describe("runStarActions", () => {
       [{ slot: { kind: "complete" }, action: config.onComplete, error: "script.complete failed" }],
     ]);
   });
+
+  it("still runs on_complete when reporting a failure throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { hass, names } = fakeHass(["light.third"]);
+    const onFailure = vi.fn(() => {
+      throw new Error("listener failed");
+    });
+    await expect(
+      runStarActions(config, { order: 3, complete: true }, hass, onFailure),
+    ).resolves.toBeUndefined();
+    expect(names()).toEqual(["light.third", "script.complete"]);
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
 });
