@@ -35,7 +35,7 @@ export const lightStar = (state: SceneState, index: number): LightResult | null 
 };
 
 /** After the third star, in this order (see TIMELINE). */
-export const PHASES = ["playing", "moon", "settled", "shooting"] as const;
+export const PHASES = ["lighting", "moon", "settled", "shooting"] as const;
 
 export type Phase = (typeof PHASES)[number];
 

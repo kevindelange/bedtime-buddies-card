@@ -18,7 +18,7 @@ export interface EndingOptions {
 
 /** What happens after the third star, on a timeline. */
 export class EndingController implements ReactiveController {
-  private _phase: Phase = "playing";
+  private _phase: Phase = "lighting";
   private started = false;
   private readonly timers = new Timers();
 

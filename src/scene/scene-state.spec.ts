@@ -63,7 +63,7 @@ describe("scene state", () => {
 
 describe("reached", () => {
   it("follows the phases in order", () => {
-    expect(reached("playing", "moon")).toBe(false);
+    expect(reached("lighting", "moon")).toBe(false);
     expect(reached("moon", "moon")).toBe(true);
     expect(reached("shooting", "settled")).toBe(true);
     expect(reached("settled", "shooting")).toBe(false);
