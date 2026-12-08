@@ -1,7 +1,7 @@
 import { svg } from "lit";
 
-import type { Animal } from "./animal";
-import { INK, oneBlush } from "./parts";
+import type { Animal } from "../../../art/animal/animal";
+import { INK, oneBlush } from "../../../art/animal/parts";
 
 const BODY = "#2b2747";
 const WING = "#211d38";

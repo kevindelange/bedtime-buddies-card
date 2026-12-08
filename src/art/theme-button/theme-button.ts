@@ -1,6 +1,5 @@
-import { html, type TemplateResult } from "lit";
+import { html, type SVGTemplateResult, type TemplateResult } from "lit";
 
-import type { SceneTheme } from "../../themes/theme";
 import { chevronIcon } from "../icons";
 
 const DOTS = [
@@ -18,7 +17,8 @@ const dots: TemplateResult = html`${DOTS.map(
 )}`;
 
 export interface ThemeButtonOptions {
-  theme: Pick<SceneTheme, "swatch" | "icon">;
+  /** A theme's colors and little figures. */
+  theme: { swatch: string; icon: SVGTemplateResult };
   title: string;
   subtitle: string;
   label: string;

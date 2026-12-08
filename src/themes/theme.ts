@@ -1,11 +1,11 @@
 import type { CSSResultGroup, nothing, SVGTemplateResult, TemplateResult } from "lit";
 
+import type { FigureLook } from "../art/figure";
 import type { Point } from "../art/layout";
 import type { ThemeName } from "../config/defaults";
 import type { Phase } from "../scene/scene-state";
 
-/** Before its tap, after it, and once the scene has settled at the end. */
-export type FigureLook = "waiting" | "done" | "settled";
+export type { FigureLook } from "../art/figure";
 
 export interface SceneProgress {
   /** How many figures are done: 0 to 3. */

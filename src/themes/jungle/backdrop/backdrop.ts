@@ -1,25 +1,26 @@
-import { html, svg, type SVGTemplateResult, type TemplateResult } from "lit";
+import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
-import { VIEWBOX_ATTRIBUTE } from "../../../art/layout";
-import { FIGURE_COUNT } from "../../../config/defaults";
+import {
+  byFiguresDone,
+  dusk,
+  renderLandscape,
+  type SkyStar,
+  skyStars,
+  wideSkyStars,
+} from "../../../art/landscape/landscape";
+import { range } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
 import { LEAF } from "../leaves";
 
-/** Indexed by the number of animals asleep. */
-const SUNSET_OPACITY = [1, 0.65, 0.38, 0.16] as const;
-const DUSK_OPACITY = [0, 0.12, 0.22, 0.3] as const;
-
-const step = (values: readonly number[], asleep: number): number =>
-  values[Math.max(0, Math.min(FIGURE_COUNT, asleep))] ?? 0;
-
-export const sunsetOpacity = (asleep: number): number => step(SUNSET_OPACITY, asleep);
-export const duskOpacity = (asleep: number): number => step(DUSK_OPACITY, asleep);
+/** By the number of animals asleep. */
+export const sunsetOpacity = byFiguresDone([1, 0.65, 0.38, 0.16]);
+export const duskOpacity = byFiguresDone([0, 0.12, 0.22, 0.3]);
 
 const BRANCH = "#0f2b27";
 const TRUNK = "#0c2422";
 const BRANCH_LEAF = "#173f36";
 
-const SKY_STARS = [
+const SKY_STARS: readonly SkyStar[] = [
   [40, 60, 1.4, 3.1],
   [96, 128, 1, 4.2],
   [132, 40, 1.7, 2.7],
@@ -30,26 +31,10 @@ const SKY_STARS = [
   [226, 190, 0.9, 2.9],
   [170, 96, 0.8, 4.9],
   [350, 110, 1.3, 3.6],
-] as const;
-
-/**
- * How far the jungle reaches past each side of the viewBox, for wide screens. On a phone none of
- * it shows; a 21:9 screen needs about 700.
- */
-const REACH = 720;
-
-const range = (from: number, step: number, count: number): number[] =>
-  Array.from({ length: count }, (_, i) => from + i * step);
+];
 
 /** Beside the trees, where only a wide screen looks. */
-const wideSkyStars = (() => {
-  const random = mulberry32(17);
-  return range(0, 1, 16).map((i) => {
-    const side = i % 2 === 0 ? -1 : 1;
-    const x = side < 0 ? -REACH + random() * (REACH - 60) : 460 + random() * (REACH - 60);
-    return [x, 10 + random() * 320, 0.8 + random(), 2.6 + random() * 2.6] as const;
-  });
-})();
+const WIDE_SKY_STARS = wideSkyStars(17, 60, 320);
 
 const smallLeaf = (x: number, y: number, angle: number, scale: number): SVGTemplateResult =>
   svg`<path transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"
@@ -133,26 +118,17 @@ const landscape = svg`
 `;
 
 /** The last sunset light fades and the jungle darkens with every animal that falls asleep. */
-export const renderBackdrop = (asleep: number): TemplateResult => html`
-  <svg class="jungle" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"
-    aria-hidden="true">
-    <defs>
-      <radialGradient id="jungle-sunset">
-        <stop offset="0" stop-color="#ffa25e" stop-opacity=".75"></stop>
-        <stop offset=".5" stop-color="#ff8a5a" stop-opacity=".28"></stop>
-        <stop offset="1" stop-color="#ff8a5a" stop-opacity="0"></stop>
-      </radialGradient>
-    </defs>
-    <g fill="#fff">
-      ${[...SKY_STARS, ...wideSkyStars].map(([x, y, r, d]) => svg`<circle class="glimmer"
-        cx=${x} cy=${y} r=${r}
-        style="--d:${d}s"></circle>`)}
-    </g>
-    <ellipse class="sunset" cx="200" cy="520" rx="300" ry="150" fill="url(#jungle-sunset)"
-      style="opacity:${sunsetOpacity(asleep)}"></ellipse>
-    ${landscape}
-    <rect class="dusk" x=${-REACH - 400} y="-400" width=${400 + 2 * REACH + 800} height="1700"
-      fill="#020a12"
-      style="opacity:${duskOpacity(asleep)}"></rect>
-  </svg>
-`;
+export const renderBackdrop = (asleep: number): TemplateResult => renderLandscape(svg`
+  <defs>
+    <radialGradient id="jungle-sunset">
+      <stop offset="0" stop-color="#ffa25e" stop-opacity=".75"></stop>
+      <stop offset=".5" stop-color="#ff8a5a" stop-opacity=".28"></stop>
+      <stop offset="1" stop-color="#ff8a5a" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  ${skyStars([...SKY_STARS, ...WIDE_SKY_STARS])}
+  <ellipse class="sunset" cx="200" cy="520" rx="300" ry="150" fill="url(#jungle-sunset)"
+    style="opacity:${sunsetOpacity(asleep)}"></ellipse>
+  ${landscape}
+  ${dusk("#020a12", duskOpacity(asleep))}
+`);

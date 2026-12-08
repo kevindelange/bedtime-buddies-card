@@ -7,36 +7,7 @@ export const backdropStyles = css`
       linear-gradient(#061624 0%, #0a2534 38%, #123b40 66%, #1b4644 100%);
   }
 
-  /* Lined up with the foreground; the landscape reaches past the viewBox to fill the screen. */
-  .jungle {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .glimmer {
-    animation: glimmer var(--d) ease-in-out infinite alternate;
-  }
-  @keyframes glimmer {
-    from {
-      opacity: 0.25;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .sunset,
-  .dusk {
+  .sunset {
     transition: opacity 1.6s ease;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .glimmer {
-      animation-duration: calc(var(--d) * 2.5);
-    }
   }
 `;

@@ -1,6 +1,6 @@
 import { svg, type SVGTemplateResult } from "lit";
 
-import type { Point } from "../../../art/layout";
+import type { Point } from "../layout";
 
 /** The same ink and blush as the stars' faces, so the themes look like one family. */
 export const INK = "#3a2550";
@@ -22,6 +22,12 @@ export const blush = (dx: number, y: number, rx = 4.4, ry = 2.6): SVGTemplateRes
 
 export const oneBlush = (x: number, y: number): SVGTemplateResult => svg`
   <ellipse cx=${x} cy=${y} rx="3.8" ry="2.3" fill=${BLUSH} opacity=".55"></ellipse>
+`;
+
+/** Closed eyes for the little animals on the dashboard card, around `x`. */
+export const miniClosedEyes = (x: number, y: number): SVGTemplateResult => svg`
+  <path d="M${x - 4.4} ${y}q1.6 1.8 3.2 0m2.4 0q1.6 1.8 3.2 0" fill="none" stroke=${INK}
+    stroke-width="1.3" stroke-linecap="round"></path>
 `;
 
 /** Floating up from a sleeping animal; see `.z` in the styles. */

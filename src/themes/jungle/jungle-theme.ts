@@ -1,10 +1,12 @@
 import { svg } from "lit";
 
+import { animalRenderer } from "../../art/animal/animal";
+import { animalStyles } from "../../art/animal/animal.styles";
+import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moon, moonDefs } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
 import type { SceneTheme } from "../theme";
-import { ANIMAL_POSITIONS, renderAnimal } from "./animals/animal";
-import { animalStyles } from "./animals/animal.styles";
+import { JUNGLE_ANIMALS } from "./animals/animals";
 import { renderBackdrop } from "./backdrop/backdrop";
 import { backdropStyles } from "./backdrop/backdrop.styles";
 import { corners } from "./corners/corners";
@@ -20,9 +22,9 @@ import { miniAnimals } from "./icon";
  */
 export const jungleTheme: SceneTheme = {
   id: "jungle",
-  figures: ANIMAL_POSITIONS,
+  figures: JUNGLE_ANIMALS.map(({ at }) => at),
   goodnight: { text: 560, subtext: 592 },
-  styles: [backdropStyles, animalStyles, frontStyles, cornerStyles, moonStyles],
+  styles: [landscapeStyles, backdropStyles, animalStyles, frontStyles, cornerStyles, moonStyles],
   renderBackdrop: ({ done }) => renderBackdrop(done),
   defs: svg`
     ${moonDefs}
@@ -38,7 +40,7 @@ export const jungleTheme: SceneTheme = {
     </radialGradient>
   `,
   scenery: moon,
-  renderFigure: (index, look) => renderAnimal(index, look),
+  renderFigure: animalRenderer(JUNGLE_ANIMALS),
   front,
   overlay: corners,
   icon: miniAnimals,

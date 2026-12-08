@@ -1,6 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 
 import { sparklePath } from "../../../art/sparkle/sparkle";
+import { round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
 
 export interface SkyDot {
@@ -19,24 +20,24 @@ export interface SkySparkle {
   delay: number;
 }
 
-const round = (value: number): number => Math.round(value * 100) / 100;
+const toHundredths = (value: number): number => round(value, 2);
 
 export const skyData = (seed = 7): { dots: SkyDot[]; sparkles: SkySparkle[] } => {
   const random = mulberry32(seed);
   const twinkle = (): { duration: number; delay: number } => {
     const duration = 2.5 + random() * 3;
-    return { duration: round(duration), delay: round(-random() * duration) };
+    return { duration: toHundredths(duration), delay: toHundredths(-random() * duration) };
   };
   const dots = Array.from({ length: 80 }, () => ({
-    x: round(random() * 400),
-    y: round(random() * 600),
-    r: round(0.6 + random() * 1.4),
+    x: toHundredths(random() * 400),
+    y: toHundredths(random() * 600),
+    r: toHundredths(0.6 + random() * 1.4),
     ...twinkle(),
   }));
   const sparkles = Array.from({ length: 9 }, () => ({
-    x: round(20 + random() * 360),
-    y: round(20 + random() * 440),
-    size: round(4 + random() * 4),
+    x: toHundredths(20 + random() * 360),
+    y: toHundredths(20 + random() * 440),
+    size: toHundredths(4 + random() * 4),
     ...twinkle(),
   }));
   return { dots, sparkles };
