@@ -1,7 +1,7 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
 
 import { describeAction } from "../actions/perform-action";
-import { type FailedAction, runStarActions } from "../actions/star-actions";
+import { createStarActions, type FailedAction } from "../actions/star-actions";
 import { cardDots } from "../art/card/card";
 import { chevronIcon, miniStars } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
@@ -82,13 +82,15 @@ export class BedtimeStarsCard extends LitElement {
       audio?.unlock();
       scene.audio = audio;
     }
+    // Outlives the scene on purpose: closing it early must not skip on_complete.
+    const runStarActions = createStarActions(config, () => this.hass, (failure) => {
+      const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
+      warn(`${label} failed:`, failure.error);
+      scene.addFailure(label, failure.error);
+    });
     scene.addEventListener("star-lit", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
-      void runStarActions(config, detail, this.hass, (failure) => {
-        const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
-        warn(`${label} failed:`, failure.error);
-        scene.addFailure(label, failure.error);
-      });
+      void runStarActions(detail);
     });
     scene.addEventListener("scene-closed", () => {
       if (this.scene === scene) this.scene = undefined;

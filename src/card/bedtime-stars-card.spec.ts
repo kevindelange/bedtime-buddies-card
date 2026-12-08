@@ -30,6 +30,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   document.body.innerHTML = "";
   vi.restoreAllMocks();
 });
@@ -85,16 +86,31 @@ describe("bedtime-stars-card", () => {
       star_actions: [action("light.turn_off"), null, action("light.turn_on")],
       on_complete: action("script.turn_on"),
     });
+    vi.useFakeTimers();
     const scene = await openScene(card);
     scene.lightStar(2);
     scene.lightStar(1);
     scene.lightStar(0);
-    await flush();
-    expect(callService.mock.calls.map((c) => `${c[0]}.${c[1]}`)).toEqual([
-      "light.turn_off",
-      "light.turn_on",
-      "script.turn_on",
-    ]);
+    const names = () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(names()).toEqual(["light.turn_off", "light.turn_on"]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(names()).toEqual(["light.turn_off", "light.turn_on", "script.turn_on"]);
+  });
+
+  it("still runs on_complete after its wait when the scene closed", async () => {
+    vi.useFakeTimers();
+    const { card, callService } = createCard({
+      star_actions: [null, null, { action: "perform-action", perform_action: "light.turn_on" }],
+      on_complete: { action: "perform-action", perform_action: "script.turn_on" },
+    });
+    const scene = await openScene(card);
+    scene.lightStar(0);
+    scene.lightStar(1);
+    scene.lightStar(2);
+    scene.close();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(callService).toHaveBeenCalledTimes(2);
   });
 
   it("vibrates for every star, only when enabled", async () => {

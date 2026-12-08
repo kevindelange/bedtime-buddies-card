@@ -1,5 +1,5 @@
 import type { ActionConfig } from "../types/ha";
-import { isPerformAction } from "./perform-action";
+import { actionData, isPerformAction } from "./perform-action";
 
 /**
  * Time for a device to take a command before the next one, in ms. Without it, a light that is
@@ -13,7 +13,7 @@ export const SETTLE_MARGIN_MS = 1000;
  */
 export const transitionSeconds = (action: ActionConfig | undefined): number => {
   if (!action || !isPerformAction(action)) return 0;
-  const value = (action.data ?? action.service_data)?.["transition"];
+  const value = actionData(action)?.["transition"];
   const seconds = typeof value === "string" && value.trim() !== "" ? Number(value) : value;
   return typeof seconds === "number" && Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
 };
