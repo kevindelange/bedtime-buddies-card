@@ -1,4 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
+import { classMap } from "lit/directives/class-map.js";
 import { STAR_POSITIONS } from "./layout";
 import { awakeFace, sleepingFace } from "./faces";
 import { sparklePath } from "./sky";
@@ -56,11 +57,16 @@ export const renderStar = (index: number, look: StarLook, order?: number): SVGTe
   const pop = order === undefined ? POP_SCALES[0] : (POP_SCALES[order - 1] ?? POP_SCALES[0]);
   const position = STAR_POSITIONS[index] ?? { x: 0, y: 0 };
   const on = look !== "off";
-  // One binding: the template minifier drops repeated bindings inside a class attribute.
-  const classes = ["star", `star-${index}`, on ? "is-on" : "is-off", look === "watch" ? "is-watch" : ""];
+  const classes = {
+    "star": true,
+    [`star-${index}`]: true,
+    "is-on": on,
+    "is-off": !on,
+    "is-watch": look === "watch",
+  };
   return svg`
     <g transform="translate(${position.x} ${position.y})">
-      <g class=${classes.join(" ").trim()} style="--pop:${pop}">
+      <g class=${classMap(classes)} style="--pop:${pop}">
         <g class="pop">
           <circle class="halo" r="60" fill="#ffd54a" filter="url(#halo-blur)"></circle>
           <g class="body-off">

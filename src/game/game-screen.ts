@@ -1,70 +1,28 @@
-import { html, LitElement, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
+import { html, LitElement, type TemplateResult } from "lit";
+import { classMap } from "lit/directives/class-map.js";
+import { repeat } from "lit/directives/repeat.js";
+import { renderGoodnight } from "../art/goodnight";
 import { renderHills } from "../art/hills";
-import { GOODNIGHT_POSITION, STAR_POSITIONS, VIEWBOX, type Point } from "../art/layout";
-import { closeIcon, warningIcon } from "../art/icons";
-import { moonDefs, renderMoon, renderShootingStar } from "../art/moon";
-import { renderSky, sparklePath } from "../art/sky";
+import { STAR_POSITIONS, VIEWBOX_ATTRIBUTE } from "../art/layout";
+import { moon, moonDefs, shootingStar } from "../art/moon";
+import { renderMiss, sky } from "../art/sky";
 import { renderStar, starDefs, type StarLook } from "../art/stars";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { endTexts, type LocalizeFunc } from "../localize/localize";
 import { gameStyles } from "../styles/game-styles";
-import {
-  INITIAL_STATE,
-  lightStar,
-  litCount,
-  litStars,
-  reached,
-  windowOpacity,
-  type GameState,
-  type Phase,
-} from "./game-state";
-import { vibrate } from "./haptics";
-import { HistoryGuard } from "./history-guard";
-import { HitTester, clientToViewBox, type TouchPhase } from "./hit-test";
-import { TIMELINE } from "./timeline";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
-import { Timers } from "../utils/timers";
+import { renderControls, type Failure } from "./controls";
+import { EndingController } from "./ending-controller";
+import { INITIAL_STATE, lightStar, litCount, litStars, reached, windowOpacity } from "./game-state";
+import { vibrate } from "./haptics";
+import { HitTester, type TouchPhase } from "./hit-test";
+import { MissController } from "./miss-controller";
+import { ModalController } from "./modal-controller";
+import { svgPoint } from "./svg-point";
 
 export const GAME_TAG = "bedtime-stars-game";
-
-export interface Failure {
-  label: string;
-  message: string;
-}
-
-interface Miss extends Point {
-  id: number;
-}
-
-const MISS_LIFETIME_MS = 700;
-
-const preventDefault = (event: Event): void => {
-  if (event.cancelable) event.preventDefault();
-};
-
-/** Scrolling, zooming, double-tap and the context menu. */
-const BLOCKED_EVENTS = ["touchmove", "wheel", "gesturestart", "dblclick", "contextmenu"] as const;
-
-/** Units in the 400 units wide drawing. */
-const END_TEXT = {
-  maxWidth: 360,
-  fontSize: 30,
-  charWidth: 0.56,
-} as const;
-
-const END_SUBTEXT = {
-  maxWidth: 370,
-  fontSize: 17,
-  charWidth: 0.52,
-} as const;
-
-/** Long texts shrink, so they always fit. `charWidth`: average character width per font unit. */
-const fitFontSize = (
-  text: string,
-  { maxWidth, fontSize, charWidth }: { maxWidth: number; fontSize: number; charWidth: number },
-): number => Math.min(fontSize, Math.floor(maxWidth / Math.max(1, text.length * charWidth)));
 
 /** Lives on `document.body`. A new element every time, so the game always starts over. */
 export class BedtimeStarsGame extends LitElement {
@@ -72,8 +30,6 @@ export class BedtimeStarsGame extends LitElement {
 
   static override properties = {
     _state: { state: true },
-    _phase: { state: true },
-    _misses: { state: true },
     _failures: { state: true },
     _panelOpen: { state: true },
   };
@@ -89,124 +45,35 @@ export class BedtimeStarsGame extends LitElement {
     vibrate(undefined);
   };
 
-  private _state: GameState = INITIAL_STATE;
-  private _phase: Phase = "playing";
-  private _misses: Miss[] = [];
-  private _failures: Failure[] = [];
+  private _state = INITIAL_STATE;
+  private _failures: readonly Failure[] = [];
   private _panelOpen = false;
 
+  private readonly modal = new ModalController(this);
+  private readonly ending = new EndingController(this);
+  private readonly misses = new MissController(this);
   private readonly hits = new HitTester();
-  private readonly timers = new Timers();
-  private readonly guard = new HistoryGuard();
-  private missId = 0;
-  private closed = false;
-  private listeners: AbortController | undefined;
-
-  private readonly onKeyDown = (event: KeyboardEvent): void => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
-  };
-
-  override connectedCallback(): void {
-    super.connectedCallback();
-    if (this.listeners || this.closed) return;
-    this.listeners = new AbortController();
-    const { signal } = this.listeners;
-    this.guard.engage();
-    window.addEventListener("keydown", this.onKeyDown, { capture: true, signal });
-    BLOCKED_EVENTS.forEach((type) => {
-      this.addEventListener(type, preventDefault, { passive: false, signal });
-    });
-  }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.teardown();
+    this.audio?.suspend();
   }
-
-  protected override firstUpdated(changed: PropertyValues): void {
-    super.firstUpdated(changed);
-    this.showDialog();
-    this.dialog?.focus({ preventScroll: true });
-  }
-
-  private get dialog(): HTMLDialogElement | null {
-    return this.renderRoot.querySelector("dialog");
-  }
-
-  /**
-   * A modal <dialog>: Home Assistant's dialogs (such as the card editor) are in the browser's
-   * top layer, above any z-index. A modal dialog opened later goes on top of them.
-   */
-  private showDialog(): void {
-    const dialog = this.dialog;
-    if (!dialog || dialog.open || this.closed) return;
-    try {
-      dialog.showModal();
-    } catch {
-      dialog.setAttribute("open", "");
-    }
-  }
-
-  /** Escape fires `cancel`. */
-  private readonly onCancel = (event: Event): void => {
-    event.preventDefault();
-  };
-
-  /** Chrome closes a dialog anyway after a second Escape. */
-  private readonly onDialogClose = (): void => {
-    if (!this.closed) this.showDialog();
-  };
 
   addFailure(label: string, message: string): void {
-    if (this.closed) return;
+    if (this.modal.released) return;
     this._failures = [...this._failures, { label, message }];
   }
 
   close(): void {
-    if (this.closed) return;
-    this.teardown();
+    if (this.modal.released) return;
+    this.modal.release();
     this.remove();
     this.onClose?.();
   }
 
-  private teardown(): void {
-    if (this.closed) return;
-    this.closed = true;
-    if (this.dialog?.open) this.dialog.close();
-    this.timers.clearAll();
-    this.guard.release();
-    this.listeners?.abort();
-    this.listeners = undefined;
-    this.audio?.suspend();
-  }
-
-  private toViewBox(clientX: number, clientY: number): Point | null {
-    const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
-    if (!fg) return null;
-    const matrix = typeof fg.getScreenCTM === "function" ? fg.getScreenCTM() : null;
-    if (matrix && typeof DOMPoint === "function") {
-      const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
-      return { x: point.x, y: point.y };
-    }
-    return clientToViewBox(fg.getBoundingClientRect(), clientX, clientY);
-  }
-
-  private handlePointer(event: PointerEvent, phase: TouchPhase): void {
-    if (this.closed) return;
-    if (phase === "start" && event.cancelable) event.preventDefault();
-    const point = this.toViewBox(event.clientX, event.clientY);
-    if (!point) return;
-    const outcome = this.hits.test(point, phase, performance.now(), litStars(this._state));
-    if (outcome.kind === "star") this.lightStar(outcome.index);
-    else if (outcome.kind === "miss") this.twinkle(point);
-  }
-
   /** Public for tests and keyboard users. */
   lightStar(index: number): void {
-    if (this.closed) return;
+    if (this.modal.released) return;
     const result = lightStar(this._state, index);
     if (!result) return;
     this._state = result.state;
@@ -217,140 +84,89 @@ export class BedtimeStarsGame extends LitElement {
     } catch (error) {
       warn("Star handler failed:", error);
     }
-    if (result.complete) this.finish();
-  }
-
-  private finish(): void {
-    this.timers.set(() => {
-      this._phase = "moon";
-      if (this.config.sound && this.config.lullaby) this.audio?.lullaby();
-    }, TIMELINE.moon);
-    this.timers.set(() => {
-      this._phase = "settled";
-    }, TIMELINE.settle);
-    this.timers.set(() => {
-      this._phase = "shooting";
-    }, TIMELINE.shootingStars);
-    if (this.config.autoCloseMinutes > 0) {
-      this.timers.set(() => {
-        this.close();
-      }, this.config.autoCloseMinutes * 60_000);
+    if (result.complete) {
+      this.ending.start({
+        autoCloseMinutes: this.config.autoCloseMinutes,
+        onMoonRise: () => {
+          if (this.config.sound && this.config.lullaby) this.audio?.lullaby();
+        },
+        onAutoClose: () => {
+          this.close();
+        },
+      });
     }
   }
 
-  private twinkle(point: Point): void {
-    this.missId += 1;
-    const miss = { ...point, id: this.missId };
-    this._misses = [...this._misses, miss];
-    this.timers.set(() => {
-      this._misses = this._misses.filter((m) => m.id !== miss.id);
-    }, MISS_LIFETIME_MS);
+  private handlePointer(event: PointerEvent, phase: TouchPhase): void {
+    if (this.modal.released) return;
+    if (phase === "start" && event.cancelable) event.preventDefault();
+    const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
+    const point = fg && svgPoint(fg, event.clientX, event.clientY);
+    if (!point) return;
+    const outcome = this.hits.test(point, phase, performance.now(), litStars(this._state));
+    if (outcome.kind === "star") this.lightStar(outcome.index);
+    else if (outcome.kind === "miss") this.misses.add(point);
   }
+
+  private readonly onPointerDown = (event: PointerEvent): void => {
+    this.handlePointer(event, "start");
+  };
+
+  private readonly onPointerUp = (event: PointerEvent): void => {
+    this.handlePointer(event, "end");
+  };
 
   private starLook(index: number): StarLook {
     if (this._state.order[index] === undefined) return "off";
-    return reached(this._phase, "settled") ? "watch" : "on";
+    return reached(this.ending.phase, "settled") ? "watch" : "on";
   }
 
   protected override render(): TemplateResult {
+    const phase = this.ending.phase;
     const { text, subtext } = endTexts(this.localize, this.config);
-    const fontSize = fitFontSize(text, END_TEXT);
-    const subFontSize = fitFontSize(subtext, END_SUBTEXT);
-    const classes = [
-      "dialog",
-      reached(this._phase, "moon") ? "moon-up" : "",
-      reached(this._phase, "settled") ? "settled" : "",
-      reached(this._phase, "shooting") ? "shooting" : "",
-    ].join(" ");
+    const classes = {
+      "dialog": true,
+      "moon-up": reached(phase, "moon"),
+      "settled": reached(phase, "settled"),
+      "shooting": reached(phase, "shooting"),
+    };
 
     return html`
-      <dialog
-        class=${classes}
-        aria-label=${this.localize("game.dialog")}
-        tabindex="-1"
-        @cancel=${this.onCancel}
-        @close=${this.onDialogClose}
-      >
-        <div
-          class="stage"
-          @pointerdown=${(e: PointerEvent) => {
-            this.handlePointer(e, "start");
-          }}
-          @pointerup=${(e: PointerEvent) => {
-            this.handlePointer(e, "end");
-          }}
-        >
+      <dialog class=${classMap(classes)} aria-label=${this.localize("game.dialog")} tabindex="-1">
+        <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
           <svg
             class="sky"
-            viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}"
+            viewBox=${VIEWBOX_ATTRIBUTE}
             preserveAspectRatio="xMidYMid slice"
             aria-hidden="true"
           >
-            ${renderSky()}
+            ${sky}
           </svg>
-          ${renderHills(windowOpacity(litCount(this._state), reached(this._phase, "settled")))}
+          ${renderHills(windowOpacity(litCount(this._state), reached(phase, "settled")))}
           <svg
             class="fg"
-            viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}"
+            viewBox=${VIEWBOX_ATTRIBUTE}
             preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
             <defs>${starDefs}${moonDefs}</defs>
-            ${renderShootingStar()} ${renderMoon()}
+            ${shootingStar} ${moon}
             ${STAR_POSITIONS.map((_, i) => renderStar(i, this.starLook(i), this._state.order[i]))}
-            ${this._misses.map(
-              (miss) => svg`<g transform="translate(${miss.x} ${miss.y})">
-                <path class="miss" d=${sparklePath(8)} fill="#fff6d0"></path></g>`,
-            )}
-            ${
-              text
-                ? svg`<text class="goodnight" x=${GOODNIGHT_POSITION.x} y=${GOODNIGHT_POSITION.text} text-anchor="middle" fill="#fff6d5"
-                  font-size=${fontSize} font-weight="700">${text}</text>`
-                : nothing
-            }
-            ${
-              subtext
-                ? svg`<text class="goodnight goodnight-sub" x=${GOODNIGHT_POSITION.x}
-                  y=${GOODNIGHT_POSITION.subtext} text-anchor="middle"
-                  fill="#fff6d5" font-size=${subFontSize} font-weight="600">${subtext}</text>`
-                : nothing
-            }
+            ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
+            ${renderGoodnight(text, subtext)}
           </svg>
         </div>
-        <div class="controls">
-          ${
-            this._failures.length > 0
-              ? html`<button
-                  class="warning"
-                  aria-label=${this.localize("game.warning_button")}
-                  aria-expanded=${this._panelOpen ? "true" : "false"}
-                  @click=${() => (this._panelOpen = !this._panelOpen)}
-                >
-                  ${warningIcon}
-                </button>`
-              : null
-          }
-          <button
-            class="close"
-            aria-label=${this.localize("game.close")}
-            @click=${() => {
-              this.close();
-            }}
-          >
-            ${closeIcon}
-          </button>
-        </div>
-        ${
-          this._panelOpen && this._failures.length > 0
-            ? html`<div class="panel" role="status">
-                <strong>${this.localize("game.warning_title")}</strong>
-                ${this.localize("game.warning_text")}
-                <ul>
-                  ${this._failures.map((f) => html`<li>${f.label}: ${f.message}</li>`)}
-                </ul>
-              </div>`
-            : null
-        }
+        ${renderControls({
+          localize: this.localize,
+          failures: this._failures,
+          panelOpen: this._panelOpen,
+          onTogglePanel: () => {
+            this._panelOpen = !this._panelOpen;
+          },
+          onClose: () => {
+            this.close();
+          },
+        })}
       </dialog>
     `;
   }

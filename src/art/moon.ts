@@ -17,7 +17,7 @@ export const moonDefs = svg`
 
 const MOON_INK = "#5c3a12";
 
-export const renderMoon = (): SVGTemplateResult => svg`
+export const moon: SVGTemplateResult = svg`
   <g transform="translate(196 112)">
     <g class="moon">
       <g class="moon-rock">
@@ -39,7 +39,7 @@ export const renderMoon = (): SVGTemplateResult => svg`
   </g>
 `;
 
-export const renderShootingStar = (): SVGTemplateResult => svg`
+export const shootingStar: SVGTemplateResult = svg`
   <defs>
     <linearGradient id="shooting-tail" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>

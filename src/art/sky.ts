@@ -1,4 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
+import type { Point } from "./layout";
 import { mulberry32 } from "./random";
 
 export interface SkyDot {
@@ -48,7 +49,7 @@ export const sparklePath = (s: number): string => {
   return `M0 ${-s} Q${k} ${-k} ${s} 0 Q${k} ${k} 0 ${s} Q${-k} ${k} ${-s} 0 Q${-k} ${-k} 0 ${-s}Z`;
 };
 
-export const renderSky = (): SVGTemplateResult => svg`
+export const sky: SVGTemplateResult = svg`
   ${SKY.dots.map(
     (dot) => svg`<circle class="twinkle" cx=${dot.x} cy=${dot.y} r=${dot.r} fill="#fff"
       style="--d:${dot.duration}s;--delay:${dot.delay}s"></circle>`,
@@ -59,4 +60,11 @@ export const renderSky = (): SVGTemplateResult => svg`
     ) => svg`<path class="twinkle" transform="translate(${sp.x} ${sp.y})" d=${sparklePath(sp.size)}
       fill="#fff6d0" style="--d:${sp.duration}s;--delay:${sp.delay}s"></path>`,
   )}
+`;
+
+const MISS = sparklePath(8);
+
+/** A tap next to a star. */
+export const renderMiss = ({ x, y }: Point): SVGTemplateResult => svg`
+  <g transform="translate(${x} ${y})"><path class="miss" d=${MISS} fill="#fff6d0"></path></g>
 `;
