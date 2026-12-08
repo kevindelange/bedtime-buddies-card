@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BedtimeStarsCard } from "./bedtime-stars-card";
-import type { BedtimeStarsGame } from "./game/game-screen";
-import type { HomeAssistant } from "./types/ha";
+import "../main";
+import type { BedtimeStarsGame } from "../game/game-screen";
+import type { HomeAssistant } from "../types/ha";
 
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 

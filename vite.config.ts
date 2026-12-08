@@ -25,7 +25,7 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: "src/bedtime-stars-card.ts",
+      entry: "src/main.ts",
       formats: ["es"],
       fileName: () => "bedtime-stars-card.js",
     },

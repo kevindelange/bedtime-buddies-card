@@ -1,29 +1,20 @@
 import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
-import { describeAction } from "./actions/perform-action";
-import { runStarActions, type FailedAction } from "./actions/star-actions";
-import { chevronIcon, miniStars } from "./art/icons";
-import { sharedAudioEngine } from "./audio/engine";
-import type { ResolvedConfig } from "./config/types";
-import { validateConfig } from "./config/validate";
-import { BedtimeStarsGame, GAME_TAG } from "./game/game-screen";
-import { vibrate } from "./game/haptics";
-import { createLocalize, hassLanguage, type LocalizeFunc } from "./localize/localize";
-import { cardStyles } from "./styles/card-styles";
-import type { HomeAssistant } from "./types/ha";
-import { defineOnce } from "./utils/define";
-import { warn } from "./utils/log";
-import "./editor/bedtime-stars-card-editor";
-
-declare const __CARD_VERSION__: string;
+import { describeAction } from "../actions/perform-action";
+import { runStarActions, type FailedAction } from "../actions/star-actions";
+import { cardDots } from "../art/card";
+import { chevronIcon, miniStars } from "../art/icons";
+import { sharedAudioEngine } from "../audio/engine";
+import type { ResolvedConfig } from "../config/types";
+import { validateConfig } from "../config/validate";
+import { BedtimeStarsGame, GAME_TAG } from "../game/game-screen";
+import { vibrate } from "../game/haptics";
+import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
+import { cardStyles } from "../styles/card-styles";
+import type { HomeAssistant } from "../types/ha";
+import { defineOnce } from "../utils/define";
+import { warn } from "../utils/log";
 
 export const CARD_TAG = "bedtime-stars-card";
-export const CARD_VERSION = __CARD_VERSION__;
-const DOTS = [
-  { left: "38%", top: "22%", delay: "0s" },
-  { left: "58%", top: "70%", delay: "-1.2s" },
-  { left: "74%", top: "28%", delay: "-2.4s" },
-  { left: "86%", top: "66%", delay: "-0.6s" },
-];
 
 const failureLabel = (localize: LocalizeFunc, { slot }: FailedAction): string =>
   slot.kind === "star"
@@ -120,14 +111,7 @@ export class BedtimeStarsCard extends LitElement {
             this.open();
           }}
         >
-          ${DOTS.map(
-            (dot) =>
-              html`<span
-                class="dot"
-                style="left:${dot.left};top:${dot.top};animation-delay:${dot.delay}"
-              ></span>`,
-          )}
-          ${miniStars}
+          ${cardDots} ${miniStars}
           <span class="text">
             <span class="title">${title}</span>
             <span class="subtitle">${subtitle}</span>
@@ -139,23 +123,7 @@ export class BedtimeStarsCard extends LitElement {
   }
 }
 
-if (!customElements.get(CARD_TAG)) {
-  defineOnce(CARD_TAG, BedtimeStarsCard);
-  const localize = createLocalize(navigator.language);
-  window.customCards ??= [];
-  window.customCards.push({
-    type: CARD_TAG,
-    name: localize("card.name"),
-    description: localize("card.description"),
-    preview: true,
-    documentationURL: "https://github.com/kevindelange/bedtime-stars-card",
-  });
-  console.info(
-    `%c BEDTIME-STARS-CARD %c v${CARD_VERSION} `,
-    "color:#1a1d58;background:#ffe066;font-weight:700;border-radius:4px 0 0 4px",
-    "color:#fff;background:#3b3290;border-radius:0 4px 4px 0",
-  );
-}
+defineOnce(CARD_TAG, BedtimeStarsCard);
 
 declare global {
   interface HTMLElementTagNameMap {
