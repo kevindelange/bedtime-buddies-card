@@ -46,8 +46,8 @@ const tuckIn = ({ x, y }: Point): SVGTemplateResult => svg`
 `;
 
 /**
- * Both poses are always there, so nothing jumps: when tucked in, the awake one stretches as if
- * yawning and fades, and the asleep one flops down in its place.
+ * Both poses are always there, so nothing jumps: when tucked in, the awake one ducks down at
+ * once, the poses swap while both are squashed, and the asleep one bounces back into shape.
  */
 export const animalRenderer = (animals: readonly Animal[]) =>
   (index: number, look: FigureLook): SVGTemplateResult => {
@@ -59,7 +59,7 @@ export const animalRenderer = (animals: readonly Animal[]) =>
         <g class=${classMap(classes)}>
           <circle class="nightlight" r="66" fill="url(#animal-nightlight)"></circle>
           <g class="pose awake">
-            <g class="stretch"><g class="fidget">${animal.awake}</g></g>
+            <g class="dip"><g class="fidget">${animal.awake}</g></g>
           </g>
           <g class="pose asleep">
             <g class="settle"><g class="breathe">${animal.asleep}</g></g>

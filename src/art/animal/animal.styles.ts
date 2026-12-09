@@ -4,7 +4,7 @@ export const animalStyles = css`
   .fidget,
   .breathe,
   .settle,
-  .stretch,
+  .dip,
   .tail,
   .wave,
   .puff,
@@ -12,13 +12,14 @@ export const animalStyles = css`
     transform-box: fill-box;
   }
 
-  /* Tucked in: the awake pose stretches and fades, then the asleep one flops down. */
+  /*
+   * Tucked in, as one movement: the awake pose ducks down at once, the poses swap at the lowest
+   * point, where both are squashed and no ghost of the other shows, and the asleep one bounces
+   * back. The swap (0.17–0.22 s) falls where dip has bottomed out and settle still holds the
+   * same squash.
+   */
   .pose {
-    transition: opacity 0.25s ease 0.22s;
-  }
-  .asleep {
-    transition-duration: 0.3s;
-    transition-delay: 0.3s;
+    transition: opacity 0.05s linear 0.17s;
   }
   .asleep,
   .is-asleep .awake {
@@ -28,22 +29,19 @@ export const animalStyles = css`
     opacity: 1;
   }
 
-  .is-asleep .stretch {
+  .is-asleep .dip {
     transform-origin: 50% 100%;
-    animation: stretch 0.55s ease-out forwards;
+    animation: dip 0.2s ease-out forwards;
   }
-  @keyframes stretch {
-    40% {
-      transform: scale(0.93, 1.13);
-    }
-    100% {
-      transform: scale(0.95, 1.1);
+  @keyframes dip {
+    to {
+      transform: scale(1.12, 0.8);
     }
   }
 
   .nightlight {
     opacity: 0;
-    transition: opacity 1.6s ease 0.3s;
+    transition: opacity 1.6s ease 0.2s;
   }
   .is-asleep .nightlight {
     opacity: 1;
@@ -55,7 +53,7 @@ export const animalStyles = css`
     transform-origin: center;
   }
   .is-asleep .puff {
-    animation: puff 1.6s ease-out 0.3s both;
+    animation: puff 1.6s ease-out 0.1s both;
   }
   @keyframes puff {
     0% {
@@ -78,7 +76,7 @@ export const animalStyles = css`
     transform-origin: center;
   }
   .is-asleep .big-z {
-    animation: big-z 2.4s ease-out 0.45s both;
+    animation: big-z 2.4s ease-out 0.25s both;
   }
   @keyframes big-z {
     0% {
@@ -158,19 +156,22 @@ export const animalStyles = css`
     }
   }
 
-  /* Flopping down into the sleeping pose. */
+  /* Picks up the squash of dip, holds it through the swap, then bounces back into shape. */
   .is-asleep .settle {
     transform-origin: 50% 100%;
-    animation: settle 0.9s ease-out 0.3s both;
+    animation: settle 0.85s both;
   }
   @keyframes settle {
-    0% {
-      transform: scale(1.14, 0.8);
+    0%,
+    28% {
+      transform: scale(1.12, 0.8);
+      animation-timing-function: ease-out;
     }
-    40% {
+    55% {
       transform: scale(0.95, 1.07);
+      animation-timing-function: ease-in-out;
     }
-    70% {
+    78% {
       transform: scale(1.02, 0.98);
     }
     100% {
@@ -209,7 +210,7 @@ export const animalStyles = css`
     .wave,
     .breathe,
     .is-asleep .settle,
-    .is-asleep .stretch,
+    .is-asleep .dip,
     .is-asleep .z,
     .is-asleep .puff,
     .is-asleep .big-z {
