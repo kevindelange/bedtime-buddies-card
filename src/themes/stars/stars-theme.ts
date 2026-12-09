@@ -5,7 +5,7 @@ import { moon, moonDefs, shootingStar } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
 import { reached } from "../../scene/scene-state";
 import type { SceneTheme } from "../theme";
-import { renderHills, windowOpacity } from "./hills/hills";
+import { afterglowOpacity, renderHills, windowOpacity } from "./hills/hills";
 import { hillStyles } from "./hills/hills.styles";
 import { miniStars } from "./icon";
 import { sky } from "./sky/sky";
@@ -25,7 +25,7 @@ export const starsTheme: SceneTheme = {
   renderBackdrop: ({ done, phase }) => html`
     <svg class="sky" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid slice"
       aria-hidden="true">${sky}</svg>
-    ${renderHills(windowOpacity(done, reached(phase, "settled")))}
+    ${renderHills(windowOpacity(done, reached(phase, "settled")), afterglowOpacity(done))}
   `,
   defs: svg`${starDefs}${moonDefs}`,
   scenery: svg`${shootingStar} ${moon}`,
