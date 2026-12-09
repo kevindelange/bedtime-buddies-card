@@ -31,7 +31,7 @@ export type LocalizeFunc = (key: string, vars?: Record<string, string | number>)
 
 /**
  * Missing keys fall back to English, then to the key itself. With a theme, its own texts come
- * first: `themes.jungle.card.title` before `card.title`.
+ * first: `themes.mountains.card.title` before `card.title`.
  */
 export const createLocalize = (
   language: string | undefined | null,

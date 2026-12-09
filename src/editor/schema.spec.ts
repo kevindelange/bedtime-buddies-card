@@ -42,7 +42,6 @@ describe("editor schema", () => {
         mode: "list",
         options: [
           { value: "stars", label: "Sterren" },
-          { value: "jungle", label: "Jungle" },
           { value: "mountains", label: "Bergen" },
         ],
       },
@@ -50,8 +49,11 @@ describe("editor schema", () => {
   });
 
   it("names the actions after the theme's figures", () => {
-    const jungle = createLocalize("nl", "jungle");
-    const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card", themes: ["jungle"] });
+    const mountains = createLocalize("nl", "mountains");
+    const schema = buildSchema(mountains, {
+      type: "custom:bedtime-stars-card",
+      themes: ["mountains"],
+    });
     const first = schema.find((item) => item.schema?.[0]?.name === "star_1");
     expect(first?.title).toBe("Actie bij het 1e dier");
   });

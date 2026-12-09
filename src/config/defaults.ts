@@ -2,7 +2,7 @@
 export const FIGURE_COUNT = 3;
 
 /** The first is the default. Also the order in which they are offered. */
-export const THEME_NAMES = ["stars", "jungle", "mountains"] as const;
+export const THEME_NAMES = ["stars", "mountains"] as const;
 
 export type ThemeName = (typeof THEME_NAMES)[number];
 

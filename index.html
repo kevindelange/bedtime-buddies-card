@@ -21,7 +21,7 @@
       import { THEMES } from "/src/themes/themes.ts";
 
       // The scene on its own, to play with. Actions, the editor and the Companion app
-      // are tested in Home Assistant. Every theme is offered; ?themes=jungle for one, ?lang=nl for Dutch.
+      // are tested in Home Assistant. Every theme is offered; ?themes=mountains for one, ?lang=nl for Dutch.
       const query = new URLSearchParams(location.search);
       const language = query.get("lang") ?? "en";
       const { config } = validateConfig({

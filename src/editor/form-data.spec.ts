@@ -52,13 +52,13 @@ describe("editor form data", () => {
 
   it("stores the themes in a fixed order, and nothing for the default", () => {
     const base = { type: "custom:bedtime-stars-card" as const };
-    const write = (themes: ("stars" | "jungle")[]) =>
-      formDataToConfig({ ...base, themes: ["jungle"] }, { themes }, defaults);
-    expect(write(["jungle", "stars"])).toEqual({ ...base, themes: ["stars", "jungle"] });
-    expect(write(["jungle"])).toEqual({ ...base, themes: ["jungle"] });
+    const write = (themes: ("stars" | "mountains")[]) =>
+      formDataToConfig({ ...base, themes: ["mountains"] }, { themes }, defaults);
+    expect(write(["mountains", "stars"])).toEqual({ ...base, themes: ["stars", "mountains"] });
+    expect(write(["mountains"])).toEqual({ ...base, themes: ["mountains"] });
     expect(write(["stars"])).toEqual(base);
     expect(write([])).toEqual(base);
-    expect(configToFormData({ ...base, themes: "jungle" }, defaults).themes).toEqual(["jungle"]);
+    expect(configToFormData({ ...base, themes: "mountains" }, defaults).themes).toEqual(["mountains"]);
   });
 
   it("removes star_actions when all are empty", () => {
