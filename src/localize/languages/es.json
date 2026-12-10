@@ -6,6 +6,11 @@
     "subtitle": "Hagamos brillar las estrellas",
     "open": "Abrir las estrellitas para dormir"
   },
+  "theme_names": {
+    "stars": "Estrellas",
+    "jungle": "Selva",
+    "mountains": "Montañas"
+  },
   "scene": {
     "dialog": "Estrellitas para dormir",
     "close": "Cerrar",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Temas",
     "themes_helper": "Con más de uno, eliges uno cada vez que se abre la pantalla.",
-    "theme_stars": "Estrellas",
-    "theme_jungle": "Selva",
-    "theme_mountains": "Montañas",
     "title": "Título",
     "subtitle": "Subtítulo",
     "card_texts": "Tarjeta del panel",

@@ -6,6 +6,11 @@
     "subtitle": "Gemeinsam die Sterne leuchten lassen",
     "open": "Gute-Nacht-Sterne öffnen"
   },
+  "theme_names": {
+    "stars": "Sterne",
+    "jungle": "Dschungel",
+    "mountains": "Berge"
+  },
   "scene": {
     "dialog": "Gute-Nacht-Sterne",
     "close": "Schließen",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Themen",
     "themes_helper": "Bei mehr als einem wählst du beim Öffnen jedes Mal eins aus.",
-    "theme_stars": "Sterne",
-    "theme_jungle": "Dschungel",
-    "theme_mountains": "Berge",
     "title": "Titel",
     "subtitle": "Untertitel",
     "card_texts": "Dashboard-Karte",

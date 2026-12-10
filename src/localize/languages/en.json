@@ -6,6 +6,11 @@
     "subtitle": "Let the stars shine together",
     "open": "Open bedtime stars"
   },
+  "theme_names": {
+    "stars": "Stars",
+    "jungle": "Jungle",
+    "mountains": "Mountains"
+  },
   "scene": {
     "dialog": "Bedtime stars",
     "close": "Close",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Themes",
     "themes_helper": "With more than one, you choose one each time the screen opens.",
-    "theme_stars": "Stars",
-    "theme_jungle": "Jungle",
-    "theme_mountains": "Mountains",
     "title": "Title",
     "subtitle": "Subtitle",
     "card_texts": "Dashboard card",

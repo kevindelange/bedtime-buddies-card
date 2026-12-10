@@ -6,6 +6,11 @@
     "subtitle": "Faisons briller les étoiles",
     "open": "Ouvrir les étoiles du dodo"
   },
+  "theme_names": {
+    "stars": "Étoiles",
+    "jungle": "Jungle",
+    "mountains": "Montagnes"
+  },
   "scene": {
     "dialog": "Étoiles du dodo",
     "close": "Fermer",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Thèmes",
     "themes_helper": "Avec plusieurs thèmes, vous en choisissez un à chaque ouverture.",
-    "theme_stars": "Étoiles",
-    "theme_jungle": "Jungle",
-    "theme_mountains": "Montagnes",
     "title": "Titre",
     "subtitle": "Sous-titre",
     "card_texts": "Carte du tableau de bord",

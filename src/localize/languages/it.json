@@ -6,6 +6,11 @@
     "subtitle": "Facciamo brillare le stelle",
     "open": "Apri le stelline della nanna"
   },
+  "theme_names": {
+    "stars": "Stelle",
+    "jungle": "Giungla",
+    "mountains": "Montagne"
+  },
   "scene": {
     "dialog": "Stelline della nanna",
     "close": "Chiudi",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Temi",
     "themes_helper": "Con più di uno, ne scegli uno ogni volta che si apre lo schermo.",
-    "theme_stars": "Stelle",
-    "theme_jungle": "Giungla",
-    "theme_mountains": "Montagne",
     "title": "Titolo",
     "subtitle": "Sottotitolo",
     "card_texts": "Scheda della plancia",

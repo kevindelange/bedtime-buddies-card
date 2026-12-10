@@ -6,6 +6,11 @@
     "subtitle": "Laat samen de sterren schijnen",
     "open": "Slaapsterretjes openen"
   },
+  "theme_names": {
+    "stars": "Sterren",
+    "jungle": "Jungle",
+    "mountains": "Bergen"
+  },
   "scene": {
     "dialog": "Slaapsterretjes",
     "close": "Sluiten",
@@ -21,9 +26,6 @@
   "editor": {
     "themes": "Thema's",
     "themes_helper": "Met meer dan één thema kies je er elke keer bij het openen een.",
-    "theme_stars": "Sterren",
-    "theme_jungle": "Jungle",
-    "theme_mountains": "Bergen",
     "title": "Titel",
     "subtitle": "Ondertitel",
     "card_texts": "Dashboardkaart",

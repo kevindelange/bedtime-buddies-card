@@ -48,7 +48,7 @@ const themesField = (localize: LocalizeFunc): SchemaItem => ({
     select: {
       multiple: true,
       mode: "list",
-      options: THEME_NAMES.map((value) => ({ value, label: localize(`editor.theme_${value}`) })),
+      options: THEME_NAMES.map((value) => ({ value, label: localize(`theme_names.${value}`) })),
     },
   },
 });

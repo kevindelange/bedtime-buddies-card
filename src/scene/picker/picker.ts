@@ -34,7 +34,7 @@ export const renderPicker = ({ themes, localize, onPick }: PickerOptions): Templ
     <h2 class="picker-heading">${localize("scene.choose")}</h2>
     <div class="choices" data-pan-x ${ref(centerMiddle)}>
       ${themes.map((theme) => {
-        const name = localize(`editor.theme_${theme.id}`);
+        const name = localize(`theme_names.${theme.id}`);
         return html`
           <button
             type="button"
