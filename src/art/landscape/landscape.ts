@@ -23,8 +23,8 @@ export const across = (step: number, margin = 300): number[] =>
 export const byFiguresDone = (values: readonly number[]) => (done: number): number =>
   values[Math.max(0, Math.min(FIGURE_COUNT, done))] ?? 0;
 
-/** x, y, radius and twinkle duration in seconds. */
-export type SkyStar = readonly [number, number, number, number];
+/** x, y, radius, and how long one twinkle takes in seconds; optionally where it starts in it. */
+export type SkyStar = readonly [number, number, number, number, number?];
 
 /** Stars beside the viewBox, seeded, for wide screens: `margin` clear of it, `height` deep. */
 export const wideSkyStars = (seed: number, margin: number, height: number): SkyStar[] => {
@@ -38,8 +38,8 @@ export const wideSkyStars = (seed: number, margin: number, height: number): SkyS
 
 export const skyStars = (stars: readonly SkyStar[]): SVGTemplateResult => svg`
   <g fill="#fff">
-    ${stars.map(([x, y, r, d]) => svg`<circle class="glimmer" cx=${x} cy=${y} r=${r}
-      style="--d:${d}s"></circle>`)}
+    ${stars.map(([x, y, r, d, delay = 0]) => svg`<circle class="twinkle" cx=${x} cy=${y} r=${r}
+      style="--d:${d}s;--delay:${delay}s"></circle>`)}
   </g>
 `;
 

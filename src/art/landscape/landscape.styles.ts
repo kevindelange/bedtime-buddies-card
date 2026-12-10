@@ -10,10 +10,10 @@ export const landscapeStyles = css`
     pointer-events: none;
   }
 
-  .glimmer {
-    animation: glimmer var(--d) ease-in-out infinite alternate;
+  .twinkle {
+    animation: twinkle var(--d) ease-in-out var(--delay, 0s) infinite alternate;
   }
-  @keyframes glimmer {
+  @keyframes twinkle {
     from {
       opacity: 0.25;
     }
@@ -28,7 +28,7 @@ export const landscapeStyles = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .glimmer {
+    .twinkle {
       animation-duration: calc(var(--d) * 2.5);
     }
   }

@@ -37,7 +37,7 @@ export const lake = svg`
     </g>
     <g transform="translate(0 473) scale(1 -.3)">${aurora}</g>
     <g stroke="#c9d6ff" stroke-width="1.6" stroke-linecap="round">
-      ${SHIMMER.map(([x, y, w], i) => svg`<path class="glimmer" style="--d:${3 + (i % 3)}s"
+      ${SHIMMER.map(([x, y, w], i) => svg`<path class="twinkle" style="--d:${3 + (i % 3)}s"
         d=${`M${x} ${y}h${w}`}></path>`)}
     </g>
   </g>
