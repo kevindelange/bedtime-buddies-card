@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - A jungle theme: tuck in a tiger cub, a monkey and a toucan on the branches of a big jungle
-  tree, one by one. The last sunlight falls in through the leaves and fades with every animal,
-  and at the end the moon rises in a gap in the canopy and fireflies keep watch.
+  tree, one by one. The setting sun glows behind the trees and fades with every animal, and at
+  the end the moon rises in a gap in the canopy and fireflies keep watch.
 - A mountains theme: tuck in a bear cub, a moose and a beaver by a mountain lake. The last
   light on the peaks fades with every animal, and at the end the northern lights keep watch.
 - Choose the themes in the visual editor (`themes`). With more than one, you pick one each time
