@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { THEME_FIGURES, THEME_NAMES, type ThemeName } from "../config/defaults";
 import en from "./languages/en.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
 
@@ -39,6 +40,13 @@ describe("localize", () => {
     expect(createLocalize("de", "jungle")("scene.warning_star", { n: 2 })).toBe("Tier 2");
     expect(createLocalize("nl", "jungle")("scene.close")).toBe("Sluiten");
     expect(createLocalize("nl", "stars")("card.title")).toBe("Slaapsterretjes");
+  });
+
+  it("speaks of animals in every theme with animals, and of stars otherwise", () => {
+    const label = (theme: ThemeName) => createLocalize("en", theme)("editor.star_1");
+    expect(THEME_NAMES.map(label)).toEqual(
+      THEME_NAMES.map((theme) => `Action for the 1st ${THEME_FIGURES[theme].slice(0, -1)}`),
+    );
   });
 
   it("returns the key for unknown keys", () => {

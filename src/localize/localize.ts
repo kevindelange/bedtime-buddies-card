@@ -1,3 +1,4 @@
+import { THEME_FIGURES, type ThemeName } from "../config/defaults";
 import type { HomeAssistant } from "../types/ha";
 import { isRecord } from "../utils/record";
 import en from "./languages/en.json";
@@ -29,16 +30,24 @@ const lookup = (strings: unknown, key: string): string | undefined => {
 
 export type LocalizeFunc = (key: string, vars?: Record<string, string | number>) => string;
 
+/** The default texts are about stars; for animals, `animals.*` comes before them. */
+const keysFor = (theme: ThemeName | undefined) => (key: string): string[] => {
+  if (!theme) return [key];
+  const figures = THEME_FIGURES[theme] === "stars" ? [] : [`${THEME_FIGURES[theme]}.${key}`];
+  return [`themes.${theme}.${key}`, ...figures, key];
+};
+
 /**
  * Missing keys fall back to English, then to the key itself. With a theme, its own texts come
- * first: `themes.jungle.card.title` before `card.title`.
+ * first (`themes.jungle.card.title`), then those of its kind of figures (`animals.card.title`),
+ * then the default (`card.title`).
  */
 export const createLocalize = (
   language: string | undefined | null,
-  theme?: string,
+  theme?: ThemeName,
 ): LocalizeFunc => {
   const strings = LANGUAGES[resolveLanguage(language)];
-  const candidates = (key: string): string[] => (theme ? [`themes.${theme}.${key}`, key] : [key]);
+  const candidates = keysFor(theme);
   return (key, vars) => {
     const text = candidates(key)
       .map((candidate) => lookup(strings, candidate) ?? lookup(en, candidate))

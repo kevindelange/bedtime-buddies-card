@@ -47,45 +47,41 @@
     "on_complete": "Als alle sterren aan zijn",
     "actions_helper": "De sterren mogen in elke volgorde aan. De eerste ster die aangaat start de eerste actie."
   },
+  "animals": {
+    "card": {
+      "subtitle": "Stop samen de dieren in"
+    },
+    "scene": {
+      "warning_star": "Dier {n}",
+      "warning_complete": "Als alle dieren slapen"
+    },
+    "editor": {
+      "star_1": "Actie bij het 1e dier",
+      "star_2": "Actie bij het 2e dier",
+      "star_3": "Actie bij het 3e dier",
+      "on_complete": "Als alle dieren slapen",
+      "actions_helper": "De dieren mogen in elke volgorde worden ingestopt. Het eerste dier dat in slaap valt, start de eerste actie."
+    }
+  },
   "themes": {
     "jungle": {
       "card": {
         "title": "Slaapjungle",
-        "subtitle": "Stop samen de dieren in",
         "open": "Slaapjungle openen"
       },
       "scene": {
         "dialog": "Slaapjungle",
-        "watching": "De vuurvliegjes passen op je",
-        "warning_star": "Dier {n}",
-        "warning_complete": "Als alle dieren slapen"
-      },
-      "editor": {
-        "star_1": "Actie bij het 1e dier",
-        "star_2": "Actie bij het 2e dier",
-        "star_3": "Actie bij het 3e dier",
-        "on_complete": "Als alle dieren slapen",
-        "actions_helper": "De dieren mogen in elke volgorde worden ingestopt. Het eerste dier dat in slaap valt, start de eerste actie."
+        "watching": "De vuurvliegjes passen op je"
       }
     },
     "mountains": {
       "card": {
         "title": "Slaapbergen",
-        "subtitle": "Stop samen de dieren in",
         "open": "Slaapbergen openen"
       },
       "scene": {
         "dialog": "Slaapbergen",
-        "watching": "Het noorderlicht past op je",
-        "warning_star": "Dier {n}",
-        "warning_complete": "Als alle dieren slapen"
-      },
-      "editor": {
-        "star_1": "Actie bij het 1e dier",
-        "star_2": "Actie bij het 2e dier",
-        "star_3": "Actie bij het 3e dier",
-        "on_complete": "Als alle dieren slapen",
-        "actions_helper": "De dieren mogen in elke volgorde worden ingestopt. Het eerste dier dat in slaap valt, start de eerste actie."
+        "watching": "Het noorderlicht past op je"
       }
     }
   }

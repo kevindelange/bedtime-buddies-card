@@ -6,6 +6,13 @@ export const THEME_NAMES = ["stars", "jungle", "mountains"] as const;
 
 export type ThemeName = (typeof THEME_NAMES)[number];
 
+/** What a theme's three figures are: its texts say "animal" where the default says "star". */
+export const THEME_FIGURES: Readonly<Record<ThemeName, "stars" | "animals">> = {
+  stars: "stars",
+  jungle: "animals",
+  mountains: "animals",
+};
+
 export const DEFAULTS = {
   sound: true,
   lullaby: true,
