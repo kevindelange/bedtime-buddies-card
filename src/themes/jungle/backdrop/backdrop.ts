@@ -49,8 +49,16 @@ const distantTrees = svg`<g fill=${DISTANT_TRUNK}>${DISTANT_TREES.map(([x, w]) =
   `M${x - w * 0.8} 600C${x - w * 0.5} 420 ${x - w * 0.5} 200 ${x - w * 0.4}-100`
   + `H${x + w * 0.4}C${x + w * 0.5} 200 ${x + w * 0.5} 420 ${x + w * 0.8} 600Z`}></path>`)}</g>`;
 
-/** [x, y, width at the top, width at the floor]: falling from under the leaves at the top left. */
-const SHAFTS = [[64, 90, 26, 80], [112, 70, 34, 96], [164, 60, 20, 64]] as const;
+/**
+ * [x, y, width at the top, width at the floor]: falling in from under the leaves and through the
+ * gap, across the whole scene.
+ */
+const SHAFTS = [
+  [-20, 80, 44, 150],
+  [70, 60, 60, 190],
+  [170, -20, 46, 160],
+  [262, -60, 56, 180],
+] as const;
 
 /**
  * The last sunlight, falling in soft shafts. Each fades towards its edges (its gradient runs
@@ -69,7 +77,11 @@ const defs = svg`
     </radialGradient>
     <linearGradient id="jungle-shaft">
       <stop offset="0" stop-color="#ffb27a" stop-opacity="0"></stop>
-      <stop offset=".5" stop-color="#ffb27a" stop-opacity=".16"></stop>
+      <stop offset=".2" stop-color="#ffb27a" stop-opacity=".03"></stop>
+      <stop offset=".4" stop-color="#ffb27a" stop-opacity=".11"></stop>
+      <stop offset=".5" stop-color="#ffb27a" stop-opacity=".13"></stop>
+      <stop offset=".6" stop-color="#ffb27a" stop-opacity=".11"></stop>
+      <stop offset=".8" stop-color="#ffb27a" stop-opacity=".03"></stop>
       <stop offset="1" stop-color="#ffb27a" stop-opacity="0"></stop>
     </linearGradient>
     <linearGradient id="jungle-shaft-fall" x2="0" y2="1">
