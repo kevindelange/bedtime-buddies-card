@@ -14,7 +14,15 @@ const FIREFLIES = [
   [90, 620],
 ] as const;
 
-const fireflies = FIREFLIES.map(([x, y], i) => svg`
+export const fireflyDefs = svg`
+  <radialGradient id="jungle-firefly">
+    <stop offset="0" stop-color="#f6ffa8" stop-opacity=".95"></stop>
+    <stop offset=".35" stop-color="#e4ff7a" stop-opacity=".35"></stop>
+    <stop offset="1" stop-color="#e4ff7a" stop-opacity="0"></stop>
+  </radialGradient>
+`;
+
+export const fireflies: SVGTemplateResult = svg`${FIREFLIES.map(([x, y], i) => svg`
   <g class="firefly" transform="translate(${x} ${y})" style="--delay:${i * 0.35}s">
     <g class="drift" style="--d:${6 + (i % 4)}s;--dx:${8 + (i % 3) * 4}px;--dy:${6 + (i % 2) * 6}px">
       <g class="pulse">
@@ -23,6 +31,4 @@ const fireflies = FIREFLIES.map(([x, y], i) => svg`
       </g>
     </g>
   </g>
-`);
-
-export const front: SVGTemplateResult = svg`${fireflies}`;
+`)}`;

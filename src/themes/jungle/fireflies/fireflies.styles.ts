@@ -1,6 +1,6 @@
 import { css } from "lit";
 
-export const frontStyles = css`
+export const fireflyStyles = css`
   .firefly {
     opacity: 0;
     transition: opacity 1.4s ease var(--delay);

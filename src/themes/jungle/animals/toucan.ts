@@ -3,6 +3,14 @@ import { svg } from "lit";
 import type { Animal } from "../../../art/animal/animal";
 import { INK, oneBlush } from "../../../art/animal/parts";
 
+export const toucanDefs = svg`
+  <linearGradient id="jungle-beak" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff7a3d"></stop>
+    <stop offset=".55" stop-color="#ffb347"></stop>
+    <stop offset="1" stop-color="#ffd166"></stop>
+  </linearGradient>
+`;
+
 const BODY = "#2b2747";
 const WING = "#211d38";
 const CHEST = "#fff1cf";
