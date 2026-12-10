@@ -14,6 +14,11 @@ const previewStyles = css`
     pointer-events: none;
     container-type: size;
   }
+  /* Themes colour the dialog behind their drawing; here this stands in for it. */
+  .dialog {
+    position: absolute;
+    inset: 0;
+  }
   .fg {
     position: absolute;
     inset: 0;
@@ -45,14 +50,16 @@ export class ThemePreview extends LitElement {
     const theme = this.theme;
     if (!theme) return null;
     return html`
-      ${theme.renderBackdrop({ done: 0, phase: "ritual" })}
-      <svg class="fg" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet">
-        <defs>${theme.defs}</defs>
-        ${theme.scenery}
-        ${theme.figures.map((_, i) => theme.renderFigure(i, "waiting", undefined))}
-        ${theme.front}
-      </svg>
-      ${theme.overlay}
+      <div class="dialog">
+        ${theme.renderBackdrop({ done: 0, phase: "ritual" })}
+        <svg class="fg" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet">
+          <defs>${theme.defs}</defs>
+          ${theme.scenery}
+          ${theme.figures.map((_, i) => theme.renderFigure(i, "waiting", undefined))}
+          ${theme.front}
+        </svg>
+        ${theme.overlay}
+      </div>
     `;
   }
 }

@@ -1,10 +1,11 @@
 import { css } from "lit";
 
 export const pickerStyles = css`
+  /* Neutral and dark, so it goes with every theme and lets their own colours speak. */
   .choosing {
     background:
-      radial-gradient(70% 45% at 50% 42%, rgba(107, 91, 214, 0.2), transparent),
-      linear-gradient(#070b2a 0%, #151a52 60%, #2f2766 100%);
+      radial-gradient(80% 50% at 50% 50%, rgba(255, 248, 235, 0.06), transparent),
+      linear-gradient(#1b1a1f 0%, #121115 100%);
   }
   .picker {
     position: absolute;
@@ -27,35 +28,27 @@ export const pickerStyles = css`
     color: rgba(255, 255, 255, 0.85);
   }
   /*
-   * One row: side by side in the middle when they fit, otherwise swiped through, each snapping
-   * into place, with the next one peeking in. Never taller than the screen allows.
+   * One row to swipe through, the chosen one always snapping into the middle, the others
+   * peeking in beside it. Never taller than the screen allows.
    */
   .choices {
-    --edge: 20px;
-    --tile: min(220px, calc((100vw - 2 * var(--edge)) * 0.62), calc((100dvh - 230px) * 0.53));
+    position: relative;
+    --tile: min(220px, calc(100vw * 0.58), calc((100dvh - 230px) * 0.53));
     display: flex;
     gap: 16px;
-    padding: 8px calc(env(safe-area-inset-right, 0px) + var(--edge)) 8px
-      calc(env(safe-area-inset-left, 0px) + var(--edge));
+    padding: 8px calc(50% - var(--tile) / 2);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--edge);
     scrollbar-width: none;
     touch-action: pan-x;
   }
   .choices::-webkit-scrollbar {
     display: none;
   }
-  .choice:first-child {
-    margin-left: auto;
-  }
-  .choice:last-child {
-    margin-right: auto;
-  }
   .choice {
     flex: none;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
