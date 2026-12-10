@@ -5,8 +5,6 @@ import type { Point } from "../art/layout";
 import type { ThemeName } from "../config/defaults";
 import type { Phase } from "../scene/scene-state";
 
-export type { FigureLook } from "../art/figure";
-
 export interface SceneProgress {
   /** How many figures are done: 0 to 3. */
   done: number;

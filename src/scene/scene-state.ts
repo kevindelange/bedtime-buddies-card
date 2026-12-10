@@ -35,7 +35,7 @@ export const tapFigure = (state: SceneState, index: number): TapResult | null =>
 };
 
 /** Before and after the last figure, in this order (see TIMELINE). */
-export const PHASES = ["ritual", "ending", "settled", "night"] as const;
+const PHASES = ["ritual", "ending", "settled", "night"] as const;
 
 export type Phase = (typeof PHASES)[number];
 

@@ -2,6 +2,7 @@ import { adoptStyles, html, LitElement, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
 
+import type { FigureLook } from "../art/figure";
 import { renderGoodnight } from "../art/goodnight/goodnight";
 import { goodnightStyles } from "../art/goodnight/goodnight.styles";
 import { VIEWBOX_ATTRIBUTE } from "../art/layout";
@@ -11,7 +12,7 @@ import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { createLocalize, endTexts, type LocalizeFunc } from "../localize/localize";
 import { addNunito } from "../styles/nunito/nunito";
-import type { FigureLook, SceneTheme } from "../themes/theme";
+import type { SceneTheme } from "../themes/theme";
 import { defineOnce } from "../utils/define";
 import { type Failure, renderControls } from "./controls/controls";
 import { controlsStyles } from "./controls/controls.styles";

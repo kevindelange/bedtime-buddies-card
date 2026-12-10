@@ -24,12 +24,6 @@ export const oneBlush = (x: number, y: number): SVGTemplateResult => svg`
   <ellipse cx=${x} cy=${y} rx="3.8" ry="2.3" fill=${BLUSH} opacity=".55"></ellipse>
 `;
 
-/** Closed eyes for the little animals on the dashboard card, around `x`. */
-export const miniClosedEyes = (x: number, y: number): SVGTemplateResult => svg`
-  <path d="M${x - 4.4} ${y}q1.6 1.8 3.2 0m2.4 0q1.6 1.8 3.2 0" fill="none" stroke=${INK}
-    stroke-width="1.3" stroke-linecap="round"></path>
-`;
-
 /** Floating up from a sleeping animal; see `.z` in the styles. */
 export const zzz = ({ x, y }: Point): SVGTemplateResult => svg`
   <g fill="#fff6d5" font-weight="700">

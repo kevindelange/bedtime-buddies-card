@@ -86,7 +86,7 @@ const autoClose = (raw: Record<string, unknown>): number => {
  * An action that is not filled in yet is a warning, not an error: the visual editor writes
  * those while you pick one, and an error card would replace the preview.
  */
-export const validateAction = (
+const validateAction = (
   value: unknown,
   where: string,
   warnings: string[] = [],

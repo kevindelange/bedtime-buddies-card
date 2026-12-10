@@ -1,9 +1,9 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 
+import type { FigureLook } from "../../../art/figure";
 import type { Point } from "../../../art/layout";
 import { sparklePath } from "../../../art/sparkle/sparkle";
-import type { FigureLook } from "../../theme";
 import { awakeFace, sleepingFace } from "./faces";
 
 /** In the window, under the moon and clear of the frame. */
@@ -40,7 +40,7 @@ export const starDefs = svg`
   </filter>
 `;
 
-export const POP_SCALES = [1.32, 1.2, 1.1] as const;
+const POP_SCALES = [1.32, 1.2, 1.1] as const;
 
 const SPARKS = Array.from({ length: 12 }, (_, i) => {
   const angle = (i * Math.PI) / 6;
