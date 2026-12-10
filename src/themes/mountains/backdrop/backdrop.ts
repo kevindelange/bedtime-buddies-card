@@ -60,18 +60,6 @@ const ALONG_THE_MEADOW = [
   [1040, 510, 300],
 ] as const;
 
-/** x and height; low enough to leave the end text free. */
-const IN_FRONT = [
-  [54, 130],
-  [350, 140],
-  [-150, 260],
-  [-330, 200],
-  [-560, 280],
-  [560, 240],
-  [760, 200],
-  [980, 270],
-] as const;
-
 const landscape = svg`
   ${renderRidge(FAR, "#454a8c", "#d4d6f6", 290)}
   ${renderRidge(NEAR, "#2c3070", "#b7bbe8", 330)}
@@ -83,7 +71,6 @@ const landscape = svg`
   </g>
   <path d=${SLOPE} fill="#11163e"></path>
   <g fill="#0b0e2c">
-    ${IN_FRONT.map(([x, height]) => renderSpruce(x, 806, height, 0.17))}
     ${renderSpruce(-14, 800, 660, 0.15)}
     ${renderSpruce(414, 800, 600, 0.15)}
   </g>
