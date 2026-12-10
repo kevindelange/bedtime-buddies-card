@@ -26,7 +26,7 @@ export const jungleTheme: SceneTheme = {
   figures: JUNGLE_ANIMALS.map(({ at }) => at),
   goodnight: { text: 560, subtext: 592 },
   styles: [landscapeStyles, backdropStyles, animalStyles, frontStyles, moonStyles],
-  renderBackdrop: ({ done }) => renderBackdrop(done),
+  renderBackdrop,
   defs: svg`
     ${moonDefs}
     ${animalDefs}

@@ -9,6 +9,7 @@ import {
   skyStars,
   WIDTH,
 } from "../../../art/landscape/landscape";
+import type { SceneProgress } from "../../theme";
 import { canopy } from "./canopy";
 import { bushes } from "./foliage";
 import { plants } from "./plants";
@@ -71,8 +72,8 @@ const far = bushes({ seed: 31, line: 474, size: 18, fill: "#23495a", rim: "#2d58
 const middle = bushes({ seed: 43, line: 566, size: 26, fill: "#173842", rim: "#25505a" });
 const near = bushes({ seed: 47, line: 640, size: 36, fill: "#11292b", rim: "#1a3b3c" });
 
-const sunset = (asleep: number): SVGTemplateResult => svg`
-  <g class="sunset" style="opacity:${sunsetOpacity(asleep)}">
+const sunset = (done: number): SVGTemplateResult => svg`
+  <g class="sunset" style="opacity:${sunsetOpacity(done)}">
     <ellipse cx="230" cy="560" rx="440" ry="240" fill="url(#jungle-sunset)"></ellipse>
   </g>
 `;
@@ -82,12 +83,12 @@ const sunset = (asleep: number): SVGTemplateResult => svg`
  * and big leaves in front. The setting sun glows low behind the trees; it fades and the jungle
  * darkens with every animal.
  */
-export const renderBackdrop = (asleep: number): TemplateResult => renderLandscape(svg`
+export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => renderLandscape(svg`
   ${defs}
   ${skyStars(SKY_STARS)}
   ${far}
   <rect x=${LEFT} y="300" width=${WIDTH} height="400" fill="url(#jungle-mist)"></rect>
-  ${sunset(asleep)}
+  ${sunset(done)}
   ${distantTrees}
   ${middle}
   ${near}
@@ -95,5 +96,5 @@ export const renderBackdrop = (asleep: number): TemplateResult => renderLandscap
   ${tree}
   ${canopy}
   ${plants}
-  ${dusk("#020a12", duskOpacity(asleep))}
+  ${dusk("#020a12", duskOpacity(done))}
 `);

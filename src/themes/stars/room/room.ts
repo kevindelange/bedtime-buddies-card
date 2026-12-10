@@ -1,6 +1,8 @@
 import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import { byFiguresDone, LEFT, renderLandscape, WIDTH } from "../../../art/landscape/landscape";
+import { reached } from "../../../scene/scene-state";
+import type { SceneProgress } from "../../theme";
 import { sky } from "../sky/sky";
 import { renderSloth, sleepingZ } from "../sloth/sloth";
 
@@ -122,7 +124,9 @@ const defs = svg`
  * lamp goes down and the town's lights go out with every star; at the end the sloth on the sill
  * falls asleep. The frame and the sill catch a little moonlight, so they stay white in the dark.
  */
-export const renderRoom = (done: number, asleep: boolean): TemplateResult => renderLandscape(svg`
+export const renderRoom = ({ done, phase }: SceneProgress): TemplateResult => {
+  const asleep = reached(phase, "settled");
+  return renderLandscape(svg`
   ${defs}
   <rect x="0" y="0" width="400" height=${SILL} fill="url(#stars-outside)"></rect>
   ${sky}
@@ -141,3 +145,4 @@ export const renderRoom = (done: number, asleep: boolean): TemplateResult => ren
   ${renderSloth({ x: 112, y: SILL + 7 }, asleep)}
   ${asleep ? sleepingZ({ x: 140, y: SILL - 117 }) : null}
 `);
+};

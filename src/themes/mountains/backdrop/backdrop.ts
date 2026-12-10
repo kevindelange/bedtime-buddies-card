@@ -12,6 +12,7 @@ import {
 } from "../../../art/landscape/landscape";
 import { range, round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
+import type { SceneProgress } from "../../theme";
 import { aurora, auroraDefs } from "./aurora";
 import { lake, lakeDefs } from "./lake";
 import { FAR, NEAR, peakDefs, renderRidge, SHORE } from "./peaks";
@@ -80,7 +81,7 @@ const landscape = svg`
  * The last light on the peaks fades and the valley darkens with every animal that falls asleep;
  * at the end the northern lights come out to keep watch.
  */
-export const renderBackdrop = (asleep: number): TemplateResult => renderLandscape(svg`
+export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => renderLandscape(svg`
   <defs>
     <linearGradient id="mountains-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-400" x2="0"
       y2=${SHORE}>
@@ -104,5 +105,5 @@ export const renderBackdrop = (asleep: number): TemplateResult => renderLandscap
     fill="url(#mountains-dusk-glow)"></ellipse>
   ${aurora}
   ${landscape}
-  ${dusk("#020414", duskOpacity(asleep))}
-`, `--glow:${alpenglowOpacity(asleep)}`);
+  ${dusk("#020414", duskOpacity(done))}
+`, `--glow:${alpenglowOpacity(done)}`);

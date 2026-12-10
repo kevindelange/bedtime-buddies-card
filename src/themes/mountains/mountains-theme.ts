@@ -21,7 +21,7 @@ export const mountainsTheme: SceneTheme = {
   figures: MOUNTAIN_ANIMALS.map(({ at }) => at),
   goodnight: { text: 664, subtext: 696 },
   styles: [landscapeStyles, backdropStyles, auroraStyles, animalStyles, moonStyles],
-  renderBackdrop: ({ done }) => renderBackdrop(done),
+  renderBackdrop,
   defs: svg`${moonDefs}${animalDefs}`,
   scenery: moon,
   renderFigure: animalRenderer(MOUNTAIN_ANIMALS),

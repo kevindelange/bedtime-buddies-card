@@ -3,7 +3,6 @@ import { nothing, svg } from "lit";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moon, moonDefs, shootingStar } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
-import { reached } from "../../scene/scene-state";
 import type { SceneTheme } from "../theme";
 import { renderRoom, windowView } from "./room/room";
 import { roomStyles } from "./room/room.styles";
@@ -22,7 +21,7 @@ export const starsTheme: SceneTheme = {
   figures: STAR_POSITIONS,
   goodnight: { text: 492, subtext: 526 },
   styles: [landscapeStyles, skyStyles, roomStyles, slothStyles, starStyles, moonStyles],
-  renderBackdrop: ({ done, phase }) => renderRoom(done, reached(phase, "settled")),
+  renderBackdrop: renderRoom,
   defs: svg`${starDefs}${moonDefs}${windowView}`,
   scenery: svg`<g clip-path="url(#stars-window)">${shootingStar}</g> ${moon}`,
   renderFigure: renderStar,
