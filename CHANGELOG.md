@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The stars theme has more depth, in the style of the mountains: hills that turn from lilac in
   the distance to dark blue up close, a pink afterglow at the horizon that fades with every star,
   and a clearer house with a door and a warm patch of light from its window.
+- The goodnight lines rise a little as they fade in.
 
 ## [1.0.1] - 2026-12-08
 
