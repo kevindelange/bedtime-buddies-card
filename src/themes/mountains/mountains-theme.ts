@@ -1,6 +1,6 @@
 import { nothing, svg } from "lit";
 
-import { animalDefs, animalRenderer } from "../../art/animal/animal";
+import { animalDefs, animalFigure } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moonDefs, renderMoon } from "../../art/moon/moon";
@@ -18,12 +18,11 @@ import { backdropStyles } from "./backdrop/backdrop.styles";
  */
 export const mountainsTheme: SceneTheme = {
   id: "mountains",
-  figures: MOUNTAIN_ANIMALS.map(({ at }) => at),
+  figures: MOUNTAIN_ANIMALS.map(animalFigure),
   goodnight: { text: 664, subtext: 696 },
   styles: [landscapeStyles, backdropStyles, auroraStyles, animalStyles, moonStyles],
   renderBackdrop,
   defs: svg`${moonDefs}${animalDefs}`,
   scenery: renderMoon(),
-  renderFigure: animalRenderer(MOUNTAIN_ANIMALS),
   front: nothing,
 };

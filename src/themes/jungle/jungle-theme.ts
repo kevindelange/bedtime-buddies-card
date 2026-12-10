@@ -1,6 +1,6 @@
 import { svg } from "lit";
 
-import { animalDefs, animalRenderer } from "../../art/animal/animal";
+import { animalDefs, animalFigure } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moonDefs, renderMoon } from "../../art/moon/moon";
@@ -21,7 +21,7 @@ import { fireflyStyles } from "./fireflies/fireflies.styles";
  */
 export const jungleTheme: SceneTheme = {
   id: "jungle",
-  figures: JUNGLE_ANIMALS.map(({ at }) => at),
+  figures: JUNGLE_ANIMALS.map(animalFigure),
   goodnight: { text: 560, subtext: 592 },
   styles: [landscapeStyles, backdropStyles, animalStyles, fireflyStyles, moonStyles],
   renderBackdrop,
@@ -32,6 +32,5 @@ export const jungleTheme: SceneTheme = {
     ${fireflyDefs}
   `,
   scenery: renderMoon({ x: GAP, y: 116 }),
-  renderFigure: animalRenderer(JUNGLE_ANIMALS),
   front: fireflies,
 };

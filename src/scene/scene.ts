@@ -164,7 +164,7 @@ export class BedtimeStarsScene extends LitElement {
     const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
     const point = fg && svgPoint(fg, event.clientX, event.clientY);
     if (!point) return;
-    this.hits ??= new HitTester(theme.figures);
+    this.hits ??= new HitTester(theme.figures.map(({ at }) => at));
     const outcome = this.hits.test(point, phase, performance.now(), doneFigures(this._state));
     if (outcome.kind === "figure") this.tapFigure(outcome.index);
     else if (outcome.kind === "miss") this.misses.add(point);

@@ -1,7 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 
-import type { FigureLook } from "../figure";
+import type { Figure, FigureLook } from "../figure";
 import type { Point } from "../layout";
 import { sparklePath } from "../sparkle/sparkle";
 import { zzz } from "./parts";
@@ -49,24 +49,27 @@ const tuckIn = ({ x, y }: Point): SVGTemplateResult => svg`
  * Both poses are always there, so nothing jumps: when tucked in, the awake one ducks down at
  * once, the poses swap while both are squashed, and the asleep one bounces back into shape.
  */
-export const animalRenderer = (animals: readonly Animal[]) =>
-  (index: number, look: FigureLook): SVGTemplateResult => {
-    const animal = animals[index];
-    if (!animal) return svg``;
-    const classes = { "animal": true, [`animal-${index}`]: true, "is-asleep": look !== "waiting" };
-    return svg`
-      <g transform="translate(${animal.at.x} ${animal.at.y}) scale(${animal.scale ?? 1})">
-        <g class=${classMap(classes)}>
-          <circle class="nightlight" r="66" fill="url(#animal-nightlight)"></circle>
-          <g class="pose awake">
-            <g class="dip"><g class="fidget">${animal.awake}</g></g>
-          </g>
-          <g class="pose asleep">
-            <g class="settle"><g class="breathe">${animal.asleep}</g></g>
-            ${zzz(animal.z)}
-          </g>
-          ${tuckIn(animal.z)}
+const renderAnimal = (animal: Animal, index: number, look: FigureLook): SVGTemplateResult => {
+  const classes = { "animal": true, [`animal-${index}`]: true, "is-asleep": look !== "waiting" };
+  return svg`
+    <g transform="translate(${animal.at.x} ${animal.at.y}) scale(${animal.scale ?? 1})">
+      <g class=${classMap(classes)}>
+        <circle class="nightlight" r="66" fill="url(#animal-nightlight)"></circle>
+        <g class="pose awake">
+          <g class="dip"><g class="fidget">${animal.awake}</g></g>
         </g>
+        <g class="pose asleep">
+          <g class="settle"><g class="breathe">${animal.asleep}</g></g>
+          ${zzz(animal.z)}
+        </g>
+        ${tuckIn(animal.z)}
       </g>
-    `;
-  };
+    </g>
+  `;
+};
+
+/** `index`: its place in the theme, for styles per animal (`.animal-0`). */
+export const animalFigure = (animal: Animal, index: number): Figure => ({
+  at: animal.at,
+  render: (look) => renderAnimal(animal, index, look),
+});

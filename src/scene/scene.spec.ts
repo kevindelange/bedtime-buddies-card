@@ -1,6 +1,8 @@
 import { css, html, svg } from "lit";
+import { classMap } from "lit/directives/class-map.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { Figure } from "../art/figure";
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
 import { TIMELINE } from "../ritual/timeline";
@@ -38,13 +40,15 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const testFigure = (x: number, index: number): Figure => ({
+  at: { x, y: 50 },
+  render: (look, order) => svg`<circle class=${classMap({ "test-figure": true, [look]: true })}
+    data-index=${index} data-order=${order ?? ""}></circle>`,
+});
+
 const testTheme: SceneTheme = {
   id: "stars",
-  figures: [
-    { x: 50, y: 50 },
-    { x: 200, y: 50 },
-    { x: 350, y: 50 },
-  ],
+  figures: [50, 200, 350].map(testFigure),
   goodnight: { text: 600, subtext: 640 },
   styles: css`
     .test-figure {
@@ -55,9 +59,6 @@ const testTheme: SceneTheme = {
     html`<div class="backdrop" data-done=${done} data-phase=${phase}></div>`,
   defs: svg`<g class="defs"></g>`,
   scenery: svg`<g class="scenery"></g>`,
-  renderFigure: (index, look, order) =>
-    svg`<circle class=${`test-figure ${look}`} data-index=${index} data-order=${order ?? ""}>
-    </circle>`,
   front: svg`<g class="front"></g>`,
 };
 

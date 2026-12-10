@@ -9,7 +9,7 @@ import { roomStyles } from "./room/room.styles";
 import { shootingStar } from "./sky/shooting-star";
 import { shootingStarStyles } from "./sky/shooting-star.styles";
 import { slothStyles } from "./sloth/sloth.styles";
-import { renderStar, STAR_POSITIONS, starDefs } from "./star/star";
+import { STAR_POSITIONS, starDefs, starFigure } from "./star/star";
 import { starStyles } from "./star/star.styles";
 
 /**
@@ -19,12 +19,11 @@ import { starStyles } from "./star/star.styles";
  */
 export const starsTheme: SceneTheme = {
   id: "stars",
-  figures: STAR_POSITIONS,
+  figures: STAR_POSITIONS.map(starFigure),
   goodnight: { text: 492, subtext: 526 },
   styles: [landscapeStyles, roomStyles, slothStyles, starStyles, moonStyles, shootingStarStyles],
   renderBackdrop: renderRoom,
   defs: svg`${starDefs}${moonDefs}${windowView}`,
   scenery: svg`<g clip-path="url(#stars-window)">${shootingStar}</g> ${renderMoon()}`,
-  renderFigure: renderStar,
   front: nothing,
 };

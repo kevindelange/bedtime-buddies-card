@@ -23,7 +23,7 @@ export const renderDrawing = (
     aria-hidden="true">
     <defs>${theme.defs}</defs>
     ${theme.scenery}
-    ${theme.figures.map((_, i) => theme.renderFigure(i, look(i), order(i)))}
+    ${theme.figures.map((figure, index) => figure.render(look(index), order(index)))}
     ${theme.front}
     ${extra}
   </svg>

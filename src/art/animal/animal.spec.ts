@@ -2,7 +2,7 @@ import { render, svg } from "lit";
 import { describe, expect, it } from "vitest";
 
 import type { FigureLook } from "../figure";
-import { type Animal, animalRenderer } from "./animal";
+import { type Animal, animalFigure } from "./animal";
 
 const animal = (x: number): Animal => ({
   at: { x, y: 100 },
@@ -11,15 +11,15 @@ const animal = (x: number): Animal => ({
   asleep: svg`<ellipse rx="12" ry="8"></ellipse>`,
 });
 
-const renderAnimal = animalRenderer([animal(100), animal(200), animal(300)]);
+const figures = [animal(100), animal(200), animal(300)].map(animalFigure);
 
 const draw = (index: number, look: FigureLook) => {
   const root = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  render(renderAnimal(index, look), root);
+  render(figures[index]?.render(look, undefined), root);
   return root.querySelector(".animal");
 };
 
-describe("animalRenderer", () => {
+describe("animalFigure", () => {
   it("puts an animal to sleep once it is tucked in, and keeps it asleep", () => {
     expect(draw(1, "waiting")?.classList.contains("is-asleep")).toBe(false);
     expect(draw(1, "done")?.classList.contains("is-asleep")).toBe(true);
@@ -37,9 +37,5 @@ describe("animalRenderer", () => {
     expect(drawn?.querySelectorAll(".tuck-in .puff")).toHaveLength(6);
     expect(drawn?.querySelector(".tuck-in .big-z")?.textContent).toBe("Z");
     expect(drawn?.querySelector(".nightlight")).not.toBeNull();
-  });
-
-  it("draws nothing for a figure it does not have", () => {
-    expect(draw(3, "waiting")).toBeNull();
   });
 });

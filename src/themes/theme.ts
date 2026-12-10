@@ -1,7 +1,6 @@
 import type { CSSResultGroup, nothing, SVGTemplateResult, TemplateResult } from "lit";
 
-import type { FigureLook } from "../art/figure";
-import type { Point } from "../art/layout";
+import type { Figure } from "../art/figure";
 import type { ThemeName } from "../config/defaults";
 import type { Phase } from "../ritual/timeline";
 
@@ -21,8 +20,8 @@ export interface SceneProgress {
 export interface SceneTheme {
   /** Its own texts are under `themes.<id>` in the language files (see createLocalize). */
   id: ThemeName;
-  /** Per figure, in viewBox units; a touch within HIT_RADIUS counts. */
-  figures: readonly Point[];
+  /** Always three. */
+  figures: readonly Figure[];
   /** Baselines of the two end lines, in viewBox units. */
   goodnight: { text: number; subtext: number };
   styles: CSSResultGroup;
@@ -31,8 +30,6 @@ export interface SceneTheme {
   defs: SVGTemplateResult;
   /** Behind the figures. */
   scenery: SVGTemplateResult;
-  /** `order`: 1-based, when this figure was tapped. */
-  renderFigure: (index: number, look: FigureLook, order: number | undefined) => SVGTemplateResult;
   /** In front of the figures, behind the end text. */
   front: SVGTemplateResult | typeof nothing;
 }

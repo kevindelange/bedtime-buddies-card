@@ -1,7 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 
-import type { FigureLook } from "../../../art/figure";
+import type { Figure, FigureLook } from "../../../art/figure";
 import type { Point } from "../../../art/layout";
 import { sparklePath } from "../../../art/sparkle/sparkle";
 import { awakeFace, sleepingFace } from "./faces";
@@ -63,13 +63,13 @@ const burst = svg`
 `;
 
 /** `order`: 1, 2 or 3, when this star was switched on. */
-export const renderStar = (
+const renderStar = (
+  { x, y }: Point,
   index: number,
   look: FigureLook,
   order: number | undefined,
 ): SVGTemplateResult => {
-  const pop = order === undefined ? POP_SCALES[0] : (POP_SCALES[order - 1] ?? POP_SCALES[0]);
-  const position = STAR_POSITIONS[index] ?? { x: 0, y: 0 };
+  const pop = POP_SCALES[(order ?? 1) - 1] ?? POP_SCALES[0];
   const on = look !== "waiting";
   const classes = {
     "star": true,
@@ -79,7 +79,7 @@ export const renderStar = (
     "is-watch": look === "settled",
   };
   return svg`
-    <g transform="translate(${position.x} ${position.y}) scale(${STAR_SCALE})">
+    <g transform="translate(${x} ${y}) scale(${STAR_SCALE})">
       <g class=${classMap(classes)} style="--pop:${pop}">
         <g class="pop">
           <circle class="halo" r="60" fill="#ffd54a" filter="url(#halo-blur)"></circle>
@@ -99,3 +99,9 @@ export const renderStar = (
     </g>
   `;
 };
+
+/** `index`: its place in the window, for styles per star (`.star-0`). */
+export const starFigure = (at: Point, index: number): Figure => ({
+  at,
+  render: (look, order) => renderStar(at, index, look, order),
+});
