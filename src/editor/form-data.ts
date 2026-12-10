@@ -47,8 +47,6 @@ export interface EndTextDefaults {
 
 type Entry = readonly [string, unknown];
 
-const isFilled = (value: unknown): boolean => typeof value === "string" && value.trim() !== "";
-
 const isEmptyAction = (value: unknown): boolean =>
   value === undefined || value === null || (isRecord(value) && value["action"] === "none");
 
@@ -79,10 +77,14 @@ export const configToFormData = (
   return Object.fromEntries(entries.filter(isSet));
 };
 
-/** None ticked counts as the default, like a missing key. */
-const themesEntry = (value: unknown): Entry[] => {
-  const themes = themeList(value);
-  return themes.length === 1 && themes[0] === THEME_NAMES[0] ? [] : [["themes", themes]];
+/**
+ * Up to the last star with an action. An empty one before it stays, as null, so the stars after
+ * it keep their place.
+ */
+const usedStarActions = (data: EditorFormData): (ActionConfig | null)[] => {
+  const actions = STAR_KEYS.map((key) => (isEmptyAction(data[key]) ? null : data[key] ?? null));
+  const length = Math.max(0, ...actions.map((action, index) => (action === null ? 0 : index + 1)));
+  return actions.slice(0, length);
 };
 
 /** Writes only what differs from the defaults, to keep the YAML short. */
@@ -91,27 +93,39 @@ export const formDataToConfig = (
   data: EditorFormData,
   defaults: EndTextDefaults,
 ): BedtimeStarsCardConfig => {
-  const values = data as Record<string, unknown>;
-  const endTextDefaults = { goodnight_text: defaults.text, goodnight_subtext: defaults.subtext };
-  const stars = STAR_KEYS.map((key) => (isEmptyAction(values[key]) ? null : values[key]));
-  const lastSet = stars.reduce<number>((last, star, index) => (star === null ? last : index), -1);
-  const autoClose = values["auto_close"];
+  const config: BedtimeStarsCardConfig = {
+    ...Object.fromEntries(Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key))),
+    type: previous.type,
+  };
 
-  const entries: Entry[] = [
-    ...Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key)),
-    ...themesEntry(values["themes"]),
-    ...TEXT_KEYS.filter((key) => isFilled(values[key])).map((key): Entry => [key, values[key]]),
-    // A default end text is not stored, so it keeps following the language. Cleared: "".
-    ...END_TEXT_KEYS.filter((key) => key in values)
-      .map((key) => {
-        const value = values[key];
-        return [key, typeof value === "string" ? value.trim() : ""] as const;
-      })
-      .filter(([key, text]) => text !== endTextDefaults[key]),
-    ...TOGGLE_KEYS.filter((key) => values[key] === false).map((key): Entry => [key, false]),
-    ...(typeof autoClose === "number" && autoClose > 0 ? [["auto_close", autoClose] as const] : []),
-    ...(lastSet >= 0 ? [["star_actions", stars.slice(0, lastSet + 1)] as const] : []),
-    ...(isEmptyAction(values["on_complete"]) ? [] : [["on_complete", values["on_complete"]] as const]),
-  ];
-  return Object.fromEntries(entries) as unknown as BedtimeStarsCardConfig;
+  // None ticked counts as the default, like a missing key.
+  const themes = themeList(data.themes);
+  if (themes.length > 1 || themes[0] !== THEME_NAMES[0]) config.themes = [...themes];
+
+  TEXT_KEYS.forEach((key) => {
+    const text = data[key];
+    if (text?.trim()) config[key] = text;
+  });
+
+  // A default end text is not stored, so it keeps following the language. Cleared: "".
+  const endTextDefaults = { goodnight_text: defaults.text, goodnight_subtext: defaults.subtext };
+  END_TEXT_KEYS.forEach((key) => {
+    if (!(key in data)) return;
+    const text = data[key]?.trim() ?? "";
+    if (text !== endTextDefaults[key]) config[key] = text;
+  });
+
+  TOGGLE_KEYS.forEach((key) => {
+    if (data[key] === false) config[key] = false;
+  });
+
+  if (data.auto_close !== undefined && data.auto_close > 0) config.auto_close = data.auto_close;
+
+  const starActions = usedStarActions(data);
+  if (starActions.length > 0) config.star_actions = starActions;
+
+  const onComplete = data.on_complete;
+  if (onComplete && !isEmptyAction(onComplete)) config.on_complete = onComplete;
+
+  return config;
 };
