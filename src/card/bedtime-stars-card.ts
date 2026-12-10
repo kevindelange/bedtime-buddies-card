@@ -2,7 +2,7 @@ import { html, LitElement, type PropertyValues, type TemplateResult } from "lit"
 
 import { describeAction } from "../actions/perform-action";
 import { createStarActions, type FailedAction } from "../actions/star-actions";
-import { renderThemeButton } from "../art/theme-button/theme-button";
+import { bedtimeIcon } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
@@ -109,15 +109,20 @@ export class BedtimeStarsCard extends LitElement {
     const subtitle = this._config.subtitle ?? localize("card.subtitle");
     return html`
       <ha-card>
-        ${renderThemeButton({
-          theme: THEMES[this._config.themes[0]],
-          title,
-          subtitle,
-          label: localize("card.open"),
-          onClick: () => {
+        <button
+          type="button"
+          class="tile"
+          aria-label=${localize("card.open")}
+          @click=${() => {
             this.open();
-          },
-        })}
+          }}
+        >
+          <span class="icon">${bedtimeIcon}</span>
+          <span class="text">
+            <span class="title">${title}</span>
+            <span class="subtitle">${subtitle}</span>
+          </span>
+        </button>
       </ha-card>
     `;
   }
