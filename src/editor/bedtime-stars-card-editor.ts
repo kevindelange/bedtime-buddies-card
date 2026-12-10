@@ -34,8 +34,11 @@ export class BedtimeStarsCardEditor extends LitElement {
     this._config = config;
   }
 
-  private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass), themeList(this._config?.themes)[0]);
+  private localize: LocalizeFunc = createLocalize(undefined);
+
+  /** Once per render, not per field: the labels and the defaults follow the first theme. */
+  protected override willUpdate(): void {
+    this.localize = createLocalize(hassLanguage(this.hass), themeList(this._config?.themes)[0]);
   }
 
   private readonly computeLabel = (item: SchemaItem): string => fieldLabel(this.localize, item);
