@@ -18,9 +18,9 @@ export const STAR_POSITIONS: readonly Point[] = [
 const STAR_SCALE = 0.74;
 
 export const starPoints = (outer = 46, inner = 23): string =>
-  Array.from({ length: 10 }, (_, i) => {
-    const radius = i % 2 === 0 ? outer : inner;
-    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+  Array.from({ length: 10 }, (_, corner) => {
+    const radius = corner % 2 === 0 ? outer : inner;
+    const angle = -Math.PI / 2 + (corner * Math.PI) / 5;
     return `${(Math.cos(angle) * radius).toFixed(2)},${(Math.sin(angle) * radius).toFixed(2)}`;
   }).join(" ");
 
@@ -43,13 +43,13 @@ export const starDefs = svg`
 
 const POP_SCALES = [1.32, 1.2, 1.1] as const;
 
-const SPARKS = Array.from({ length: 12 }, (_, i) => {
-  const angle = (i * Math.PI) / 6;
-  const distance = i % 2 === 0 ? 88 : 70;
+const SPARKS = Array.from({ length: 12 }, (_, index) => {
+  const angle = (index * Math.PI) / 6;
+  const far = index % 2 === 0;
   return {
-    dx: Math.round(Math.cos(angle) * distance),
-    dy: Math.round(Math.sin(angle) * distance),
-    size: i % 2 === 0 ? 6 : 4,
+    dx: Math.round(Math.cos(angle) * (far ? 88 : 70)),
+    dy: Math.round(Math.sin(angle) * (far ? 88 : 70)),
+    size: far ? 6 : 4,
   };
 });
 

@@ -29,8 +29,8 @@ export type SkyStar = readonly [number, number, number, number, number?];
 /** Stars beside the viewBox, seeded, for wide screens: `margin` clear of it, `height` deep. */
 export const wideSkyStars = (seed: number, margin: number, height: number): SkyStar[] => {
   const random = mulberry32(seed);
-  return Array.from({ length: 16 }, (_, i) => {
-    const left = i % 2 === 0;
+  return Array.from({ length: 16 }, (_, index) => {
+    const left = index % 2 === 0;
     const x = (left ? -REACH : VIEWBOX.width + margin) + random() * (REACH - margin);
     return [x, 10 + random() * height, 0.8 + random(), 2.6 + random() * 2.6] as const;
   });
@@ -38,8 +38,8 @@ export const wideSkyStars = (seed: number, margin: number, height: number): SkyS
 
 export const skyStars = (stars: readonly SkyStar[]): SVGTemplateResult => svg`
   <g fill="#fff">
-    ${stars.map(([x, y, r, d, delay = 0]) => svg`<circle class="twinkle" cx=${x} cy=${y} r=${r}
-      style="--d:${d}s;--delay:${delay}s"></circle>`)}
+    ${stars.map(([x, y, radius, duration, delay = 0]) => svg`<circle class="twinkle" cx=${x} cy=${y}
+      r=${radius} style="--d:${duration}s;--delay:${delay}s"></circle>`)}
   </g>
 `;
 

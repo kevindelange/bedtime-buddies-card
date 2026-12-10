@@ -26,11 +26,8 @@ describe("scene state", () => {
 
   it("lets any figure go first and counts in tapping order", () => {
     const { state, results } = tapAll([2, 0, 1]);
-    expect(results.map((r) => r && { order: r.order, complete: r.complete })).toEqual([
-      { order: 1, complete: false },
-      { order: 2, complete: false },
-      { order: 3, complete: true },
-    ]);
+    expect(results.map((result) => result?.order)).toEqual([1, 2, 3]);
+    expect(results.map((result) => result?.complete)).toEqual([false, false, true]);
     expect(state.order).toEqual([2, 3, 1]);
     expect(doneCount(state)).toBe(3);
   });
@@ -49,11 +46,12 @@ describe("scene state", () => {
 
   it("never counts more than three and completes only once", () => {
     const { state, results } = tapAll([0, 1, 2, 0, 1, 2]);
-    expect(results.filter((r) => r?.complete)).toHaveLength(1);
+    expect(results.filter((result) => result?.complete)).toHaveLength(1);
     expect(doneCount(state)).toBe(3);
   });
 
   it("ignores invalid indexes", () => {
-    expect([-1, 3, 1.5].map((i) => tapFigure(INITIAL_STATE, i))).toEqual([null, null, null]);
+    const invalid = [-1, 3, 1.5];
+    expect(invalid.map((index) => tapFigure(INITIAL_STATE, index))).toEqual([null, null, null]);
   });
 });

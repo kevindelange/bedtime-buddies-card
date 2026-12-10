@@ -28,6 +28,8 @@ export const tapFigure = (state: SceneState, index: number): TapResult | null =>
   if (!Number.isInteger(index) || index < 0 || index >= FIGURE_COUNT) return null;
   if (state.order[index] !== undefined) return null;
   const order = doneCount(state) + 1;
-  const next = { order: state.order.map((o, i) => (i === index ? order : o)) };
+  const next = {
+    order: state.order.map((current, position) => (position === index ? order : current)),
+  };
   return { state: next, order, complete: order === FIGURE_COUNT };
 };

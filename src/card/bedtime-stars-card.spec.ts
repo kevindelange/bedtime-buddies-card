@@ -40,7 +40,7 @@ afterEach(() => {
 describe("bedtime-stars-card", () => {
   it("registers itself for the card picker", () => {
     expect(customElements.get("bedtime-stars-card")).toBe(BedtimeStarsCard);
-    expect(window.customCards?.some((c) => c.type === "bedtime-stars-card")).toBe(true);
+    expect(window.customCards?.some(({ type }) => type === "bedtime-stars-card")).toBe(true);
   });
 
   it("reports its size and a working stub config", () => {
@@ -120,7 +120,7 @@ describe("bedtime-stars-card", () => {
     scene.tapFigure(2);
     scene.tapFigure(1);
     scene.tapFigure(0);
-    const names = () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`);
+    const names = () => callService.mock.calls.map(([domain, service]) => `${domain}.${service}`);
     await vi.advanceTimersByTimeAsync(0);
     expect(names()).toEqual(["light.turn_off", "light.turn_on"]);
     await vi.advanceTimersByTimeAsync(1000);

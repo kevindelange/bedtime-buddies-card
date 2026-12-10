@@ -26,6 +26,8 @@ export default tseslint.config(
       "@stylistic/max-len": ["error", { code: 100, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true }],
       "@stylistic/quotes": ["error", "double", { avoidEscape: true }],
       "@stylistic/operator-linebreak": ["error", "before"],
+      // A word, not a letter: `width`, not `w`. Coordinates are x and y; `_` is a value not used.
+      "id-length": ["error", { min: 2, exceptions: ["x", "y", "_"], properties: "never" }],
     },
   },
   {

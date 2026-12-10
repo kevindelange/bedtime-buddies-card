@@ -4,9 +4,11 @@ import { round } from "../../utils/numbers";
 import type { Point } from "../layout";
 
 /** `size` is half the width; centred on 0,0. */
-export const sparklePath = (s: number): string => {
-  const k = round(s * 0.22, 2);
-  return `M0 ${-s} Q${k} ${-k} ${s} 0 Q${k} ${k} 0 ${s} Q${-k} ${k} ${-s} 0 Q${-k} ${-k} 0 ${-s}Z`;
+export const sparklePath = (size: number): string => {
+  // How close to the centre the sides curve in.
+  const pinch = round(size * 0.22, 2);
+  return `M0 ${-size} Q${pinch} ${-pinch} ${size} 0 Q${pinch} ${pinch} 0 ${size}`
+    + ` Q${-pinch} ${pinch} ${-size} 0 Q${-pinch} ${-pinch} 0 ${-size}Z`;
 };
 
 const MISS = sparklePath(8);

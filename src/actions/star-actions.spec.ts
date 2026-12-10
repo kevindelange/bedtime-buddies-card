@@ -24,7 +24,7 @@ const fakeHass = (failing: string[] = []) => {
   return {
     hass: () => ({ callService }),
     callService,
-    names: () => callService.mock.calls.map((c) => `${c[0]}.${c[1]}`),
+    names: () => callService.mock.calls.map(([domain, service]) => `${domain}.${service}`),
   };
 };
 

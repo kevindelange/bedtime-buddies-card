@@ -76,7 +76,7 @@ const VINE_LEAVES = [
   [160, 372, -40],
 ] as const;
 
-const path = (d: string) => svg`<path d=${d}></path>`;
+const path = (data: string) => svg`<path d=${data}></path>`;
 
 export const tree: SVGTemplateResult = svg`
   <g fill=${BARK.base}>${[TRUNK, ROOTS, STUB].map(path)}</g>

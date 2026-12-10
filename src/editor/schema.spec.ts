@@ -3,29 +3,29 @@ import { describe, expect, it } from "vitest";
 import { createLocalize } from "../localize/localize";
 import { buildSchema, fieldHelper, fieldLabel } from "./schema";
 
-const t = createLocalize("nl");
+const localize = createLocalize("nl");
 
 describe("editor schema", () => {
   it("puts every action in its own collapsible panel, showing what is set", () => {
-    const schema = buildSchema(t, {
+    const schema = buildSchema(localize, {
       type: "custom:bedtime-stars-card",
       star_actions: [{ action: "perform-action", perform_action: "light.turn_on" }],
     });
     const panels = schema.filter((item) =>
-      item.schema?.some((f) => "ui_action" in (f.selector ?? {})));
-    expect(panels.map((p) => p.title)).toEqual([
+      item.schema?.some(({ selector }) => "ui_action" in (selector ?? {})));
+    expect(panels.map(({ title }) => title)).toEqual([
       "Actie bij de 1e ster · light.turn_on",
       "Actie bij de 2e ster",
       "Actie bij de 3e ster",
       "Als alle sterren aan zijn",
     ]);
-    expect(panels.every((p) => p.type === "expandable" && p.schema?.length === 1)).toBe(true);
+    expect(panels.every(({ type, schema: fields }) => type === "expandable" && fields?.length === 1)).toBe(true);
   });
 
   it("groups the end texts under their own title, as Line 1 and Line 2", () => {
-    const schema = buildSchema(t, { type: "custom:bedtime-stars-card" });
+    const schema = buildSchema(localize, { type: "custom:bedtime-stars-card" });
     const goodnight = schema.find((item) => item.title === "Welterusten-tekst");
-    expect(goodnight?.schema?.map((f) => f.name)).toEqual([
+    expect(goodnight?.schema?.map(({ name }) => name)).toEqual([
       "child_name",
       "goodnight_text",
       "goodnight_subtext",
@@ -34,7 +34,7 @@ describe("editor schema", () => {
   });
 
   it("offers the themes first, as checkboxes", () => {
-    const [themes] = buildSchema(t, { type: "custom:bedtime-stars-card" });
+    const [themes] = buildSchema(localize, { type: "custom:bedtime-stars-card" });
     expect(themes?.name).toBe("themes");
     expect(themes?.selector).toEqual({
       select: {
@@ -57,16 +57,16 @@ describe("editor schema", () => {
   });
 
   it("starts with every panel collapsed, so the editor fits in Home Assistant's dialog", () => {
-    const schema = buildSchema(t, { type: "custom:bedtime-stars-card" });
+    const schema = buildSchema(localize, { type: "custom:bedtime-stars-card" });
     const panels = schema.filter((item) => item.type === "expandable");
     expect(panels.length).toBe(schema.length - 1);
     expect(panels.every((item) => !item.expanded)).toBe(true);
   });
 
   it("labels fields in the card's own language, and explains the actions once", () => {
-    expect(fieldLabel(t, { name: "goodnight_text" })).toBe("Regel 1");
-    expect(fieldLabel(t, { name: "unknown" })).toBe("unknown");
-    expect(fieldHelper(t, { name: "star_1" })).toBeDefined();
-    expect(fieldHelper(t, { name: "star_2" })).toBeUndefined();
+    expect(fieldLabel(localize, { name: "goodnight_text" })).toBe("Regel 1");
+    expect(fieldLabel(localize, { name: "unknown" })).toBe("unknown");
+    expect(fieldHelper(localize, { name: "star_1" })).toBeDefined();
+    expect(fieldHelper(localize, { name: "star_2" })).toBeUndefined();
   });
 });

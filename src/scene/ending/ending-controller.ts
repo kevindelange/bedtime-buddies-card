@@ -34,11 +34,11 @@ export class EndingController implements ReactiveController {
   start({ autoCloseMinutes, onEnding, onAutoClose }: EndingOptions): void {
     if (this.started) return;
     this.started = true;
-    PHASE_TIMES.forEach(([phase, ms]) => {
+    PHASE_TIMES.forEach(([phase, at]) => {
       this.timers.set(() => {
         this._phase = phase;
         this.host.requestUpdate();
-      }, ms);
+      }, at);
     });
     this.timers.set(onEnding, TIMELINE.ending);
     if (autoCloseMinutes > 0) this.timers.set(onAutoClose, autoCloseMinutes * 60_000);

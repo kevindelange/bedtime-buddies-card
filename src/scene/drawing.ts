@@ -19,7 +19,7 @@ export const renderDrawing = (
   { progress, look, order = () => undefined, extra }: DrawingOptions,
 ): TemplateResult => html`
   ${theme.renderBackdrop(progress)}
-  <svg class="fg" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"
+  <svg class="foreground" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"
     aria-hidden="true">
     <defs>${theme.defs}</defs>
     ${theme.scenery}

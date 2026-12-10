@@ -11,8 +11,8 @@ const LEAVES = { rim: "#1a3f34", back: "#0a1e1c", front: "#0e2622", inside: "#12
 export const GAP = 272;
 
 const smoothstep = (from: number, to: number, x: number): number => {
-  const t = Math.min(1, Math.max(0, (x - from) / (to - from)));
-  return t * t * (3 - 2 * t);
+  const progress = Math.min(1, Math.max(0, (x - from) / (to - from)));
+  return progress * progress * (3 - 2 * progress);
 };
 
 /** How low the canopy hangs: rolling and uneven, and open above the moon. */
@@ -29,10 +29,10 @@ const ALL_ROUND = [0, 360] as const;
 const layer = (seed: number, fill: string, drop: number, size: number): SVGTemplateResult => {
   const random = mulberry32(seed);
   const clusters = across(size * 0.7).map((x) => {
-    const r = size * (0.55 + random() * 0.7);
+    const radius = size * (0.55 + random() * 0.7);
     const cx = x + random() * size * 0.4;
     const cy = canopyEdge(cx) + drop + (random() - 0.4) * size * 0.6;
-    return cluster(cx, cy, r, random, DOWNWARD);
+    return cluster(cx, cy, radius, random, DOWNWARD);
   }).join("");
   const edge = across(10).map((x) => `L${x} ${round(canopyEdge(x) + drop - size * 0.3)}`).join("");
   return svg`<path d=${`${clusters}M${LEFT}-500${edge}L${LEFT + WIDTH}-500Z`} fill=${fill}></path>`;

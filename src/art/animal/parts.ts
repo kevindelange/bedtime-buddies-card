@@ -4,9 +4,9 @@ import type { Point } from "../layout";
 import { BLUSH, INK } from "../palette";
 
 /** Two eyes with a glint, at ±`dx`. */
-export const openEyes = (dx: number, y: number, r = 4): SVGTemplateResult => svg`
-  <circle cx=${-dx} cy=${y} r=${r} fill=${INK}></circle>
-  <circle cx=${dx} cy=${y} r=${r} fill=${INK}></circle>
+export const openEyes = (dx: number, y: number, radius = 4): SVGTemplateResult => svg`
+  <circle cx=${-dx} cy=${y} r=${radius} fill=${INK}></circle>
+  <circle cx=${dx} cy=${y} r=${radius} fill=${INK}></circle>
   <circle cx=${1.3 - dx} cy=${y - 1.4} r="1.4" fill="#fff"></circle>
   <circle cx=${1.3 + dx} cy=${y - 1.4} r="1.4" fill="#fff"></circle>
 `;

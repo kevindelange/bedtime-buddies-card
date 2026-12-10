@@ -19,7 +19,7 @@ const previewStyles = css`
     position: absolute;
     inset: 0;
   }
-  .fg {
+  .foreground {
     position: absolute;
     inset: 0;
     width: 100%;

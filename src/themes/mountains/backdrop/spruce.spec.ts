@@ -4,9 +4,10 @@ import { spruce } from "./spruce";
 
 const tree = { x: 100, base: 500, height: 300, spread: 0.16, seed: 4 };
 
-const points = (d: string): number[][] => {
-  const numbers = d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
-  return Array.from({ length: numbers.length / 2 }, (_, i) => numbers.slice(i * 2, i * 2 + 2));
+const points = (path: string): number[][] => {
+  const numbers = path.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  return Array.from({ length: numbers.length / 2 }, (_, index) =>
+    numbers.slice(index * 2, index * 2 + 2));
 };
 
 describe("spruce", () => {
@@ -16,11 +17,12 @@ describe("spruce", () => {
   });
 
   it("stays within its height and about its spread", () => {
-    const d = spruce(tree);
-    expect(d.startsWith("M100 200")).toBe(true);
-    const xs = d.match(/[MLQ]-?\d+(\.\d+)?/g)?.map((part) => Number(part.slice(1))) ?? [];
-    expect(Math.min(...xs)).toBeGreaterThanOrEqual(100 - 300 * 0.16 * 1.2);
-    expect(Math.max(...xs)).toBeLessThanOrEqual(100 + 300 * 0.16 * 1.2);
-    expect(points(d).length).toBeGreaterThan(20);
+    const outline = spruce(tree);
+    expect(outline.startsWith("M100 200")).toBe(true);
+    const commands = outline.match(/[MLQ]-?\d+(\.\d+)?/g) ?? [];
+    const xValues = commands.map((command) => Number(command.slice(1)));
+    expect(Math.min(...xValues)).toBeGreaterThanOrEqual(100 - 300 * 0.16 * 1.2);
+    expect(Math.max(...xValues)).toBeLessThanOrEqual(100 + 300 * 0.16 * 1.2);
+    expect(points(outline).length).toBeGreaterThan(20);
   });
 });

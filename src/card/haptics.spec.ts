@@ -17,7 +17,7 @@ describe("vibrate", () => {
     const native = vi.fn(() => true);
     Object.defineProperty(navigator, "vibrate", { value: native, configurable: true });
     const events: string[] = [];
-    const listener = (e: Event) => events.push(String((e as CustomEvent).detail));
+    const listener = (event: Event) => events.push(String((event as CustomEvent).detail));
     window.addEventListener("haptic", listener);
     vibrate(hass(true));
     window.removeEventListener("haptic", listener);

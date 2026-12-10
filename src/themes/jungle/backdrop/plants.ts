@@ -1,28 +1,26 @@
 import { svg, type SVGTemplateResult } from "lit";
 
-import { range, round } from "../../../utils/numbers";
+import { range, round, toRadians } from "../../../utils/numbers";
 
 const LEAF = { base: "#0b1d1a", lit: "#123029", vein: "#07140f", tear: "#0a1e1c" };
-
-const toRadians = (deg: number) => (deg * Math.PI) / 180;
 
 /**
  * A monstera leaf, growing up from its stalk at 0,0: heart-shaped, with slits from the edge
  * almost to the midrib. Its outline goes round a centre half-way up; the right half is lit.
  */
 const MONSTERA = (() => {
-  const radius = (deg: number) =>
-    deg <= 160 ? 92 + 8 * Math.sin(toRadians(deg)) : 92 - (deg - 160) * 0.7;
-  const edge = (deg: number, side: number) =>
-    `${round(side * Math.sin(toRadians(deg)) * radius(deg))}`
-    + ` ${round(-100 - Math.cos(toRadians(deg)) * radius(deg))}`;
-  const slitEnd = (deg: number, side: number) =>
-    `${side * 16} ${round(-100 - Math.cos(toRadians(deg)) * radius(deg) - 16)}`;
+  const radius = (degrees: number) =>
+    degrees <= 160 ? 92 + 8 * Math.sin(toRadians(degrees)) : 92 - (degrees - 160) * 0.7;
+  const edge = (degrees: number, side: number) =>
+    `${round(side * Math.sin(toRadians(degrees)) * radius(degrees))}`
+    + ` ${round(-100 - Math.cos(toRadians(degrees)) * radius(degrees))}`;
+  const slitEnd = (degrees: number, side: number) =>
+    `${side * 16} ${round(-100 - Math.cos(toRadians(degrees)) * radius(degrees) - 16)}`;
   const SLITS = [40, 72, 104, 136];
-  const half = (side: number) => range(4, 4, 43).flatMap((deg) =>
-    SLITS.includes(deg)
-      ? [edge(deg - 3, side), slitEnd(deg, side), edge(deg + 3, side)]
-      : [edge(deg, side)]);
+  const half = (side: number) => range(4, 4, 43).flatMap((degrees) =>
+    SLITS.includes(degrees)
+      ? [edge(degrees - 3, side), slitEnd(degrees, side), edge(degrees + 3, side)]
+      : [edge(degrees, side)]);
   const right = half(1);
   const left = half(-1).reverse();
   return {
@@ -56,22 +54,23 @@ const banana = (x: number, y: number, angle: number, scale: number): SVGTemplate
 `;
 
 /** A fern frond: a curved midrib with leaflets that get smaller towards the tip. */
-const FERN_LEAFLETS = range(0, 1, 12).map((i) => {
-  const t = i / 12;
-  const x = 70 * t * t + 6 * t;
-  const y = -170 * t;
-  const length = 30 * (1 - t * 0.75);
-  return [round(x), round(y), round(length * 0.6), t] as const;
+const FERN_LEAFLETS = range(0, 1, 12).map((index) => {
+  // How far along the frond, from 0 at its foot.
+  const along = index / 12;
+  const x = 70 * along * along + 6 * along;
+  const y = -170 * along;
+  const length = 30 * (1 - along * 0.75);
+  return [round(x), round(y), round(length * 0.6), along] as const;
 });
 
 const fern = (x: number, y: number, angle: number, scale: number): SVGTemplateResult => svg`
   <g transform=${placed(x, y, angle, scale)} fill=${LEAF.base}>
     <path d="M0 0C10-60 30-120 70-170" stroke=${LEAF.base} stroke-width="4" fill="none"></path>
-    ${FERN_LEAFLETS.map(([px, py, half, t]) => svg`
-      <ellipse cx=${round(px - half)} cy=${py} rx=${half} ry="5"
-        transform="rotate(${-20 - t * 20} ${px} ${py})"></ellipse>
-      <ellipse cx=${round(px + half)} cy=${py} rx=${half} ry="5"
-        transform="rotate(${-40 - t * 20} ${px} ${py})"></ellipse>`)}
+    ${FERN_LEAFLETS.map(([leafletX, leafletY, half, along]) => svg`
+      <ellipse cx=${round(leafletX - half)} cy=${leafletY} rx=${half} ry="5"
+        transform="rotate(${-20 - along * 20} ${leafletX} ${leafletY})"></ellipse>
+      <ellipse cx=${round(leafletX + half)} cy=${leafletY} rx=${half} ry="5"
+        transform="rotate(${-40 - along * 20} ${leafletX} ${leafletY})"></ellipse>`)}
   </g>
 `;
 

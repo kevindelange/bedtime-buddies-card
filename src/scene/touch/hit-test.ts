@@ -14,7 +14,7 @@ export const findFigure = (
   const [closest] = figures
     .map(({ x, y }, index) => ({ index, distance: Math.hypot(point.x - x, point.y - y) }))
     .filter(({ index, distance }) => !done[index] && distance <= HIT_RADIUS)
-    .sort((a, b) => a.distance - b.distance);
+    .sort((first, second) => first.distance - second.distance);
   return closest?.index ?? null;
 };
 

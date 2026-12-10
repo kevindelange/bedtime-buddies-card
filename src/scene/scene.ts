@@ -161,8 +161,8 @@ export class BedtimeStarsScene extends LitElement {
     const theme = this._theme;
     if (this.modal.released || !theme) return;
     if (phase === "start" && event.cancelable) event.preventDefault();
-    const fg = this.renderRoot.querySelector<SVGSVGElement>("svg.fg");
-    const point = fg && svgPoint(fg, event.clientX, event.clientY);
+    const foreground = this.renderRoot.querySelector<SVGSVGElement>("svg.foreground");
+    const point = foreground && svgPoint(foreground, event.clientX, event.clientY);
     if (!point) return;
     this.hits ??= new HitTester(theme.figures.map(({ at }) => at));
     const outcome = this.hits.test(point, phase, performance.now(), doneFigures(this._state));
@@ -200,8 +200,8 @@ export class BedtimeStarsScene extends LitElement {
       <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
         ${renderDrawing(theme, {
           progress: { done: doneCount(this._state), phase },
-          look: (i) => this.figureLook(i),
-          order: (i) => this._state.order[i],
+          look: (index) => this.figureLook(index),
+          order: (index) => this._state.order[index],
           extra: svg`
             ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
             ${renderGoodnight(text, subtext, theme.goodnight)}

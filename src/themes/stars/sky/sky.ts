@@ -36,7 +36,7 @@ const SKY = skyData();
 
 export const sky: SVGTemplateResult = svg`
   ${skyStars(SKY.dots)}
-  ${SKY.sparkles.map(([x, y, size, d, delay]) => svg`<path class="twinkle"
+  ${SKY.sparkles.map(([x, y, size, duration, delay]) => svg`<path class="twinkle"
     transform="translate(${x} ${y})" d=${sparklePath(size)} fill="#fff6d0"
-    style="--d:${d}s;--delay:${delay}s"></path>`)}
+    style="--d:${duration}s;--delay:${delay}s"></path>`)}
 `;

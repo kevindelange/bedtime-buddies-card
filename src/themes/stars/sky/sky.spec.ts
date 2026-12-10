@@ -8,7 +8,7 @@ describe("sky", () => {
     expect(sky.dots).toHaveLength(80);
     expect(sky.sparkles).toHaveLength(9);
     expect(skyData()).toEqual(sky);
-    expect(sky.dots.every(([, , r]) => r >= 0.6 && r <= 2)).toBe(true);
-    expect(sky.dots.every(([, , , d]) => d >= 2.5 && d <= 5.5)).toBe(true);
+    expect(sky.dots.every(([, , radius]) => radius >= 0.6 && radius <= 2)).toBe(true);
+    expect(sky.dots.every(([, , , duration]) => duration >= 2.5 && duration <= 5.5)).toBe(true);
   });
 });

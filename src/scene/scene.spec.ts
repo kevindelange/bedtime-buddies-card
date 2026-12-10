@@ -76,7 +76,7 @@ describe("scene", () => {
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelectorAll(".test-figure.waiting")).toHaveLength(3);
-    const parts = ["defs", "scenery", "front"].map((c) => root.querySelector(`.${c}`));
+    const parts = ["defs", "scenery", "front"].map((name) => root.querySelector(`.${name}`));
     expect(parts).not.toContain(null);
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
     expect(styleText(root)).toContain(".test-figure");
@@ -105,12 +105,12 @@ describe("scene", () => {
     const root = scene.shadowRoot!;
     expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
     const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .choice")];
-    expect(buttons.map((b) => b.querySelector(".name")?.textContent)).toEqual(["Stars", "Jungle"]);
-    expect(buttons.map((b) => b.querySelector("bedtime-theme-preview")?.theme)).toEqual([
+    expect(buttons.map((button) => button.querySelector(".name")?.textContent)).toEqual(["Stars", "Jungle"]);
+    expect(buttons.map((button) => button.querySelector("bedtime-theme-preview")?.theme)).toEqual([
       starsTheme,
       jungleTheme,
     ]);
-    expect(root.querySelector(".fg")).toBeNull();
+    expect(root.querySelector(".foreground")).toBeNull();
     scene.tapFigure(0);
     expect(done).not.toHaveBeenCalled();
 
@@ -185,8 +185,8 @@ describe("scene", () => {
     scene.tapFigure(2);
     scene.tapFigure(0);
     await scene.updateComplete;
-    const pop = (i: number) =>
-      scene.shadowRoot?.querySelector<SVGGElement>(`.star-${i}`)?.style.getPropertyValue("--pop");
+    const pop = (index: number) =>
+      scene.shadowRoot?.querySelector<SVGGElement>(`.star-${index}`)?.style.getPropertyValue("--pop");
     expect([pop(1), pop(2), pop(0)]).toEqual(["1.32", "1.2", "1.1"]);
   });
 
@@ -215,8 +215,8 @@ describe("scene", () => {
     const silent = fakeAudio();
     const scene = createScene({ sound: false });
     scene.audio = silent.engine;
-    [0, 1, 2].forEach((i) => {
-      scene.tapFigure(i);
+    [0, 1, 2].forEach((index) => {
+      scene.tapFigure(index);
     });
     vi.advanceTimersByTime(TIMELINE.ending);
     expect(silent.audio.starBell).not.toHaveBeenCalled();
@@ -226,8 +226,8 @@ describe("scene", () => {
     const bells = fakeAudio();
     const second = createScene({ lullaby: false });
     second.audio = bells.engine;
-    [0, 1, 2].forEach((i) => {
-      second.tapFigure(i);
+    [0, 1, 2].forEach((index) => {
+      second.tapFigure(index);
     });
     vi.advanceTimersByTime(TIMELINE.ending);
     expect(bells.audio.starBell).toHaveBeenCalledTimes(3);
@@ -333,8 +333,8 @@ describe("scene", () => {
     scene.audio = engine;
     scene.addEventListener("scene-closed", onClose);
     await scene.updateComplete;
-    [0, 1, 2].forEach((i) => {
-      scene.tapFigure(i);
+    [0, 1, 2].forEach((index) => {
+      scene.tapFigure(index);
     });
     expect(vi.getTimerCount()).toBeGreaterThan(0);
 
@@ -350,10 +350,10 @@ describe("scene", () => {
       typeof options === "object" && options !== null && "signal" in options
         ? (options.signal as AbortSignal)
         : undefined;
-    const withSignal = added.mock.calls.filter((c) => signalOf(c[2]));
-    const withoutSignal = added.mock.calls.filter((c) => !signalOf(c[2]));
-    expect(withSignal.every((c) => signalOf(c[2])?.aborted)).toBe(true);
-    const types = (calls: unknown[][]) => calls.map((c) => c[0]).sort();
+    const withSignal = added.mock.calls.filter(([, , options]) => signalOf(options));
+    const withoutSignal = added.mock.calls.filter(([, , options]) => !signalOf(options));
+    expect(withSignal.every(([, , options]) => signalOf(options)?.aborted)).toBe(true);
+    const types = (calls: unknown[][]) => calls.map(([type]) => type).sort();
     expect(types(removed.mock.calls)).toEqual(types(withoutSignal));
 
     const after = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
@@ -363,8 +363,8 @@ describe("scene", () => {
 
   it("closes by itself after auto_close minutes", () => {
     const scene = createScene({ auto_close: 2 });
-    [0, 1, 2].forEach((i) => {
-      scene.tapFigure(i);
+    [0, 1, 2].forEach((index) => {
+      scene.tapFigure(index);
     });
     vi.advanceTimersByTime(2 * 60_000 - 1);
     expect(scene.isConnected).toBe(true);
@@ -375,8 +375,8 @@ describe("scene", () => {
 
   it("stays open with auto_close 0", () => {
     const scene = createScene();
-    [0, 1, 2].forEach((i) => {
-      scene.tapFigure(i);
+    [0, 1, 2].forEach((index) => {
+      scene.tapFigure(index);
     });
     vi.advanceTimersByTime(60 * 60_000);
     expect(scene.isConnected).toBe(true);

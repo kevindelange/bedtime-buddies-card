@@ -14,17 +14,17 @@ describe("byFiguresDone", () => {
 describe("duskLevel", () => {
   it("darkens the landscape with every figure done, starting from none", () => {
     const levels = [0, 1, 2, 3].map(duskLevel);
-    expect(levels).toEqual([...levels].sort((a, b) => a - b));
+    expect(levels).toEqual([...levels].sort((lower, higher) => lower - higher));
     expect(levels[0]).toBe(0);
   });
 });
 
 describe("across", () => {
   it("covers the widest screen, `margin` inside its edges", () => {
-    const xs = across(100, 300);
-    expect(xs[0]).toBe(LEFT + 300);
-    expect(xs.at(-1)).toBeGreaterThanOrEqual(LEFT + WIDTH - 300);
-    expect(xs[1]! - xs[0]!).toBe(100);
+    const positions = across(100, 300);
+    expect(positions[0]).toBe(LEFT + 300);
+    expect(positions.at(-1)).toBeGreaterThanOrEqual(LEFT + WIDTH - 300);
+    expect(positions[1]! - positions[0]!).toBe(100);
   });
 });
 

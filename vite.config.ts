@@ -4,7 +4,7 @@ import { minifyTemplateLiterals } from "rollup-plugin-minify-template-literals";
 import type { PluginOption } from "vite";
 import { defineConfig } from "vitest/config";
 
-const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
+const packageJson = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
   version: string;
 };
 
@@ -22,7 +22,7 @@ export default defineConfig({
     open: true,
   },
   define: {
-    __CARD_VERSION__: JSON.stringify(pkg.version),
+    __CARD_VERSION__: JSON.stringify(packageJson.version),
   },
   build: {
     lib: {

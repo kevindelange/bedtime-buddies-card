@@ -28,7 +28,7 @@ export class MissController implements ReactiveController {
     const miss = { ...point, id: this.lastId };
     this.set([...this._misses, miss]);
     this.timers.set(() => {
-      this.set(this._misses.filter((m) => m.id !== miss.id));
+      this.set(this._misses.filter(({ id }) => id !== miss.id));
     }, LIFETIME_MS);
   }
 

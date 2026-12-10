@@ -51,7 +51,7 @@ export const sceneStyles = css`
     display: block;
   }
 
-  .fg {
+  .foreground {
     position: absolute;
     inset: 0;
     width: 100%;

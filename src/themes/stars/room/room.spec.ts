@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { lampLevel, nightLevel, townLightsLevel } from "./room";
 
 const steps = (level: (done: number) => number): number[] => [0, 1, 2, 3].map(level);
-const falling = (levels: number[]): number[] => [...levels].sort((a, b) => b - a);
+const falling = (levels: number[]): number[] => [...levels].sort((higher, lower) => lower - higher);
 
 describe("room", () => {
   it("turns the lamp and the town's lights down with every star, without going out", () => {

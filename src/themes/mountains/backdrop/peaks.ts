@@ -18,9 +18,9 @@ const widePeaks = (from: number, to: number, high: number, low: number, seed: nu
   const random = mulberry32(seed);
   const count = Math.ceil(Math.abs(to - from) / 46);
   const stride = (to - from) / count;
-  return range(1, 1, count).map((i) => ({
-    x: round(from + i * stride + (random() - 0.5) * 16),
-    y: round(i % 2 === 0 ? low + random() * 30 : high + random() * 50),
+  return range(1, 1, count).map((index) => ({
+    x: round(from + index * stride + (random() - 0.5) * 16),
+    y: round(index % 2 === 0 ? low + random() * 30 : high + random() * 50),
   }));
 };
 
@@ -84,25 +84,28 @@ const down = (peak: Point, to: Point, depth: number): Point => {
 /** Snow on every peak higher than `below` that stands out, with a ragged lower edge. */
 export const snowCaps = ({ peaks }: Ridge, below: number, depth: number): string =>
   peaks
-    .flatMap((peak, i) => {
-      const left = peaks[i - 1];
-      const right = peaks[i + 1];
+    .flatMap((peak, index) => {
+      const left = peaks[index - 1];
+      const right = peaks[index + 1];
       const standsOut = left && right && peak.y < below && peak.y < left.y && peak.y < right.y;
-      return standsOut ? [{ peak, a: down(peak, left, depth), b: down(peak, right, depth) }] : [];
+      return standsOut
+        ? [{ peak, from: down(peak, left, depth), to: down(peak, right, depth) }]
+        : [];
     })
-    .map(({ peak, a, b }) => {
+    // The snow's lower edge runs from one side of the peak to the other.
+    .map(({ peak, from, to }) => {
       const along = (share: number, dip: number): string =>
-        `${round(a.x + (b.x - a.x) * share)} ${round(a.y + (b.y - a.y) * share + dip)}`;
-      return `M${peak.x} ${peak.y}L${a.x} ${a.y}L${along(0.3, -7)}L${along(0.55, 4)}`
-        + `L${along(0.75, -5)}L${b.x} ${b.y}Z`;
+        `${round(from.x + (to.x - from.x) * share)} ${round(from.y + (to.y - from.y) * share + dip)}`;
+      return `M${peak.x} ${peak.y}L${from.x} ${from.y}L${along(0.3, -7)}L${along(0.55, 4)}`
+        + `L${along(0.75, -5)}L${to.x} ${to.y}Z`;
     })
     .join("");
 
 /** The shaded east face of every peak. */
 const shade = ({ peaks, base }: Ridge): string =>
   peaks
-    .flatMap((peak, i) => {
-      const right = peaks[i + 1];
+    .flatMap((peak, index) => {
+      const right = peaks[index + 1];
       if (!right || right.y <= peak.y) return [];
       const foot = round(peak.x + (right.x - peak.x) * 0.25);
       return [`M${peak.x} ${peak.y}L${right.x} ${right.y}L${foot} ${base}Z`];

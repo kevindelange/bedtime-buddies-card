@@ -15,7 +15,7 @@ describe("music data", () => {
 
   it("schedules the lullaby on a 0.62 s beat", () => {
     const schedule = lullabySchedule();
-    expect(schedule.map((n) => n.frequency)).toEqual([
+    expect(schedule.map(({ frequency }) => frequency)).toEqual([
       NOTE.G5,
       NOTE.E5,
       NOTE.G5,
@@ -28,6 +28,6 @@ describe("music data", () => {
   });
 
   it("keeps the soft bell partials", () => {
-    expect(BELL_PARTIALS.map((p) => p.ratio)).toEqual([1, 1.0025, 2, 3.01]);
+    expect(BELL_PARTIALS.map(({ ratio }) => ratio)).toEqual([1, 1.0025, 2, 3.01]);
   });
 });

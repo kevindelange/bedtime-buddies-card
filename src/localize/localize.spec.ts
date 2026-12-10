@@ -9,8 +9,8 @@ const languages = import.meta.glob<object>("./languages/*.json", {
   import: "default",
 });
 
-const keys = (obj: object, prefix = ""): string[] =>
-  Object.entries(obj).flatMap(([key, value]) =>
+const keys = (strings: object, prefix = ""): string[] =>
+  Object.entries(strings).flatMap(([key, value]) =>
     typeof value === "object" && value !== null
       ? keys(value as object, `${prefix}${key}.`)
       : [`${prefix}${key}`]);

@@ -47,7 +47,7 @@ export const renderControls = ({
         <strong>${localize("scene.warning_title")}</strong>
         ${localize("scene.warning_text")}
         <ul>
-          ${failures.map((f) => html`<li>${f.label}: ${f.message}</li>`)}
+          ${failures.map(({ label, message }) => html`<li>${label}: ${message}</li>`)}
         </ul>
       </div>
     `)}

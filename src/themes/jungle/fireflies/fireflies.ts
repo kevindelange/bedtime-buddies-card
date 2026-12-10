@@ -22,9 +22,13 @@ export const fireflyDefs = svg`
   </radialGradient>
 `;
 
-export const fireflies: SVGTemplateResult = svg`${FIREFLIES.map(([x, y], i) => svg`
-  <g class="firefly" transform="translate(${x} ${y})" style="--delay:${i * 0.35}s">
-    <g class="drift" style="--d:${6 + (i % 4)}s;--dx:${8 + (i % 3) * 4}px;--dy:${6 + (i % 2) * 6}px">
+/** Each one its own way, so they never move together. */
+const drift = (index: number): string =>
+  `--d:${6 + (index % 4)}s;--dx:${8 + (index % 3) * 4}px;--dy:${6 + (index % 2) * 6}px`;
+
+export const fireflies: SVGTemplateResult = svg`${FIREFLIES.map(([x, y], index) => svg`
+  <g class="firefly" transform="translate(${x} ${y})" style="--delay:${index * 0.35}s">
+    <g class="drift" style=${drift(index)}>
       <g class="pulse">
         <circle r="11" fill="url(#jungle-firefly)"></circle>
         <circle r="1.8" fill="#fbffd6"></circle>

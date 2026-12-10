@@ -5,12 +5,12 @@ import { round } from "../../../utils/numbers";
 
 /** A wavy ribbon of northern light across the whole sky, between `top` and `bottom`. */
 const ribbon = (top: number, bottom: number, phase: number): string => {
-  const xs = across(140, 400);
+  const positions = across(140, 400);
   const wave = (x: number, base: number, size: number): number =>
     round(base + Math.sin(x / 130 + phase) * size);
-  const start = xs[0] ?? 0;
-  const lower = xs.map((x) => `L${x} ${wave(x, bottom, 26)}`).join("");
-  const upper = [...xs].reverse().map((x) => `L${x} ${wave(x, top, 34)}`).join("");
+  const start = positions[0] ?? 0;
+  const lower = positions.map((x) => `L${x} ${wave(x, bottom, 26)}`).join("");
+  const upper = [...positions].reverse().map((x) => `L${x} ${wave(x, top, 34)}`).join("");
   return `M${start} ${wave(start, top, 34)}${lower}${upper}Z`;
 };
 

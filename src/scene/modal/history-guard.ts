@@ -27,7 +27,7 @@ export class HistoryGuard {
   private restore: { token: string; state: unknown } | undefined;
   private listening = false;
 
-  constructor(private readonly win: Window = window) {}
+  constructor(private readonly browser: Window = window) {}
 
   private readonly onPopState = (event: PopStateEvent): void => {
     const state = asRecord(event.state);
@@ -39,7 +39,7 @@ export class HistoryGuard {
     if (this.restore) {
       // The step back of release(), onto the buffer.
       if (state?.[BUFFER] === this.restore.token) {
-        this.win.history.replaceState(this.restore.state, "", this.win.location.href);
+        this.browser.history.replaceState(this.restore.state, "", this.browser.location.href);
       }
       this.restore = undefined;
       this.stopListening();
@@ -54,7 +54,7 @@ export class HistoryGuard {
     if (this.token) return;
     counter += 1;
     this.token = `${Date.now().toString(36)}-${counter}`;
-    this.saved = this.win.history.state;
+    this.saved = this.browser.history.state;
     this.restore = undefined;
     this.push(BUFFER);
     this.push(MARKER);
@@ -65,7 +65,7 @@ export class HistoryGuard {
     if (!this.token) return;
     const token = this.token;
     this.token = undefined;
-    if (asRecord(this.win.history.state)?.[MARKER] !== token) {
+    if (asRecord(this.browser.history.state)?.[MARKER] !== token) {
       // Home Assistant navigated in the meantime.
       this.stopListening();
       return;
@@ -73,26 +73,26 @@ export class HistoryGuard {
     const saved = asRecord(this.saved);
     if (saved && HA_DIALOG_KEYS.some((key) => key in saved)) {
       this.restore = { token, state: this.saved };
-      this.win.history.back();
+      this.browser.history.back();
     } else {
       this.stopListening();
-      this.win.history.go(-2);
+      this.browser.history.go(-2);
     }
   }
 
   private startListening(): void {
     if (this.listening) return;
     this.listening = true;
-    this.win.addEventListener("popstate", this.onPopState);
+    this.browser.addEventListener("popstate", this.onPopState);
   }
 
   private stopListening(): void {
     if (!this.listening) return;
     this.listening = false;
-    this.win.removeEventListener("popstate", this.onPopState);
+    this.browser.removeEventListener("popstate", this.onPopState);
   }
 
   private push(key: typeof MARKER | typeof BUFFER): void {
-    this.win.history.pushState({ [key]: this.token }, "", this.win.location.href);
+    this.browser.history.pushState({ [key]: this.token }, "", this.browser.location.href);
   }
 }
