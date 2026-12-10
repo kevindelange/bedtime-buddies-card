@@ -47,9 +47,18 @@ const DISTANT_TREES = [
   [620, 16],
 ] as const;
 
-const distantTrees = svg`<g fill=${DISTANT_TRUNK}>${DISTANT_TREES.map(([x, w]) => svg`<path d=${
-  `M${x - w * 0.8} 600C${x - w * 0.5} 420 ${x - w * 0.5} 200 ${x - w * 0.4}-100`
-  + `H${x + w * 0.4}C${x + w * 0.5} 200 ${x + w * 0.5} 420 ${x + w * 0.8} 600Z`}></path>`)}</g>`;
+/** A trunk that widens a little towards its foot, from the ground up into the canopy. */
+const distantTrunk = (x: number, width: number): string => {
+  const at = (share: number) => x + width * share;
+  return `M${at(-0.8)} 600C${at(-0.5)} 420 ${at(-0.5)} 200 ${at(-0.4)}-100`
+    + `H${at(0.4)}C${at(0.5)} 200 ${at(0.5)} 420 ${at(0.8)} 600Z`;
+};
+
+const distantTrees = svg`
+  <g fill=${DISTANT_TRUNK}>
+    ${DISTANT_TREES.map(([x, width]) => svg`<path d=${distantTrunk(x, width)}></path>`)}
+  </g>
+`;
 
 const defs = svg`
   <defs>
