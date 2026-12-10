@@ -46,19 +46,25 @@ export const skyStars = (stars: readonly SkyStar[]): SVGTemplateResult => svg`
 /** How far the landscape has darkened, by the number of figures done; see `dusk`. */
 export const duskLevel = byFiguresDone([0, 0.12, 0.22, 0.3]);
 
+/**
+ * Shows `content` as bright as the level of that name, and eases to every new level; the levels
+ * are set by renderLandscape.
+ */
+export const atLevel = (name: string, content: SVGTemplateResult): SVGTemplateResult =>
+  svg`<g class="fades" style="opacity:var(--${name})">${content}</g>`;
+
 /** Darkens the whole landscape a little more with every figure done (level `dusk`). */
-export const dusk = (color: string): SVGTemplateResult => svg`
-  <rect class="fades" x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${color}
-    style="opacity:var(--dusk)"></rect>
-`;
+export const dusk = (color: string): SVGTemplateResult => atLevel("dusk", svg`
+  <rect x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${color}></rect>
+`);
 
 /**
  * Behind the foreground and drawn like it (`meet`), so the two line up; the drawing reaches past
  * the viewBox to fill the screen.
  *
  * What changes with every figure done, such as the last light or the dusk, is a level: set here
- * as a custom property (`{ dusk: 0.12 }` becomes `--dusk`), used in the drawing as
- * `style="opacity:var(--dusk)"` with the class `fades`. So the drawing itself never changes.
+ * as a custom property (`{ dusk: 0.12 }` becomes `--dusk`) and shown with `atLevel("dusk", …)`.
+ * So the drawing itself never changes.
  */
 export const renderLandscape = (
   drawing: SVGTemplateResult,

@@ -1,6 +1,7 @@
 import { svg, type TemplateResult } from "lit";
 
 import {
+  atLevel,
   byFiguresDone,
   dusk,
   duskLevel,
@@ -72,10 +73,9 @@ const far = bushes({ seed: 31, line: 474, size: 18, fill: "#23495a", rim: "#2d58
 const middle = bushes({ seed: 43, line: 566, size: 26, fill: "#173842", rim: "#25505a" });
 const near = bushes({ seed: 47, line: 640, size: 36, fill: "#11292b", rim: "#1a3b3c" });
 
-const sunset = svg`
-  <ellipse class="fades" cx="230" cy="560" rx="440" ry="240" fill="url(#jungle-sunset)"
-    style="opacity:var(--sunset)"></ellipse>
-`;
+const sunset = atLevel("sunset", svg`
+  <ellipse cx="230" cy="560" rx="440" ry="240" fill="url(#jungle-sunset)"></ellipse>
+`);
 
 /**
  * One big tree with the animals on its branches, a forest in layers behind it, the canopy above

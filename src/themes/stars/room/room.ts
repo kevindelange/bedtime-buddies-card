@@ -1,6 +1,12 @@
 import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
-import { byFiguresDone, LEFT, renderLandscape, WIDTH } from "../../../art/landscape/landscape";
+import {
+  atLevel,
+  byFiguresDone,
+  LEFT,
+  renderLandscape,
+  WIDTH,
+} from "../../../art/landscape/landscape";
 import { reached } from "../../../ritual/timeline";
 import type { SceneProgress } from "../../theme";
 import { sky } from "../sky/sky";
@@ -53,10 +59,6 @@ const room = (fill: string) => svg`
   </rect>
 `;
 
-/** At the level of that name; see renderLandscape. */
-const atLevel = (name: string, content: SVGTemplateResult) =>
-  svg`<g class="fades" style="opacity:var(--${name})">${content}</g>`;
-
 /** x, roof height, width and gable height; the houses stand on the sill line. */
 const HOUSES = [
   [56, 34, 44, 22],
@@ -75,10 +77,10 @@ const town = svg`
       <path d="M${x} ${SILL} V${SILL - height} L${x + width / 2} ${SILL - height - gable * 0.6}
         L${x + width} ${SILL - height} V${SILL} Z"></path>`)}
   </g>
-  <g class="fades" fill="#ffd977" style="opacity:var(--town-lights)">
+  ${atLevel("town-lights", svg`<g fill="#ffd977">
     ${HOUSES.map(([x, height, width]) => svg`
       <rect x=${x + width * 0.3} y=${SILL - height + 10} width="7" height="8" rx="1.5"></rect>`)}
-  </g>
+  </g>`)}
 `;
 
 /** A straight panel, gathered in soft folds: light and shade, no lines. */

@@ -2,6 +2,7 @@ import { svg, type TemplateResult } from "lit";
 
 import {
   across,
+  atLevel,
   byFiguresDone,
   dusk,
   duskLevel,
@@ -102,8 +103,9 @@ const drawing = svg`
   </defs>
   <rect x=${LEFT} y="-400" width=${WIDTH} height=${SHORE + 400} fill="url(#mountains-sky)"></rect>
   ${skyStars([...SKY_STARS, ...WIDE_SKY_STARS])}
-  <ellipse class="fades" cx="200" cy="360" rx="420" ry="140" fill="url(#mountains-dusk-glow)"
-    style="opacity:var(--alpenglow)"></ellipse>
+  ${atLevel("alpenglow", svg`
+    <ellipse cx="200" cy="360" rx="420" ry="140" fill="url(#mountains-dusk-glow)"></ellipse>
+  `)}
   ${aurora}
   ${landscape}
   ${dusk("#020414")}
