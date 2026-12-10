@@ -26,5 +26,4 @@ export const mountainsTheme: SceneTheme = {
   scenery: moon,
   renderFigure: animalRenderer(MOUNTAIN_ANIMALS),
   front: nothing,
-  overlay: nothing,
 };

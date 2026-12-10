@@ -58,7 +58,6 @@ export class ThemePreview extends LitElement {
           ${theme.figures.map((_, i) => theme.renderFigure(i, "waiting", undefined))}
           ${theme.front}
         </svg>
-        ${theme.overlay}
       </div>
     `;
   }

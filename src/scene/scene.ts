@@ -212,7 +212,6 @@ export class BedtimeStarsScene extends LitElement {
           ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
           ${renderGoodnight(text, subtext, theme.goodnight)}
         </svg>
-        ${theme.overlay}
       </div>
     `;
   }

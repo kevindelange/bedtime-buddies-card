@@ -59,7 +59,6 @@ const testTheme: SceneTheme = {
     svg`<circle class=${`test-figure ${look}`} data-index=${index} data-order=${order ?? ""}>
     </circle>`,
   front: svg`<g class="front"></g>`,
-  overlay: html`<div class="overlay"></div>`,
 };
 
 const styleText = (root: ShadowRoot): string =>
@@ -74,7 +73,7 @@ describe("scene", () => {
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelectorAll(".test-figure.waiting")).toHaveLength(3);
-    const parts = ["defs", "scenery", "front", "overlay"].map((c) => root.querySelector(`.${c}`));
+    const parts = ["defs", "scenery", "front"].map((c) => root.querySelector(`.${c}`));
     expect(parts).not.toContain(null);
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
     expect(styleText(root)).toContain(".test-figure");

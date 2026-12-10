@@ -35,9 +35,4 @@ export interface SceneTheme {
   renderFigure: (index: number, look: FigureLook, order: number | undefined) => SVGTemplateResult;
   /** In front of the figures, behind the end text. */
   front: SVGTemplateResult | typeof nothing;
-  /**
-   * In front of everything but the controls, in screen space instead of the viewBox: for what
-   * belongs at the edges of the screen, whatever its shape. Touches pass through it.
-   */
-  overlay: TemplateResult | typeof nothing;
 }

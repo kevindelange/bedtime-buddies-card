@@ -27,5 +27,4 @@ export const starsTheme: SceneTheme = {
   scenery: svg`<g clip-path="url(#stars-window)">${shootingStar}</g> ${moon}`,
   renderFigure: renderStar,
   front: nothing,
-  overlay: nothing,
 };

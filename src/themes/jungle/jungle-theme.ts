@@ -1,4 +1,4 @@
-import { nothing, svg } from "lit";
+import { svg } from "lit";
 
 import { animalDefs, animalRenderer } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
@@ -44,5 +44,4 @@ export const jungleTheme: SceneTheme = {
   scenery: MOON,
   renderFigure: animalRenderer(JUNGLE_ANIMALS),
   front,
-  overlay: nothing,
 };
