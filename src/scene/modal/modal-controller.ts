@@ -9,6 +9,22 @@ const preventDefault = (event: Event): void => {
   if (event.cancelable) event.preventDefault();
 };
 
+/** On an element that scrolls sideways, such as the row of themes to pick from (picker.ts). */
+const PAN_X_ATTRIBUTE = "data-pan-x";
+
+const inSidewaysScroller = (event: Event): boolean =>
+  event.composedPath().some((target) => target instanceof Element
+    && target.hasAttribute(PAN_X_ATTRIBUTE));
+
+/** Its own `touch-action: pan-x` keeps such a scroller from moving the page up or down. */
+const blockGesture = (event: Event): void => {
+  const sideways = event instanceof WheelEvent
+    ? Math.abs(event.deltaX) > Math.abs(event.deltaY)
+    : event.type === "touchmove";
+  if (sideways && inSidewaysScroller(event)) return;
+  preventDefault(event);
+};
+
 const blockEscape = (event: KeyboardEvent): void => {
   if (event.key !== "Escape") return;
   event.preventDefault();
@@ -44,7 +60,7 @@ export class ModalController implements ReactiveController {
     this.guard.engage();
     window.addEventListener("keydown", blockEscape, { capture: true, signal });
     BLOCKED_EVENTS.forEach((type) => {
-      this.host.addEventListener(type, preventDefault, { passive: false, signal });
+      this.host.addEventListener(type, blockGesture, { passive: false, signal });
     });
   }
 

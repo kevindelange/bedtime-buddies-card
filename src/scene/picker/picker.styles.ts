@@ -12,31 +12,50 @@ export const pickerStyles = css`
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     gap: 24px;
     padding:
       calc(env(safe-area-inset-top, 0px) + 72px)
-      calc(env(safe-area-inset-right, 0px) + 20px)
-      calc(env(safe-area-inset-bottom, 0px) + 32px)
-      calc(env(safe-area-inset-left, 0px) + 20px);
+      0
+      calc(env(safe-area-inset-bottom, 0px) + 32px);
   }
   .picker-heading {
-    margin: 0;
+    margin: 0 20px;
     font-size: 18px;
     font-weight: 600;
     text-align: center;
     color: rgba(255, 255, 255, 0.85);
   }
-  /* Little screens side by side, as many in a row as fit; never taller than the screen allows. */
+  /*
+   * One row: side by side in the middle when they fit, otherwise swiped through, each snapping
+   * into place, with the next one peeking in. Never taller than the screen allows.
+   */
   .choices {
-    --tile: min(200px, calc((100vw - 56px) / 2), calc((100dvh - 230px) * 0.53));
+    --edge: 20px;
+    --tile: min(220px, calc((100vw - 2 * var(--edge)) * 0.62), calc((100dvh - 230px) * 0.53));
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px 16px;
+    gap: 16px;
+    padding: 8px calc(env(safe-area-inset-right, 0px) + var(--edge)) 8px
+      calc(env(safe-area-inset-left, 0px) + var(--edge));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .choices::-webkit-scrollbar {
+    display: none;
+  }
+  .choice:first-child {
+    margin-left: auto;
+  }
+  .choice:last-child {
+    margin-right: auto;
   }
   .choice {
+    flex: none;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -50,7 +69,9 @@ export const pickerStyles = css`
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Off screen, a preview is not drawn and does not animate. */
   .preview {
+    content-visibility: auto;
     width: var(--tile);
     aspect-ratio: 400 / 760;
     border-radius: 22px;

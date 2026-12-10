@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
-import { mountainsTheme } from "../themes/mountains/mountains-theme";
+import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { SceneTheme } from "../themes/theme";
 import { TIMELINE } from "./ending/timeline";
@@ -96,20 +96,17 @@ describe("scene", () => {
   });
 
   it("lets a parent pick a theme first, then starts the ritual in it", async () => {
-    const scene = createScene({}, [starsTheme, mountainsTheme]);
+    const scene = createScene({}, [starsTheme, jungleTheme]);
     const done = vi.fn();
     scene.addEventListener("figure-done", done);
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
     const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .choice")];
-    expect(buttons.map((b) => b.querySelector(".name")?.textContent)).toEqual([
-      "Stars",
-      "Mountains",
-    ]);
+    expect(buttons.map((b) => b.querySelector(".name")?.textContent)).toEqual(["Stars", "Jungle"]);
     expect(buttons.map((b) => b.querySelector("bedtime-theme-preview")?.theme)).toEqual([
       starsTheme,
-      mountainsTheme,
+      jungleTheme,
     ]);
     expect(root.querySelector(".fg")).toBeNull();
     scene.tapFigure(0);
@@ -117,9 +114,9 @@ describe("scene", () => {
 
     buttons[1]?.click();
     await scene.updateComplete;
-    expect(scene.theme).toBe(mountainsTheme);
+    expect(scene.theme).toBe(jungleTheme);
     expect(root.querySelector(".picker")).toBeNull();
-    expect(root.querySelector(".dialog")?.getAttribute("aria-label")).toBe("Bedtime mountains");
+    expect(root.querySelector(".dialog")?.getAttribute("aria-label")).toBe("Bedtime jungle");
     expect(root.querySelectorAll(".animal")).toHaveLength(3);
     expect(styleText(root)).toContain(".animal");
     scene.tapFigure(0);
@@ -127,9 +124,9 @@ describe("scene", () => {
   });
 
   it("skips the choice with a single theme", async () => {
-    const scene = createScene({}, [mountainsTheme]);
+    const scene = createScene({}, [jungleTheme]);
     await scene.updateComplete;
-    expect(scene.theme).toBe(mountainsTheme);
+    expect(scene.theme).toBe(jungleTheme);
     expect(scene.shadowRoot?.querySelector(".picker")).toBeNull();
   });
 

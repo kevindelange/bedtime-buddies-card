@@ -22,6 +22,7 @@
     "themes": "Temas",
     "themes_helper": "Con más de uno, eliges uno cada vez que se abre la pantalla.",
     "theme_stars": "Estrellas",
+    "theme_jungle": "Selva",
     "theme_mountains": "Montañas",
     "title": "Título",
     "subtitle": "Subtítulo",
@@ -47,6 +48,26 @@
     "actions_helper": "Las estrellas se pueden encender en cualquier orden. La primera estrella que se enciende inicia la primera acción."
   },
   "themes": {
+    "jungle": {
+      "card": {
+        "title": "Selva para dormir",
+        "subtitle": "Arropemos juntos a los animales",
+        "open": "Abrir la selva para dormir"
+      },
+      "scene": {
+        "dialog": "Selva para dormir",
+        "watching": "Las luciérnagas te cuidan",
+        "warning_star": "Animal {n}",
+        "warning_complete": "Cuando todos los animales duermen"
+      },
+      "editor": {
+        "star_1": "Acción del 1.er animal",
+        "star_2": "Acción del 2.º animal",
+        "star_3": "Acción del 3.er animal",
+        "on_complete": "Cuando todos los animales duermen",
+        "actions_helper": "Los animales se pueden arropar en cualquier orden. El primer animal que se duerme inicia la primera acción."
+      }
+    },
     "mountains": {
       "card": {
         "title": "Montañas para dormir",

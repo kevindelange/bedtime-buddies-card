@@ -22,6 +22,7 @@
     "themes": "Thèmes",
     "themes_helper": "Avec plusieurs thèmes, vous en choisissez un à chaque ouverture.",
     "theme_stars": "Étoiles",
+    "theme_jungle": "Jungle",
     "theme_mountains": "Montagnes",
     "title": "Titre",
     "subtitle": "Sous-titre",
@@ -47,6 +48,26 @@
     "actions_helper": "Les étoiles peuvent s'allumer dans n'importe quel ordre. La première étoile qui s'allume lance la première action."
   },
   "themes": {
+    "jungle": {
+      "card": {
+        "title": "Jungle du dodo",
+        "subtitle": "Bordons les animaux ensemble",
+        "open": "Ouvrir la jungle du dodo"
+      },
+      "scene": {
+        "dialog": "Jungle du dodo",
+        "watching": "Les lucioles veillent sur toi",
+        "warning_star": "Animal {n}",
+        "warning_complete": "Quand tous les animaux dorment"
+      },
+      "editor": {
+        "star_1": "Action au 1er animal",
+        "star_2": "Action au 2e animal",
+        "star_3": "Action au 3e animal",
+        "on_complete": "Quand tous les animaux dorment",
+        "actions_helper": "Les animaux peuvent être bordés dans n'importe quel ordre. Le premier animal qui s'endort lance la première action."
+      }
+    },
     "mountains": {
       "card": {
         "title": "Montagnes du dodo",

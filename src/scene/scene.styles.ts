@@ -39,10 +39,12 @@ export const sceneStyles = css`
     background: transparent;
   }
 
+  /* A container, so themes size and place things by the stage, also in a small preview. */
   .stage {
     position: absolute;
     inset: 0;
     touch-action: none;
+    container-type: size;
   }
 
   svg {

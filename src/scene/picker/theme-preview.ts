@@ -12,6 +12,7 @@ const previewStyles = css`
     display: block;
     overflow: hidden;
     pointer-events: none;
+    container-type: size;
   }
   .fg {
     position: absolute;

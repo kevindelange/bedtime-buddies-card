@@ -3,7 +3,7 @@ import "../main";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { BedtimeStarsScene } from "../scene/scene";
-import { mountainsTheme } from "../themes/mountains/mountains-theme";
+import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { HomeAssistant } from "../types/ha";
 import { BedtimeStarsCard } from "./bedtime-stars-card";
@@ -72,19 +72,19 @@ describe("bedtime-stars-card", () => {
   });
 
   it("uses the theme's own texts and opens the scene with that theme", async () => {
-    const { card } = createCard({ themes: ["mountains"] }, "nl");
+    const { card } = createCard({ themes: ["jungle"] }, "nl");
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapbergen");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapjungle");
     const scene = await openScene(card);
-    expect(scene.theme).toBe(mountainsTheme);
+    expect(scene.theme).toBe(jungleTheme);
   });
 
   it("lets a parent pick from several themes, and looks like the first", async () => {
-    const { card } = createCard({ themes: ["mountains", "stars"] });
+    const { card } = createCard({ themes: ["jungle", "stars"] });
     await card.updateComplete;
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Bedtime stars");
     const scene = await openScene(card);
-    expect(scene.themes).toEqual([starsTheme, mountainsTheme]);
+    expect(scene.themes).toEqual([starsTheme, jungleTheme]);
     expect(scene.theme).toBeUndefined();
   });
 

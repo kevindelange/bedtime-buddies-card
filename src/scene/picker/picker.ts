@@ -11,11 +11,14 @@ export interface PickerOptions {
   onPick: (theme: SceneTheme) => void;
 }
 
-/** For a parent, before the ritual starts: every theme as a little screen, with only its name. */
+/**
+ * For a parent, before the ritual starts: every theme as a little screen, with only its name,
+ * in a row to swipe through when they do not all fit.
+ */
 export const renderPicker = ({ themes, localize, onPick }: PickerOptions): TemplateResult => html`
   <div class="picker">
     <h2 class="picker-heading">${localize("scene.choose")}</h2>
-    <div class="choices">
+    <div class="choices" data-pan-x>
       ${themes.map((theme) => {
         const name = localize(`editor.theme_${theme.id}`);
         return html`

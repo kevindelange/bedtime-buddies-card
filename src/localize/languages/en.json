@@ -22,6 +22,7 @@
     "themes": "Themes",
     "themes_helper": "With more than one, you choose one each time the screen opens.",
     "theme_stars": "Stars",
+    "theme_jungle": "Jungle",
     "theme_mountains": "Mountains",
     "title": "Title",
     "subtitle": "Subtitle",
@@ -47,6 +48,26 @@
     "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
   },
   "themes": {
+    "jungle": {
+      "card": {
+        "title": "Bedtime jungle",
+        "subtitle": "Tuck the animals in together",
+        "open": "Open bedtime jungle"
+      },
+      "scene": {
+        "dialog": "Bedtime jungle",
+        "watching": "The fireflies are watching over you",
+        "warning_star": "Animal {n}",
+        "warning_complete": "When all animals are asleep"
+      },
+      "editor": {
+        "star_1": "Action for the 1st animal",
+        "star_2": "Action for the 2nd animal",
+        "star_3": "Action for the 3rd animal",
+        "on_complete": "When all animals are asleep",
+        "actions_helper": "Animals can be tucked in in any order. The first animal that falls asleep runs the first action."
+      }
+    },
     "mountains": {
       "card": {
         "title": "Bedtime mountains",

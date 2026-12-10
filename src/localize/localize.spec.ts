@@ -35,9 +35,9 @@ describe("localize", () => {
   });
 
   it("prefers a theme's own texts, and falls back to the shared ones", () => {
-    expect(createLocalize("nl", "mountains")("card.title")).toBe("Slaapbergen");
-    expect(createLocalize("de", "mountains")("scene.warning_star", { n: 2 })).toBe("Tier 2");
-    expect(createLocalize("nl", "mountains")("scene.close")).toBe("Sluiten");
+    expect(createLocalize("nl", "jungle")("card.title")).toBe("Slaapjungle");
+    expect(createLocalize("de", "jungle")("scene.warning_star", { n: 2 })).toBe("Tier 2");
+    expect(createLocalize("nl", "jungle")("scene.close")).toBe("Sluiten");
     expect(createLocalize("nl", "stars")("card.title")).toBe("Slaapsterretjes");
   });
 

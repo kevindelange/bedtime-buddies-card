@@ -34,9 +34,10 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
 - **An optional action per star.** The stars can be woken in any order: the first star that
   wakes up runs the first action, the second star the second action, and so on.
 - **One more action at the end**, when all stars are awake.
-- **Two themes.** Wake three sleeping stars, or tuck in a bear cub, a moose and a beaver in
-  the mountains, while the northern lights keep watch. Turn on both, and you pick one each time
-  you open it.
+- **Three themes.** Wake three sleeping stars; tuck in a tiger cub, a monkey and a toucan in
+  the jungle, while fireflies keep watch; or tuck in a bear cub, a moose and a beaver in the
+  mountains, while the northern lights keep watch. Turn on more than one, and you pick one each
+  time you open it.
 - **Gentle sound.** Soft bells and a short lullaby. No audio files, so it also works offline.
 - **A short vibration per star** in the Home Assistant app (Android and iPhone) and in Android
   browsers.
@@ -171,7 +172,7 @@ on_complete:
 
 | Option              | Default                           | Description                                                                         |
 | ------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
-| `themes`            | `[stars]`                         | `stars`, `mountains` or both. With both, you pick one on open.                      |
+| `themes`            | `[stars]`                         | Any of `stars`, `jungle` and `mountains`. With more than one, you pick one on open. |
 | `title`             | "Bedtime stars"                   | Title on the dashboard card.                                                        |
 | `subtitle`          | "Let the stars shine together"    | Subtitle on the dashboard card.                                                     |
 | `child_name`        |                                   | Your child's name, used in the good-night text.                                     |
