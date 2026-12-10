@@ -42,8 +42,4 @@ export interface SceneTheme {
    * belongs at the edges of the screen, whatever its shape. Touches pass through it.
    */
   overlay: TemplateResult | typeof nothing;
-  /** The three little figures on the dashboard card and its choice button, 64 × 30. */
-  icon: SVGTemplateResult;
-  /** CSS background of the dashboard card and of its choice button. */
-  swatch: string;
 }

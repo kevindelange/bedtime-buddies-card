@@ -1,33 +1,37 @@
+import "./theme-preview";
+
 import { html, type TemplateResult } from "lit";
 
-import { renderThemeButton } from "../../art/theme-button/theme-button";
-import { createLocalize } from "../../localize/localize";
+import type { LocalizeFunc } from "../../localize/localize";
 import type { SceneTheme } from "../../themes/theme";
 
 export interface PickerOptions {
   themes: readonly SceneTheme[];
-  language: string | undefined;
-  heading: string;
+  localize: LocalizeFunc;
   onPick: (theme: SceneTheme) => void;
 }
 
-/** For a parent, before the ritual starts: each theme as its own dashboard card. */
-export const renderPicker = ({ themes, language, heading, onPick }: PickerOptions): TemplateResult => html`
+/** For a parent, before the ritual starts: every theme as a little screen, with only its name. */
+export const renderPicker = ({ themes, localize, onPick }: PickerOptions): TemplateResult => html`
   <div class="picker">
-    <h2 class="picker-heading">${heading}</h2>
+    <h2 class="picker-heading">${localize("scene.choose")}</h2>
     <div class="choices">
       ${themes.map((theme) => {
-        const localize = createLocalize(language, theme.id);
-        const title = localize("card.title");
-        return renderThemeButton({
-          theme,
-          title,
-          subtitle: localize("card.subtitle"),
-          label: title,
-          onClick: () => {
-            onPick(theme);
-          },
-        });
+        const name = localize(`editor.theme_${theme.id}`);
+        return html`
+          <button
+            type="button"
+            class="choice"
+            aria-label=${name}
+            @click=${() => {
+              onPick(theme);
+            }}
+          >
+            <bedtime-theme-preview class="preview" .theme=${theme} aria-hidden="true">
+            </bedtime-theme-preview>
+            <span class="name">${name}</span>
+          </button>
+        `;
       })}
     </div>
   </div>

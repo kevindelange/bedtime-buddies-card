@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - A mountains theme: tuck in a bear cub, a moose and a beaver by a mountain lake. The last
   light on the peaks fades with every animal, and at the end the northern lights keep watch.
 - Choose the themes in the visual editor (`themes`). With more than one, you pick one each time
-  the screen opens, before the ritual starts. The dashboard card looks like the first one.
+  the screen opens, from a small live preview of each, before the ritual starts. The dashboard
+  card's title follows the first one.
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including
   regional variants such as de-CH or es-419.
 

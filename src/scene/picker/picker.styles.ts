@@ -1,47 +1,83 @@
 import { css } from "lit";
 
-import { themeButtonStyles } from "../../art/theme-button/theme-button.styles";
-
-export const pickerStyles = [
-  themeButtonStyles,
-  css`
-    .choosing {
-      background:
-        radial-gradient(70% 45% at 50% 42%, rgba(107, 91, 214, 0.2), transparent),
-        linear-gradient(#070b2a 0%, #151a52 60%, #2f2766 100%);
+export const pickerStyles = css`
+  .choosing {
+    background:
+      radial-gradient(70% 45% at 50% 42%, rgba(107, 91, 214, 0.2), transparent),
+      linear-gradient(#070b2a 0%, #151a52 60%, #2f2766 100%);
+  }
+  .picker {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 72px)
+      calc(env(safe-area-inset-right, 0px) + 20px)
+      calc(env(safe-area-inset-bottom, 0px) + 32px)
+      calc(env(safe-area-inset-left, 0px) + 20px);
+  }
+  .picker-heading {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  /* Little screens side by side, as many in a row as fit; never taller than the screen allows. */
+  .choices {
+    --tile: min(200px, calc((100vw - 56px) / 2), calc((100dvh - 230px) * 0.53));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 16px;
+  }
+  .choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .preview {
+    width: var(--tile);
+    aspect-ratio: 400 / 760;
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 12px 32px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease;
+  }
+  .choice:active .preview {
+    transform: scale(0.97);
+  }
+  .choice:focus-visible {
+    outline: none;
+  }
+  .choice:focus-visible .preview {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  .name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preview {
+      transition: none;
     }
-    .picker {
-      position: absolute;
-      inset: 0;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-      max-width: 440px;
-      margin: 0 auto;
-      padding:
-        calc(env(safe-area-inset-top, 0px) + 72px)
-        calc(env(safe-area-inset-right, 0px) + 20px)
-        calc(env(safe-area-inset-bottom, 0px) + 24px)
-        calc(env(safe-area-inset-left, 0px) + 20px);
-    }
-    .picker-heading {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .choices {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .choices .theme-button {
-      min-height: 72px;
-      border-radius: 16px;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
-  `,
-];
+  }
+`;

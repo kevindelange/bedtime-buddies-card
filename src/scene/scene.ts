@@ -182,8 +182,7 @@ export class BedtimeStarsScene extends LitElement {
   private renderThemeChoice(): TemplateResult {
     return renderPicker({
       themes: this.themes,
-      language: this.language,
-      heading: this.localize("scene.choose"),
+      localize: this.localize,
       onPick: (theme) => {
         this.chooseTheme(theme);
       },

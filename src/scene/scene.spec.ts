@@ -60,8 +60,6 @@ const testTheme: SceneTheme = {
     </circle>`,
   front: svg`<g class="front"></g>`,
   overlay: html`<div class="overlay"></div>`,
-  icon: svg``,
-  swatch: "#000",
 };
 
 const styleText = (root: ShadowRoot): string =>
@@ -104,10 +102,14 @@ describe("scene", () => {
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .theme-button")];
-    expect(buttons.map((b) => b.querySelector(".title")?.textContent)).toEqual([
-      "Bedtime stars",
-      "Bedtime mountains",
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .choice")];
+    expect(buttons.map((b) => b.querySelector(".name")?.textContent)).toEqual([
+      "Stars",
+      "Mountains",
+    ]);
+    expect(buttons.map((b) => b.querySelector("bedtime-theme-preview")?.theme)).toEqual([
+      starsTheme,
+      mountainsTheme,
     ]);
     expect(root.querySelector(".fg")).toBeNull();
     scene.tapFigure(0);

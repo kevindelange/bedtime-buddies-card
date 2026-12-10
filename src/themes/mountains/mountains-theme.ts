@@ -10,7 +10,6 @@ import { MOUNTAIN_ANIMALS } from "./animals/animals";
 import { auroraStyles } from "./backdrop/aurora.styles";
 import { renderBackdrop } from "./backdrop/backdrop";
 import { backdropStyles } from "./backdrop/backdrop.styles";
-import { miniAnimals } from "./icon";
 
 /**
  * The child tucks in three animals in a valley in the mountains: a bear cub, a moose and a
@@ -28,6 +27,4 @@ export const mountainsTheme: SceneTheme = {
   renderFigure: animalRenderer(MOUNTAIN_ANIMALS),
   front: nothing,
   overlay: nothing,
-  icon: miniAnimals,
-  swatch: "radial-gradient(90% 130% at 50% 130%, #a8607e 0%, #2c3070 55%, #0c1030 100%)",
 };
