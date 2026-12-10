@@ -17,7 +17,7 @@ export const townLightsOpacity = byFiguresDone([1, 0.55, 0.25, 0.06]);
 const DUSK = 0.62;
 
 /** Top of the sill: low, so there is plenty of sky and the goodnight lines stay clear of it. */
-const SILL = 728;
+const SILL = 712;
 
 /**
  * The window in two pieces: a body and a rounded top that moves down on screens where the drawing

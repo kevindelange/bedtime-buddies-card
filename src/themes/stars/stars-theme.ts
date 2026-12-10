@@ -21,7 +21,7 @@ import { starStyles } from "./star/star.styles";
 export const starsTheme: SceneTheme = {
   id: "stars",
   figures: STAR_POSITIONS,
-  goodnight: { text: 502, subtext: 536 },
+  goodnight: { text: 492, subtext: 526 },
   styles: [landscapeStyles, skyStyles, roomStyles, slothStyles, starStyles, moonStyles],
   renderBackdrop: ({ done, phase }) => renderRoom(done, reached(phase, "settled")),
   defs: svg`${starDefs}${moonDefs}${windowView}`,

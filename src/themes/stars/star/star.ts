@@ -8,9 +8,9 @@ import { awakeFace, sleepingFace } from "./faces";
 
 /** In the window, under the moon and clear of the frame. */
 export const STAR_POSITIONS: readonly Point[] = [
-  { x: 128, y: 378 },
-  { x: 200, y: 270 },
-  { x: 272, y: 378 },
+  { x: 128, y: 372 },
+  { x: 200, y: 264 },
+  { x: 272, y: 372 },
 ];
 
 /** Smaller than the moon; the star is drawn at full size, so every part scales with it. */
