@@ -1,5 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 
+import type { Point } from "../layout";
+
 export const moonDefs = svg`
   <linearGradient id="moon-fill" gradientUnits="userSpaceOnUse" x1="-44" y1="-44" x2="44" y2="44">
     <stop offset="0" stop-color="#fffbe8"></stop>
@@ -17,8 +19,12 @@ export const moonDefs = svg`
 
 const MOON_INK = "#5c3a12";
 
-export const moon: SVGTemplateResult = svg`
-  <g transform="translate(196 112)">
+/** Where the moon rises unless a theme puts it elsewhere: above the middle figure. */
+const HIGH_IN_THE_SKY: Point = { x: 196, y: 112 };
+
+/** A sleeping crescent moon around `at`, which rises at the end; see the styles. */
+export const renderMoon = ({ x, y }: Point = HIGH_IN_THE_SKY): SVGTemplateResult => svg`
+  <g transform="translate(${x} ${y})">
     <g class="moon">
       <g class="moon-rock">
         <circle r="58" fill="#ffeaa0" opacity=".3" filter="url(#moon-glow)"></circle>
@@ -35,21 +41,6 @@ export const moon: SVGTemplateResult = svg`
           stroke-width="2.4" stroke-linecap="round"></path>
         <ellipse cx="-31" cy="0" rx="3.8" ry="2.4" fill="#ff8a8a" opacity=".55"></ellipse>
       </g>
-    </g>
-  </g>
-`;
-
-export const shootingStar: SVGTemplateResult = svg`
-  <defs>
-    <linearGradient id="shooting-tail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-      <stop offset="1" stop-color="#fff" stop-opacity=".9"></stop>
-    </linearGradient>
-  </defs>
-  <g transform="translate(20 40) rotate(24)">
-    <g class="shooting-star">
-      <rect x="-70" y="-1.2" width="70" height="2.4" rx="1.2" fill="url(#shooting-tail)"></rect>
-      <circle r="2.6" fill="#fff"></circle>
     </g>
   </g>
 `;

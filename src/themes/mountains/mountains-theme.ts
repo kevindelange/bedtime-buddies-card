@@ -3,7 +3,7 @@ import { nothing, svg } from "lit";
 import { animalDefs, animalRenderer } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
-import { moon, moonDefs } from "../../art/moon/moon";
+import { moonDefs, renderMoon } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
 import type { SceneTheme } from "../theme";
 import { MOUNTAIN_ANIMALS } from "./animals/animals";
@@ -23,7 +23,7 @@ export const mountainsTheme: SceneTheme = {
   styles: [landscapeStyles, backdropStyles, auroraStyles, animalStyles, moonStyles],
   renderBackdrop,
   defs: svg`${moonDefs}${animalDefs}`,
-  scenery: moon,
+  scenery: renderMoon(),
   renderFigure: animalRenderer(MOUNTAIN_ANIMALS),
   front: nothing,
 };

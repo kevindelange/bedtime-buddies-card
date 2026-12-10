@@ -3,7 +3,7 @@ import { svg } from "lit";
 import { animalDefs, animalRenderer } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
-import { moon, moonDefs } from "../../art/moon/moon";
+import { moonDefs, renderMoon } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
 import type { SceneTheme } from "../theme";
 import { JUNGLE_ANIMALS } from "./animals/animals";
@@ -12,9 +12,6 @@ import { backdropStyles } from "./backdrop/backdrop.styles";
 import { GAP } from "./backdrop/canopy";
 import { front } from "./front/front";
 import { frontStyles } from "./front/front.styles";
-
-/** The moon is drawn at x 196; here it rises in the gap in the canopy. */
-const MOON = svg`<g transform="translate(${GAP - 196} 4)">${moon}</g>`;
 
 /**
  * The child tucks in three animals on the branches of a big tree: a tiger cub, a monkey and a
@@ -41,7 +38,7 @@ export const jungleTheme: SceneTheme = {
       <stop offset="1" stop-color="#e4ff7a" stop-opacity="0"></stop>
     </radialGradient>
   `,
-  scenery: MOON,
+  scenery: renderMoon({ x: GAP, y: 116 }),
   renderFigure: animalRenderer(JUNGLE_ANIMALS),
   front,
 };
