@@ -11,7 +11,7 @@ stars keep watch.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars one by one, until the moon and the house fall asleep" width="300">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/goodnight.png" alt="All stars awake, the moon and house asleep: Sleep tight, Mila" width="300">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/goodnight.png" alt="All stars awake outside the bedroom window, the moon and the sloth on the windowsill asleep: Sleep tight, Mila" width="300">
 </p>
 
 ## Why I made this
