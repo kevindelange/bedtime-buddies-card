@@ -12,7 +12,7 @@ const NOSE = "#e2706a";
 
 /** Sits up with a swinging tail; asleep, it lies on its belly over the branch. */
 export const tiger: Animal = {
-  at: { x: 100, y: 418 },
+  at: { x: 186, y: 432 },
   z: { x: -6, y: -14 },
   awake: svg`
     <g class="tail">

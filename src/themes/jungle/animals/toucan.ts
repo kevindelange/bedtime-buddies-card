@@ -11,7 +11,7 @@ const FEET = "#ff9a5a";
 
 /** Looks around from its branch; asleep, it tucks its beak under its wing. */
 export const toucan: Animal = {
-  at: { x: 305, y: 400 },
+  at: { x: 330, y: 404 },
   z: { x: -22, y: -30 },
   awake: svg`
     <path d="M10 24L22 50L4 44Z" fill=${WING}></path>

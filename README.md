@@ -35,7 +35,7 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
   wakes up runs the first action, the second star the second action, and so on.
 - **One more action at the end**, when all stars are awake.
 - **Three themes.** Wake three sleeping stars; tuck in a tiger cub, a monkey and a toucan in
-  the jungle, while fireflies keep watch; or tuck in a bear cub, a moose and a beaver in the
+  a big jungle tree, while fireflies keep watch; or tuck in a bear cub, a moose and a beaver in the
   mountains, while the northern lights keep watch. Turn on more than one, and you pick one each
   time you open it.
 - **Gentle sound.** Soft bells and a short lullaby. No audio files, so it also works offline.

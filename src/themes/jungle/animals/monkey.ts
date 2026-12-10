@@ -9,7 +9,7 @@ const FACE = "#f2d3ae";
 
 /** Waves from the branch; asleep, it curls up into a ball with its tail around it. */
 export const monkey: Animal = {
-  at: { x: 200, y: 285 },
+  at: { x: 262, y: 272 },
   z: { x: 18, y: -30 },
   awake: svg`
     <path d="M14 26C40 30 46 4 32-4C22-9 18 4 27 6" fill="none" stroke=${DARK}
