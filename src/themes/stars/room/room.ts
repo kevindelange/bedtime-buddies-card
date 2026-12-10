@@ -1,7 +1,7 @@
 import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import { byFiguresDone, LEFT, renderLandscape, WIDTH } from "../../../art/landscape/landscape";
-import { reached } from "../../../scene/scene-state";
+import { reached } from "../../../ritual/timeline";
 import type { SceneProgress } from "../../theme";
 import { sky } from "../sky/sky";
 import { renderSloth, sleepingZ } from "../sloth/sloth";

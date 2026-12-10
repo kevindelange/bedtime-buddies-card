@@ -5,7 +5,6 @@ import {
   doneFigures,
   INITIAL_STATE,
   isComplete,
-  reached,
   type SceneState,
   tapFigure,
 } from "./scene-state";
@@ -58,14 +57,5 @@ describe("scene state", () => {
 
   it("ignores invalid indexes", () => {
     expect([-1, 3, 1.5].map((i) => tapFigure(INITIAL_STATE, i))).toEqual([null, null, null]);
-  });
-});
-
-describe("reached", () => {
-  it("follows the phases in order", () => {
-    expect(reached("ritual", "ending")).toBe(false);
-    expect(reached("ending", "ending")).toBe(true);
-    expect(reached("night", "settled")).toBe(true);
-    expect(reached("settled", "night")).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 import { css } from "lit";
 
-import { TIMELINE } from "../../scene/ending/timeline";
+import { TIMELINE } from "../../ritual/timeline";
 
 export const moonStyles = css`
   .moon-rock {

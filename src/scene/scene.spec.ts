@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
+import { TIMELINE } from "../ritual/timeline";
 import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { SceneTheme } from "../themes/theme";
-import { TIMELINE } from "./ending/timeline";
 import { BedtimeStarsScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
 
 const createScene = (

@@ -33,11 +33,3 @@ export const tapFigure = (state: SceneState, index: number): TapResult | null =>
   const next = { order: state.order.map((o, i) => (i === index ? order : o)) };
   return { state: next, order, complete: order === FIGURE_COUNT };
 };
-
-/** Before and after the last figure, in this order (see TIMELINE). */
-const PHASES = ["ritual", "ending", "settled", "night"] as const;
-
-export type Phase = (typeof PHASES)[number];
-
-export const reached = (phase: Phase, target: Phase): boolean =>
-  PHASES.indexOf(phase) >= PHASES.indexOf(target);

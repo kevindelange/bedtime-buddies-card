@@ -3,7 +3,7 @@ import type { CSSResultGroup, nothing, SVGTemplateResult, TemplateResult } from 
 import type { FigureLook } from "../art/figure";
 import type { Point } from "../art/layout";
 import type { ThemeName } from "../config/defaults";
-import type { Phase } from "../scene/scene-state";
+import type { Phase } from "../ritual/timeline";
 
 export interface SceneProgress {
   /** How many figures are done: 0 to 3. */

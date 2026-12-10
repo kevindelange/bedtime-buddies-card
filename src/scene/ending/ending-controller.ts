@@ -1,8 +1,7 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
 
+import { type Phase, TIMELINE } from "../../ritual/timeline";
 import { Timers } from "../../utils/timers";
-import type { Phase } from "../scene-state";
-import { TIMELINE } from "./timeline";
 
 const PHASE_TIMES: readonly (readonly [Phase, number])[] = [
   ["ending", TIMELINE.ending],
