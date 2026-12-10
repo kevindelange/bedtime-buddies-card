@@ -1,34 +1,31 @@
-import { html, nothing, svg } from "lit";
+import { nothing, svg } from "lit";
 
-import { VIEWBOX_ATTRIBUTE } from "../../art/layout";
+import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moon, moonDefs, shootingStar } from "../../art/moon/moon";
 import { moonStyles } from "../../art/moon/moon.styles";
 import { reached } from "../../scene/scene-state";
 import type { SceneTheme } from "../theme";
-import { afterglowOpacity, renderHills, windowOpacity } from "./hills/hills";
-import { hillStyles } from "./hills/hills.styles";
 import { miniStars } from "./icon";
-import { sky } from "./sky/sky";
+import { renderRoom, windowView } from "./room/room";
+import { roomStyles } from "./room/room.styles";
 import { skyStyles } from "./sky/sky.styles";
+import { slothStyles } from "./sloth/sloth.styles";
 import { renderStar, STAR_POSITIONS, starDefs } from "./star/star";
 import { starStyles } from "./star/star.styles";
 
 /**
- * The child wakes three sleeping stars, one by one, to watch over the house through the night.
- * The house's window dims with every star; at the end the house and the moon fall asleep.
+ * From the child's room, the child wakes three sleeping stars outside the window, one by one, to
+ * watch over them through the night. The lamp goes down with every star; at the end the moon and
+ * the sloth on the sill fall asleep.
  */
 export const starsTheme: SceneTheme = {
   id: "stars",
   figures: STAR_POSITIONS,
-  goodnight: { text: 478, subtext: 512 },
-  styles: [skyStyles, hillStyles, starStyles, moonStyles],
-  renderBackdrop: ({ done, phase }) => html`
-    <svg class="sky" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true">${sky}</svg>
-    ${renderHills(windowOpacity(done, reached(phase, "settled")), afterglowOpacity(done))}
-  `,
-  defs: svg`${starDefs}${moonDefs}`,
-  scenery: svg`${shootingStar} ${moon}`,
+  goodnight: { text: 502, subtext: 536 },
+  styles: [landscapeStyles, skyStyles, roomStyles, slothStyles, starStyles, moonStyles],
+  renderBackdrop: ({ done, phase }) => renderRoom(done, reached(phase, "settled")),
+  defs: svg`${starDefs}${moonDefs}${windowView}`,
+  scenery: svg`<g clip-path="url(#stars-window)">${shootingStar}</g> ${moon}`,
   renderFigure: renderStar,
   front: nothing,
   overlay: nothing,

@@ -17,9 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The stars theme has more depth, in the style of the mountains: hills that turn from lilac in
-  the distance to dark blue up close, a pink afterglow at the horizon that fades with every star,
-  and a clearer house with a door and a warm patch of light from its window.
+- The stars theme now looks out of a child's bedroom window: the stars wake up in the sky
+  outside, above a sleeping town, and a cuddly sloth sits on the windowsill. The lamp in the room
+  goes down and the town's lights go out with every star; at the end the moon and the sloth fall
+  asleep. This replaces the hills and the house.
 - The goodnight lines rise a little as they fade in.
 
 ## [1.0.1] - 2026-12-08

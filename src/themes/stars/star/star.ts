@@ -6,11 +6,15 @@ import { sparklePath } from "../../../art/sparkle/sparkle";
 import type { FigureLook } from "../../theme";
 import { awakeFace, sleepingFace } from "./faces";
 
+/** In the window, under the moon and clear of the frame. */
 export const STAR_POSITIONS: readonly Point[] = [
-  { x: 92, y: 345 },
-  { x: 200, y: 262 },
-  { x: 308, y: 345 },
+  { x: 128, y: 378 },
+  { x: 200, y: 270 },
+  { x: 272, y: 378 },
 ];
+
+/** Smaller than the moon; the star is drawn at full size, so every part scales with it. */
+const STAR_SCALE = 0.74;
 
 export const starPoints = (outer = 46, inner = 23): string =>
   Array.from({ length: 10 }, (_, i) => {
@@ -75,7 +79,7 @@ export const renderStar = (
     "is-watch": look === "settled",
   };
   return svg`
-    <g transform="translate(${position.x} ${position.y})">
+    <g transform="translate(${position.x} ${position.y}) scale(${STAR_SCALE})">
       <g class=${classMap(classes)} style="--pop:${pop}">
         <g class="pop">
           <circle class="halo" r="60" fill="#ffd54a" filter="url(#halo-blur)"></circle>

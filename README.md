@@ -3,10 +3,11 @@
 A bedtime ritual for young children, on your [Home Assistant](https://www.home-assistant.io/)
 dashboard.
 
-Stars sleep during the day. At bedtime, your child wakes up three of them, one by one, so they
-can watch over the house all night. Every star that wakes up can run a Home Assistant action of
-your choice, such as dimming the lights. When all three are awake, a lullaby plays, the moon
-and the house fall asleep, and the stars keep watch.
+Stars sleep during the day. At bedtime, your child looks out of the bedroom window and wakes up
+three of them, one by one, so they can watch over your child all night. Every star that wakes up
+can run a Home Assistant action of your choice, such as dimming the lights. When all three are
+awake, a lullaby plays, the moon and the cuddly sloth on the windowsill fall asleep, and the
+stars keep watch.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars one by one, until the moon and the house fall asleep" width="300">

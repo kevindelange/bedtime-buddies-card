@@ -173,7 +173,8 @@ describe("scene", () => {
     expect(classes?.contains("settled")).toBe(true);
     expect(classes?.contains("night")).toBe(true);
     expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
-    expect(scene.shadowRoot?.querySelector<SVGGElement>(".window")?.style.opacity).toBe("0.12");
+    expect(scene.shadowRoot?.querySelector(".breathing")).not.toBeNull();
+    expect(scene.shadowRoot?.querySelector(".zzz")).not.toBeNull();
     expect(scene.shadowRoot?.querySelector(".dim")).toBeNull();
   });
 
