@@ -1,7 +1,7 @@
 import { html, type TemplateResult } from "lit";
 import { when } from "lit/directives/when.js";
 
-import { closeIcon, warningIcon } from "../../art/icons";
+import { backIcon, closeIcon, warningIcon } from "../../art/icons";
 import type { LocalizeFunc } from "../../localize/localize";
 
 export interface Failure {
@@ -15,19 +15,30 @@ export interface ControlsOptions {
   panelOpen: boolean;
   onTogglePanel: () => void;
   onClose: () => void;
+  /** Back to the choice of theme; without it, there is no back button. */
+  onBack?: (() => void) | undefined;
 }
 
-/** For parents: the close button, and a warning sign with an explanation when an action failed. */
+/**
+ * For parents: the close button, a warning sign with an explanation when an action failed, and,
+ * with more than one theme, a way back to the choice.
+ */
 export const renderControls = ({
   localize,
   failures,
   panelOpen,
   onTogglePanel,
   onClose,
+  onBack,
 }: ControlsOptions): TemplateResult => {
   const failed = failures.length > 0;
   return html`
-    <div class="controls">
+    ${when(onBack, (back) => html`
+      <div class="controls start">
+        <button class="back" aria-label=${localize("scene.back")} @click=${back}>${backIcon}</button>
+      </div>
+    `)}
+    <div class="controls end">
       ${when(failed, () => html`
         <button
           class="warning"

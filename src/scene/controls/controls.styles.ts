@@ -4,10 +4,15 @@ export const controlsStyles = css`
   .controls {
     position: absolute;
     top: calc(env(safe-area-inset-top, 0px) + 8px);
-    right: calc(env(safe-area-inset-right, 0px) + 8px);
     display: flex;
     gap: 8px;
     align-items: flex-start;
+  }
+  .controls.start {
+    left: calc(env(safe-area-inset-left, 0px) + 8px);
+  }
+  .controls.end {
+    right: calc(env(safe-area-inset-right, 0px) + 8px);
   }
   .controls button {
     width: 44px;

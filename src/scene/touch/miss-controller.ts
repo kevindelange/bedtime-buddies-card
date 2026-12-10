@@ -32,6 +32,11 @@ export class MissController implements ReactiveController {
     }, LIFETIME_MS);
   }
 
+  clear(): void {
+    this.timers.clearAll();
+    this._misses = [];
+  }
+
   hostDisconnected(): void {
     this.timers.clearAll();
   }

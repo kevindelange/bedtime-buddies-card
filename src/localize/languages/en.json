@@ -15,6 +15,7 @@
     "dialog": "Bedtime stars",
     "close": "Close",
     "choose": "Choose a theme",
+    "back": "Choose another theme",
     "goodnight_name": "Sleep tight, {name}",
     "watching": "The stars are watching over you",
     "warning_button": "Some actions failed",

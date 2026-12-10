@@ -81,7 +81,7 @@ describe("scene", () => {
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
     expect(styleText(root)).toContain(".test-figure");
     expect(styleText(root)).toContain(".controls");
-    expect(styleText(root)).not.toContain(".star");
+    expect(styleText(root)).not.toMatch(/\.star\b/);
 
     scene.tapFigure(2);
     await scene.updateComplete;
@@ -125,11 +125,47 @@ describe("scene", () => {
     expect(done).toHaveBeenCalledOnce();
   });
 
-  it("skips the choice with a single theme", async () => {
+  it("skips the choice with a single theme, and offers no way back to it", async () => {
     const scene = createScene({}, [jungleTheme]);
     await scene.updateComplete;
     expect(scene.theme).toBe(jungleTheme);
     expect(scene.shadowRoot?.querySelector(".picker")).toBeNull();
+    expect(scene.shadowRoot?.querySelector("button.back")).toBeNull();
+  });
+
+  it("lets a parent go back to the choice, and starts the ritual over in the next theme", async () => {
+    const scene = createScene({ auto_close: 1 }, [starsTheme, jungleTheme]);
+    const orders: number[] = [];
+    scene.addEventListener("figure-done", ({ detail }) => orders.push(detail.order));
+    const root = scene.shadowRoot!;
+    await scene.updateComplete;
+    expect(root.querySelector("button.back")).toBeNull();
+
+    scene.chooseTheme(starsTheme);
+    await scene.updateComplete;
+    [0, 1, 2].forEach((index) => {
+      scene.tapFigure(index);
+    });
+    vi.advanceTimersByTime(TIMELINE.settled);
+    await scene.updateComplete;
+    const back = root.querySelector<HTMLButtonElement>("button.back");
+    expect(back?.getAttribute("aria-label")).toBe("Choose another theme");
+
+    back?.click();
+    await scene.updateComplete;
+    expect(scene.theme).toBeUndefined();
+    expect(root.querySelector(".picker")).not.toBeNull();
+    expect(root.querySelector(".dialog")?.classList.contains("settled")).toBe(false);
+    expect(root.querySelector("button.back")).toBeNull();
+    vi.advanceTimersByTime(60_000);
+    expect(scene.isConnected).toBe(true);
+
+    scene.chooseTheme(jungleTheme);
+    await scene.updateComplete;
+    expect(root.querySelectorAll(".animal:not(.is-asleep)")).toHaveLength(3);
+    expect(styleText(root)).toContain(".animal");
+    scene.tapFigure(1);
+    expect(orders).toEqual([1, 2, 3, 1]);
   });
 
   it("opens as a dialog on top of everything", async () => {

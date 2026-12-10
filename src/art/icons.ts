@@ -3,6 +3,10 @@ import { svg } from "lit";
 export const closeIcon = svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"
   stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>`;
 
+export const backIcon = svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  </path></svg>`;
+
 export const warningIcon = svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path
   d="M12 3.5L2.5 20h19L12 3.5z" fill="none" stroke="currentColor" stroke-width="2"
   stroke-linejoin="round"></path><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.2"

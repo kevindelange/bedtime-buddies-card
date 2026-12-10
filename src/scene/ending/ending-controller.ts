@@ -44,6 +44,13 @@ export class EndingController implements ReactiveController {
     if (autoCloseMinutes > 0) this.timers.set(onAutoClose, autoCloseMinutes * 60_000);
   }
 
+  /** Back to before the last figure, for a ritual that starts over. */
+  reset(): void {
+    this.timers.clearAll();
+    this.started = false;
+    this._phase = "ritual";
+  }
+
   hostDisconnected(): void {
     this.timers.clearAll();
   }

@@ -1,7 +1,7 @@
 import { html, LitElement, type TemplateResult } from "lit";
 
 import { describeAction } from "../actions/perform-action";
-import { createStarActions, type FailedAction } from "../actions/star-actions";
+import { createStarActions, type FailedAction, type StarActions } from "../actions/star-actions";
 import { bedtimeIcon } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
@@ -90,15 +90,18 @@ export class BedtimeStarsCard extends LitElement {
       audio?.unlock();
       scene.audio = audio;
     }
-    // Outlives the scene on purpose: closing it early must not skip on_complete.
-    const runStarActions = createStarActions(config, () => this.hass, (failure) => {
+    // Outlive the scene on purpose: closing it early must not skip on_complete.
+    const newRitual = (): StarActions => createStarActions(config, () => this.hass, (failure) => {
       const localize = createLocalize(hassLanguage(this.hass), scene.theme?.id);
       const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
       warn(`${label} failed:`, failure.error);
       scene.addFailure(label, failure.error);
     });
+    let runStarActions = newRitual();
     scene.addEventListener("figure-done", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
+      // The ritual starts over when a parent goes back to the themes after a first figure.
+      if (detail.order === 1) runStarActions = newRitual();
       void runStarActions(detail);
     });
     scene.addEventListener("scene-closed", () => {

@@ -142,6 +142,35 @@ describe("bedtime-stars-card", () => {
     expect(callService).toHaveBeenCalledTimes(2);
   });
 
+  it("starts the actions over when a parent goes back to the themes", async () => {
+    const action = (name: string) => ({ action: "perform-action", perform_action: name });
+    const { card, callService } = createCard({
+      themes: ["stars", "jungle"],
+      star_actions: [action("light.turn_off"), action("script.turn_on"), action("light.turn_on")],
+      on_complete: action("script.fade"),
+    });
+    vi.useFakeTimers();
+    const scene = await openScene(card);
+    scene.chooseTheme(starsTheme);
+    scene.tapFigure(0);
+    scene.tapFigure(1);
+    scene.chooseAgain();
+    scene.chooseTheme(jungleTheme);
+    [2, 0, 1].forEach((index) => {
+      scene.tapFigure(index);
+    });
+    await vi.advanceTimersByTimeAsync(1000);
+    const names = callService.mock.calls.map(([domain, service]) => `${domain}.${service}`);
+    expect(names).toEqual([
+      "light.turn_off",
+      "script.turn_on",
+      "light.turn_off",
+      "script.turn_on",
+      "light.turn_on",
+      "script.fade",
+    ]);
+  });
+
   it("vibrates for every star, only when enabled", async () => {
     const vibrate = vi.fn(() => true);
     Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });

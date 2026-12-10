@@ -37,7 +37,7 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
 - **Three themes.** Wake three sleeping stars; tuck in a tiger cub, a monkey and a toucan in
   a big jungle tree, while fireflies keep watch; or tuck in a bear cub, a moose and a beaver in the
   mountains, while the northern lights keep watch. Turn on more than one, and you pick one each
-  time you open it.
+  time you open it; the arrow at the top left takes you back to pick another.
 - **Gentle sound.** Soft bells and a short lullaby. No audio files, so it also works offline.
 - **A short vibration per star** in the Home Assistant app (Android and iPhone) and in Android
   browsers.

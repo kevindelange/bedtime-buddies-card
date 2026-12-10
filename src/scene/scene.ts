@@ -39,7 +39,8 @@ export interface FigureDoneDetail {
 /**
  * Lives on `document.body`. A new element every time, so the scene always starts over.
  * Set `themes` and `language` before adding it to the page. With more than one theme, a parent
- * picks one first.
+ * picks one first, and can go back to pick another: the ritual then starts over, and the next
+ * figure-done has order 1 again.
  *
  * @fires figure-done - A figure was tapped for the first time.
  * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
@@ -105,12 +106,27 @@ export class BedtimeStarsScene extends LitElement {
   private useTheme(theme: SceneTheme | undefined): void {
     this._theme = theme;
     this.localize = createLocalize(this.language, theme?.id);
+    this.hits = undefined;
+  }
+
+  private get canChooseAgain(): boolean {
+    return this.themes.length > 1;
   }
 
   /** Public for tests. */
   chooseTheme(theme: SceneTheme): void {
     if (this.modal.released || this._theme) return;
     this.useTheme(theme);
+    this.adoptThemeStyles(this.renderRoot as ShadowRoot);
+  }
+
+  /** Back to the choice of theme; the ritual starts over. Public for tests. */
+  chooseAgain(): void {
+    if (this.modal.released || !this._theme || !this.canChooseAgain) return;
+    this._state = INITIAL_STATE;
+    this.ending.reset();
+    this.misses.clear();
+    this.useTheme(undefined);
     this.adoptThemeStyles(this.renderRoot as ShadowRoot);
   }
 
@@ -178,6 +194,10 @@ export class BedtimeStarsScene extends LitElement {
     this.handlePointer(event, "end");
   };
 
+  private readonly onBack = (): void => {
+    this.chooseAgain();
+  };
+
   private figureLook(index: number): FigureLook {
     if (this._state.order[index] === undefined) return "waiting";
     return reached(this.ending.phase, "settled") ? "settled" : "done";
@@ -235,6 +255,7 @@ export class BedtimeStarsScene extends LitElement {
           onClose: () => {
             this.close();
           },
+          onBack: theme && this.canChooseAgain ? this.onBack : undefined,
         })}
       </dialog>
     `;

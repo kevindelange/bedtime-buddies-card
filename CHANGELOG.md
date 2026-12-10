@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   light on the peaks fades with every animal, and at the end the northern lights keep watch.
 - Choose the themes in the visual editor (`themes`). With more than one, you pick one each time
   the screen opens, from a small live preview of each, before the ritual starts; swipe through
-  them when they do not all fit. The dashboard card's title follows the first one.
+  them when they do not all fit. The arrow at the top left takes you back to pick another one;
+  the ritual then starts over. The dashboard card's title follows the first one.
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including
   regional variants such as de-CH or es-419.
 
