@@ -9,7 +9,7 @@ export interface Miss extends Point {
   id: number;
 }
 
-/** The little sparkles of taps next to a star; each one disappears by itself. */
+/** The little sparkles of taps next to a figure; each one disappears by itself. */
 export class MissController implements ReactiveController {
   private _misses: readonly Miss[] = [];
   private lastId = 0;

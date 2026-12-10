@@ -33,6 +33,7 @@ export const addNunito = (): void => {
   FACES.forEach(({ source, unicodeRange }) => {
     const face = new FontFace(NUNITO, `url(${source})`, { weight: "200 1000", unicodeRange });
     document.fonts.add(face);
-    void face.load();
+    // When it does not load, the scene uses the next font of the list.
+    face.load().catch(() => undefined);
   });
 };
