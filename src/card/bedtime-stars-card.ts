@@ -1,4 +1,4 @@
-import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
+import { html, LitElement, type TemplateResult } from "lit";
 
 import { describeAction } from "../actions/perform-action";
 import { createStarActions, type FailedAction } from "../actions/star-actions";
@@ -26,12 +26,13 @@ export class BedtimeStarsCard extends LitElement {
   static override styles = cardStyles;
 
   static override properties = {
-    hass: { attribute: false },
     _config: { state: true },
+    _language: { state: true },
   };
 
-  hass: HomeAssistant | undefined;
+  private _hass: HomeAssistant | undefined;
   private _config: ResolvedConfig | undefined;
+  private _language: string | undefined;
   private scene: BedtimeStarsScene | undefined;
 
   static getConfigElement(): HTMLElement {
@@ -58,16 +59,22 @@ export class BedtimeStarsCard extends LitElement {
     return { columns: 12, rows: "auto", min_rows: 1 };
   }
 
-  /** The card looks like its first theme, also when a parent picks one each time. */
-  private get localize(): LocalizeFunc {
-    return createLocalize(hassLanguage(this.hass), this._config?.themes[0]);
+  /**
+   * Not a reactive property: Home Assistant sets it on every state change, and only its language
+   * shows on the card.
+   */
+  get hass(): HomeAssistant | undefined {
+    return this._hass;
   }
 
-  /** `hass` changes on every state change in Home Assistant; it does not affect the card. */
-  protected override shouldUpdate(changed: PropertyValues<this>): boolean {
-    if (changed.has("_config" as keyof BedtimeStarsCard)) return true;
-    if (!changed.has("hass")) return changed.size > 0;
-    return hassLanguage(changed.get("hass")) !== hassLanguage(this.hass);
+  set hass(hass: HomeAssistant | undefined) {
+    this._hass = hass;
+    this._language = hassLanguage(hass);
+  }
+
+  /** The card looks like its first theme, also when a parent picks one each time. */
+  private get localize(): LocalizeFunc {
+    return createLocalize(this._language, this._config?.themes[0]);
   }
 
   private open(): void {
@@ -76,7 +83,7 @@ export class BedtimeStarsCard extends LitElement {
     const scene = document.createElement(SCENE_TAG);
     scene.config = config;
     scene.themes = config.themes.map((name) => THEMES[name]);
-    scene.language = hassLanguage(this.hass);
+    scene.language = this._language;
     // Inside this tap: iOS only allows audio after a user gesture.
     if (config.sound) {
       const audio = sharedAudioEngine();

@@ -71,6 +71,16 @@ describe("bedtime-stars-card", () => {
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Time for bed");
   });
 
+  it("renders again when Home Assistant's language changes, not on every state change", async () => {
+    const { card, callService } = createCard({}, "en");
+    await card.updateComplete;
+    card.hass = { locale: { language: "en" }, callService };
+    expect(card.isUpdatePending).toBe(false);
+    card.hass = { locale: { language: "nl" }, callService };
+    await card.updateComplete;
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapsterretjes");
+  });
+
   it("uses the theme's own texts and opens the scene with that theme", async () => {
     const { card } = createCard({ themes: ["jungle"] }, "nl");
     await card.updateComplete;
