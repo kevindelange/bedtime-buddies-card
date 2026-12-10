@@ -1,7 +1,8 @@
 import { svg, type SVGTemplateResult } from "lit";
 
 import type { Animal } from "../../../art/animal/animal";
-import { blush, INK, openEyes } from "../../../art/animal/parts";
+import { blush, openEyes } from "../../../art/animal/parts";
+import { INK } from "../../../art/palette";
 
 const FUR = "#76503a";
 const LEGS = "#57392a";

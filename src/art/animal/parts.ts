@@ -1,10 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 
 import type { Point } from "../layout";
-
-/** The same ink and blush as the stars' faces, so the themes look like one family. */
-export const INK = "#3a2550";
-const BLUSH = "#ff8a8a";
+import { BLUSH, INK } from "../palette";
 
 /** Two eyes with a glint, at ±`dx`. */
 export const openEyes = (dx: number, y: number, r = 4): SVGTemplateResult => svg`

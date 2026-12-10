@@ -1,7 +1,8 @@
 import { svg } from "lit";
 
 import type { Animal } from "../../../art/animal/animal";
-import { blush, INK, oneBlush, openEyes } from "../../../art/animal/parts";
+import { blush, oneBlush, openEyes } from "../../../art/animal/parts";
+import { INK } from "../../../art/palette";
 
 const FUR = "#9a6640";
 const BELLY = "#b98a5e";

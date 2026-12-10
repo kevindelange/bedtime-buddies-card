@@ -1,7 +1,8 @@
 import { svg } from "lit";
 
 import type { Animal } from "../../../art/animal/animal";
-import { INK, oneBlush } from "../../../art/animal/parts";
+import { oneBlush } from "../../../art/animal/parts";
+import { INK } from "../../../art/palette";
 
 export const toucanDefs = svg`
   <linearGradient id="jungle-beak" x1="0" y1="0" x2="1" y2="0">

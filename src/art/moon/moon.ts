@@ -1,6 +1,7 @@
 import { svg, type SVGTemplateResult } from "lit";
 
 import type { Point } from "../layout";
+import { BLUSH } from "../palette";
 
 export const moonDefs = svg`
   <linearGradient id="moon-fill" gradientUnits="userSpaceOnUse" x1="-44" y1="-44" x2="44" y2="44">
@@ -39,7 +40,7 @@ export const renderMoon = ({ x, y }: Point = HIGH_IN_THE_SKY): SVGTemplateResult
           stroke-width="3" stroke-linecap="round"></path>
         <path d="M-12.8 12.5 C-15.5 14.6 -21 15.2 -27 11.2" fill="none" stroke=${MOON_INK}
           stroke-width="2.4" stroke-linecap="round"></path>
-        <ellipse cx="-31" cy="0" rx="3.8" ry="2.4" fill="#ff8a8a" opacity=".55"></ellipse>
+        <ellipse cx="-31" cy="0" rx="3.8" ry="2.4" fill=${BLUSH} opacity=".55"></ellipse>
       </g>
     </g>
   </g>

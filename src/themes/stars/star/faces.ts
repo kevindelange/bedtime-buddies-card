@@ -1,7 +1,6 @@
 import { svg, type SVGTemplateResult } from "lit";
 
-const INK = "#3a2550";
-const BLUSH = "#ff8a8a";
+import { BLUSH, INK } from "../../../art/palette";
 
 const closedEyes = (color: string): SVGTemplateResult => svg`
   <path d="M-16 1 Q-11 6 -6 1 M6 1 Q11 6 16 1" fill="none" stroke=${color}
