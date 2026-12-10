@@ -16,8 +16,4 @@ export class Timers {
     });
     this.ids.clear();
   }
-
-  get size(): number {
-    return this.ids.size;
-  }
 }

@@ -89,7 +89,7 @@ const autoClose = (raw: Record<string, unknown>): number => {
 const validateAction = (
   value: unknown,
   where: string,
-  warnings: string[] = [],
+  warnings: string[],
 ): ActionConfig | undefined => {
   if (value === undefined || value === null) return undefined;
   if (!isRecord(value)) {

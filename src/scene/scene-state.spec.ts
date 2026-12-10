@@ -4,7 +4,6 @@ import {
   doneCount,
   doneFigures,
   INITIAL_STATE,
-  isComplete,
   type SceneState,
   tapFigure,
 } from "./scene-state";
@@ -23,7 +22,6 @@ describe("scene state", () => {
   it("starts with three figures that are not done", () => {
     expect(doneFigures(INITIAL_STATE)).toEqual([false, false, false]);
     expect(doneCount(INITIAL_STATE)).toBe(0);
-    expect(isComplete(INITIAL_STATE)).toBe(false);
   });
 
   it("lets any figure go first and counts in tapping order", () => {
@@ -34,7 +32,7 @@ describe("scene state", () => {
       { order: 3, complete: true },
     ]);
     expect(state.order).toEqual([2, 3, 1]);
-    expect(isComplete(state)).toBe(true);
+    expect(doneCount(state)).toBe(3);
   });
 
   it("never changes a state, but returns a new one", () => {

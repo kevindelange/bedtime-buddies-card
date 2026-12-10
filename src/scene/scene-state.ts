@@ -15,8 +15,6 @@ export const doneFigures = (state: SceneState): boolean[] =>
 
 export const doneCount = (state: SceneState): number => doneFigures(state).filter(Boolean).length;
 
-export const isComplete = (state: SceneState): boolean => doneCount(state) === FIGURE_COUNT;
-
 export interface TapResult {
   state: SceneState;
   /** 1-based: the n-th figure that was tapped. */

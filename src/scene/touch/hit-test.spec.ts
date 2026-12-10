@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clientToViewBox, COOLDOWN_MS, findFigure, HIT_RADIUS, HitTester } from "./hit-test";
+import { COOLDOWN_MS, findFigure, HIT_RADIUS, HitTester } from "./hit-test";
 
 const FIGURES = [
   { x: 92, y: 345 },
@@ -73,22 +73,5 @@ describe("HitTester", () => {
     const tester = new HitTester(FIGURES);
     tester.test({ x: 10, y: 700 }, "start", 0, none);
     expect(tester.test({ x: 92, y: 345 }, "start", 10, none).kind).toBe("figure");
-  });
-});
-
-describe("clientToViewBox", () => {
-  it("maps a letterboxed SVG (meet) back to viewBox units", () => {
-    // 800 × 760 screen: scale 1, 200 px bars left and right.
-    const rect = { left: 0, top: 0, width: 800, height: 760 };
-    expect(clientToViewBox(rect, 292, 345)).toEqual({ x: 92, y: 345 });
-  });
-
-  it("handles a scaled phone screen", () => {
-    const rect = { left: 0, top: 0, width: 200, height: 760 };
-    expect(clientToViewBox(rect, 100, 380)).toEqual({ x: 200, y: 380 });
-  });
-
-  it("returns null for an empty rect", () => {
-    expect(clientToViewBox({ left: 0, top: 0, width: 0, height: 0 }, 1, 1)).toBeNull();
   });
 });

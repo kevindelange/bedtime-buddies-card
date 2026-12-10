@@ -1,4 +1,4 @@
-import { type Point, VIEWBOX } from "../../art/layout";
+import type { Point } from "../../art/layout";
 
 /** Generous on purpose: a figure is about 55 units wide. */
 export const HIT_RADIUS = 84;
@@ -44,16 +44,3 @@ export class HitTester {
     return phase === "start" ? { kind: "miss" } : { kind: "ignored" };
   }
 }
-
-/** For `preserveAspectRatio="xMidYMid meet"`. Fallback for when `getScreenCTM()` is unavailable. */
-export const clientToViewBox = (
-  rect: { left: number; top: number; width: number; height: number },
-  clientX: number,
-  clientY: number,
-): Point | null => {
-  const scale = Math.min(rect.width / VIEWBOX.width, rect.height / VIEWBOX.height);
-  if (!Number.isFinite(scale) || scale <= 0) return null;
-  const offsetX = rect.left + (rect.width - VIEWBOX.width * scale) / 2;
-  const offsetY = rect.top + (rect.height - VIEWBOX.height * scale) / 2;
-  return { x: (clientX - offsetX) / scale, y: (clientY - offsetY) / scale };
-};

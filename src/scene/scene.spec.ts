@@ -3,6 +3,7 @@ import { classMap } from "lit/directives/class-map.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Figure } from "../art/figure";
+import type { Point } from "../art/layout";
 import type { AudioEngine } from "../audio/engine";
 import { validateConfig } from "../config/validate";
 import { TIMELINE } from "../ritual/timeline";
@@ -10,6 +11,7 @@ import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { SceneTheme } from "../themes/theme";
 import { BedtimeStarsScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
+import { COOLDOWN_MS } from "./touch/hit-test";
 
 const createScene = (
   raw: Record<string, unknown> = {},
@@ -230,6 +232,75 @@ describe("scene", () => {
     vi.advanceTimersByTime(TIMELINE.ending);
     expect(bells.audio.starBell).toHaveBeenCalledTimes(3);
     expect(bells.audio.lullaby).not.toHaveBeenCalled();
+  });
+
+  describe("touch", () => {
+    let now = 0;
+
+    // Screen pixels are viewBox units here, as on a screen of exactly 400 × 760.
+    beforeEach(() => {
+      vi.spyOn(SVGSVGElement.prototype, "getScreenCTM").mockReturnValue(new DOMMatrix());
+      vi.spyOn(performance, "now").mockImplementation(() => now);
+    });
+
+    const touch = (scene: BedtimeStarsScene, type: "pointerdown" | "pointerup", at: Point) => {
+      const event = new PointerEvent(type, {
+        clientX: at.x,
+        clientY: at.y,
+        bubbles: true,
+        cancelable: true,
+      });
+      scene.shadowRoot?.querySelector(".stage")?.dispatchEvent(event);
+      return event;
+    };
+
+    const tappedOrders = (scene: BedtimeStarsScene): number[] => {
+      const orders: number[] = [];
+      scene.addEventListener("figure-done", ({ detail }) => orders.push(detail.order));
+      return orders;
+    };
+
+    it("wakes the figure a touch starts on, and ignores touches for a moment after", async () => {
+      const scene = createScene({}, [testTheme]);
+      const orders = tappedOrders(scene);
+      await scene.updateComplete;
+
+      const down = touch(scene, "pointerdown", { x: 210, y: 60 });
+      expect(down.defaultPrevented).toBe(true);
+      expect(orders).toEqual([1]);
+
+      now += COOLDOWN_MS - 1;
+      touch(scene, "pointerdown", { x: 50, y: 50 });
+      expect(orders).toEqual([1]);
+
+      now += 1;
+      touch(scene, "pointerdown", { x: 50, y: 50 });
+      expect(orders).toEqual([1, 2]);
+    });
+
+    it("also counts a touch that only ends on a figure, such as a swipe", async () => {
+      const scene = createScene({}, [testTheme]);
+      const orders = tappedOrders(scene);
+      await scene.updateComplete;
+      touch(scene, "pointerdown", { x: 350, y: 400 });
+      touch(scene, "pointerup", { x: 350, y: 60 });
+      expect(orders).toEqual([1]);
+    });
+
+    it("twinkles a little next to a figure, and only where the touch starts", async () => {
+      const scene = createScene({}, [testTheme]);
+      const orders = tappedOrders(scene);
+      await scene.updateComplete;
+      touch(scene, "pointerdown", { x: 200, y: 500 });
+      touch(scene, "pointerup", { x: 200, y: 520 });
+      await scene.updateComplete;
+      expect(orders).toEqual([]);
+      expect(scene.shadowRoot?.querySelectorAll(".miss")).toHaveLength(1);
+
+      vi.advanceTimersByTime(1000);
+      await scene.updateComplete;
+      expect(scene.shadowRoot?.querySelector(".miss")).toBeNull();
+    });
   });
 
   it("stays open as a modal dialog when the browser asks it to close", async () => {
