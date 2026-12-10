@@ -1,4 +1,4 @@
-import type { CSSResultGroup, nothing, SVGTemplateResult, TemplateResult } from "lit";
+import type { CSSResultGroup, SVGTemplateResult, TemplateResult } from "lit";
 
 import type { Figure } from "../art/figure";
 import type { ThemeName } from "../config/defaults";
@@ -31,5 +31,5 @@ export interface SceneTheme {
   /** Behind the figures. */
   scenery: SVGTemplateResult;
   /** In front of the figures, behind the end text. */
-  front: SVGTemplateResult | typeof nothing;
+  front?: SVGTemplateResult;
 }

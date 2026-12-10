@@ -1,5 +1,6 @@
 import { svg, type SVGTemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
+import { when } from "lit/directives/when.js";
 
 import type { Figure, FigureLook } from "../../../art/figure";
 import type { Point } from "../../../art/layout";
@@ -94,7 +95,7 @@ const renderStar = (
             ${awakeFace}
           </g>
         </g>
-        ${on ? burst : null}
+        ${when(on, () => burst)}
       </g>
     </g>
   `;

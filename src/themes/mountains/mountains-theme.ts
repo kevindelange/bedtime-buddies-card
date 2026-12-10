@@ -1,4 +1,4 @@
-import { nothing, svg } from "lit";
+import { svg } from "lit";
 
 import { animalDefs, animalFigure } from "../../art/animal/animal";
 import { animalStyles } from "../../art/animal/animal.styles";
@@ -24,5 +24,4 @@ export const mountainsTheme: SceneTheme = {
   renderBackdrop,
   defs: svg`${moonDefs}${animalDefs}`,
   scenery: renderMoon(),
-  front: nothing,
 };

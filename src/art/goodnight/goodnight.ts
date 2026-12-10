@@ -1,4 +1,5 @@
-import { nothing, svg, type SVGTemplateResult } from "lit";
+import { svg, type SVGTemplateResult } from "lit";
+import { when } from "lit/directives/when.js";
 
 import { VIEWBOX } from "../layout";
 
@@ -23,12 +24,10 @@ const line = (
   y: number,
   style: LineStyle,
   className: string,
-): SVGTemplateResult | typeof nothing =>
-  text
-    ? svg`<text class=${className} x=${VIEWBOX.width / 2} y=${y} text-anchor="middle"
-        fill="#fff6d5" font-size=${fitFontSize(text, style)} font-weight=${style.weight}
-        >${text}</text>`
-    : nothing;
+): SVGTemplateResult => svg`
+  <text class=${className} x=${VIEWBOX.width / 2} y=${y} text-anchor="middle" fill="#fff6d5"
+    font-size=${fitFontSize(text, style)} font-weight=${style.weight}>${text}</text>
+`;
 
 /** Centred; `baselines` in viewBox units. An empty line is left out. */
 export const renderGoodnight = (
@@ -36,6 +35,6 @@ export const renderGoodnight = (
   subtext: string,
   baselines: { text: number; subtext: number },
 ): SVGTemplateResult => svg`
-  ${line(text, baselines.text, TEXT, "goodnight")}
-  ${line(subtext, baselines.subtext, SUBTEXT, "goodnight goodnight-sub")}
+  ${when(text, () => line(text, baselines.text, TEXT, "goodnight"))}
+  ${when(subtext, () => line(subtext, baselines.subtext, SUBTEXT, "goodnight goodnight-sub"))}
 `;

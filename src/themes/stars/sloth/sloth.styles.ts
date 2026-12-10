@@ -4,7 +4,10 @@ export const slothStyles = css`
   .sloth-head {
     transition: transform 2.4s ease-in-out;
   }
-  .breathing {
+  .is-asleep .sloth-head {
+    transform: translateY(5px);
+  }
+  .sloth.is-asleep {
     transform-box: fill-box;
     transform-origin: 50% 100%;
     animation: breathe 4.5s ease-in-out 2.4s infinite;
@@ -45,7 +48,7 @@ export const slothStyles = css`
     .sloth-head {
       transition: none;
     }
-    .breathing,
+    .sloth.is-asleep,
     .settled .zzz text {
       animation: none;
     }

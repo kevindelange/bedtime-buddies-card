@@ -1,4 +1,4 @@
-import { nothing, svg } from "lit";
+import { svg } from "lit";
 
 import { landscapeStyles } from "../../art/landscape/landscape.styles";
 import { moonDefs, renderMoon } from "../../art/moon/moon";
@@ -25,5 +25,4 @@ export const starsTheme: SceneTheme = {
   renderBackdrop: renderRoom,
   defs: svg`${starDefs}${moonDefs}${windowView}`,
   scenery: svg`<g clip-path="url(#stars-window)">${shootingStar}</g> ${renderMoon()}`,
-  front: nothing,
 };

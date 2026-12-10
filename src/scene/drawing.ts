@@ -1,4 +1,4 @@
-import { html, nothing, type SVGTemplateResult, type TemplateResult } from "lit";
+import { html, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import type { FigureLook } from "../art/figure";
 import { VIEWBOX_ATTRIBUTE } from "../art/layout";
@@ -10,13 +10,13 @@ export interface DrawingOptions {
   /** 1-based, when the figure was tapped. */
   order?: (index: number) => number | undefined;
   /** Drawn last in the foreground, such as the end text. */
-  extra?: SVGTemplateResult | typeof nothing;
+  extra?: SVGTemplateResult;
 }
 
 /** A theme's whole drawing, in the scene and in the theme picker alike. */
 export const renderDrawing = (
   theme: SceneTheme,
-  { progress, look, order = () => undefined, extra = nothing }: DrawingOptions,
+  { progress, look, order = () => undefined, extra }: DrawingOptions,
 ): TemplateResult => html`
   ${theme.renderBackdrop(progress)}
   <svg class="fg" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"

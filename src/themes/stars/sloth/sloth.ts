@@ -1,4 +1,5 @@
 import { svg, type SVGTemplateResult } from "lit";
+import { classMap } from "lit/directives/class-map.js";
 
 import type { Point } from "../../../art/layout";
 
@@ -52,7 +53,7 @@ export const renderSloth = (at: Point, asleep: boolean): SVGTemplateResult => sv
       <clipPath id="stars-sloth-face"><path d=${FACE}></path></clipPath>
     </defs>
     <ellipse cy="-2" rx="54" ry="6" fill="#0a0618" opacity=".35"></ellipse>
-    <g class=${asleep ? "sloth breathing" : "sloth"}>
+    <g class=${classMap({ "sloth": true, "is-asleep": asleep })}>
       <path d=${BODY} fill=${FUR}></path>
       <ellipse cy="-26" rx="32" ry="23" fill=${BELLY}></ellipse>
       <ellipse cx="-22" cy="-9" rx="15" ry="11" fill=${FUR_SHADE}></ellipse>
@@ -62,7 +63,7 @@ export const renderSloth = (at: Point, asleep: boolean): SVGTemplateResult => sv
       ${arm(-1)} ${arm(1)}
       <ellipse cx="-45" cy="-14" rx="9" ry="7.5" fill=${MASK}></ellipse>
       <ellipse cx="45" cy="-14" rx="9" ry="7.5" fill=${MASK}></ellipse>
-      <g class="sloth-head" style="transform: translateY(${asleep ? 5 : 0}px)">
+      <g class="sloth-head">
         <ellipse cy="-90" rx="37" ry="31" fill=${FUR_SHADE}></ellipse>
         <ellipse cy="-95" rx="40" ry="32" fill=${FUR}></ellipse>
         <path d=${FACE} fill=${MASK}></path>

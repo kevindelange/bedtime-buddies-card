@@ -1,4 +1,5 @@
 import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
+import { when } from "lit/directives/when.js";
 
 import {
   atLevel,
@@ -149,6 +150,6 @@ export const renderRoom = ({ done, phase }: SceneProgress): TemplateResult => {
   <rect x="46" y=${SILL} width="308" height="12" fill="#c3ccf4" opacity=".3"></rect>
   <rect x="46" y=${SILL + 21} width="308" height="20" fill="url(#stars-sill-shadow)"></rect>
   ${renderSloth({ x: 112, y: SILL + 7 }, asleep)}
-  ${asleep ? sleepingZ({ x: 140, y: SILL - 117 }) : null}
+  ${when(asleep, () => sleepingZ({ x: 140, y: SILL - 117 }))}
 `, { "lamp": lampLevel(done), "night": nightLevel(done), "town-lights": townLightsLevel(done) });
 };
