@@ -109,7 +109,7 @@ const shade = ({ peaks, base }: Ridge): string =>
     })
     .join("");
 
-/** The last light of the day on the peaks; see `--glow` in the styles. */
+/** The last light of the day on the peaks (level `alpenglow`). */
 export const peakDefs = svg`
   <linearGradient id="mountains-glow" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0"
     y2="350">
@@ -130,6 +130,7 @@ export const renderRidge = (
     <path d=${shape} fill=${fill}></path>
     <path d=${shade(ridge)} fill="#0a0d2a" opacity=".22"></path>
     <path d=${snowCaps(ridge, below, 26)} fill=${snow}></path>
-    <path class="alpenglow" d=${shape} fill="url(#mountains-glow)"></path>
+    <path class="fades" d=${shape} fill="url(#mountains-glow)" style="opacity:var(--alpenglow)">
+    </path>
   `;
 };

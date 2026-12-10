@@ -1,8 +1,9 @@
-import { svg, type SVGTemplateResult, type TemplateResult } from "lit";
+import { svg, type TemplateResult } from "lit";
 
 import {
   byFiguresDone,
   dusk,
+  duskLevel,
   LEFT,
   renderLandscape,
   type SkyStar,
@@ -15,9 +16,8 @@ import { bushes } from "./foliage";
 import { plants } from "./plants";
 import { tree } from "./tree";
 
-/** By the number of animals asleep. */
-export const sunsetOpacity = byFiguresDone([1, 0.62, 0.34, 0.12]);
-export const duskOpacity = byFiguresDone([0, 0.12, 0.22, 0.3]);
+/** How bright the setting sun still is, by the number of animals asleep. */
+export const sunsetLevel = byFiguresDone([1, 0.62, 0.34, 0.12]);
 
 const DISTANT_TRUNK = "#1c3036";
 const GROUND = "#0f2523";
@@ -72,10 +72,9 @@ const far = bushes({ seed: 31, line: 474, size: 18, fill: "#23495a", rim: "#2d58
 const middle = bushes({ seed: 43, line: 566, size: 26, fill: "#173842", rim: "#25505a" });
 const near = bushes({ seed: 47, line: 640, size: 36, fill: "#11292b", rim: "#1a3b3c" });
 
-const sunset = (done: number): SVGTemplateResult => svg`
-  <g class="sunset" style="opacity:${sunsetOpacity(done)}">
-    <ellipse cx="230" cy="560" rx="440" ry="240" fill="url(#jungle-sunset)"></ellipse>
-  </g>
+const sunset = svg`
+  <ellipse class="fades" cx="230" cy="560" rx="440" ry="240" fill="url(#jungle-sunset)"
+    style="opacity:var(--sunset)"></ellipse>
 `;
 
 /**
@@ -83,12 +82,12 @@ const sunset = (done: number): SVGTemplateResult => svg`
  * and big leaves in front. The setting sun glows low behind the trees; it fades and the jungle
  * darkens with every animal.
  */
-export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => renderLandscape(svg`
+const drawing = svg`
   ${defs}
   ${skyStars(SKY_STARS)}
   ${far}
   <rect x=${LEFT} y="300" width=${WIDTH} height="400" fill="url(#jungle-mist)"></rect>
-  ${sunset(done)}
+  ${sunset}
   ${distantTrees}
   ${middle}
   ${near}
@@ -96,5 +95,8 @@ export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => rende
   ${tree}
   ${canopy}
   ${plants}
-  ${dusk("#020a12", duskOpacity(done))}
-`);
+  ${dusk("#020a12")}
+`;
+
+export const renderBackdrop = ({ done }: SceneProgress): TemplateResult =>
+  renderLandscape(drawing, { sunset: sunsetLevel(done), dusk: duskLevel(done) });

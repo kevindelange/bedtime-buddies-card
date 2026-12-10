@@ -1,8 +1,10 @@
 import { svg, type TemplateResult } from "lit";
 
 import {
+  across,
   byFiguresDone,
   dusk,
+  duskLevel,
   LEFT,
   renderLandscape,
   type SkyStar,
@@ -10,7 +12,7 @@ import {
   wideSkyStars,
   WIDTH,
 } from "../../../art/landscape/landscape";
-import { range, round } from "../../../utils/numbers";
+import { round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
 import type { SceneProgress } from "../../theme";
 import { aurora, auroraDefs } from "./aurora";
@@ -18,9 +20,8 @@ import { lake, lakeDefs } from "./lake";
 import { FAR, NEAR, peakDefs, renderRidge, SHORE } from "./peaks";
 import { renderSpruce } from "./spruce";
 
-/** By the number of animals asleep. */
-export const alpenglowOpacity = byFiguresDone([1, 0.6, 0.32, 0.1]);
-export const duskOpacity = byFiguresDone([0, 0.12, 0.22, 0.3]);
+/** How much light is left on the peaks, by the number of animals asleep. */
+export const alpenglowLevel = byFiguresDone([1, 0.6, 0.32, 0.1]);
 
 const SKY_STARS: readonly SkyStar[] = [
   [36, 52, 1.4, 3.1],
@@ -40,7 +41,7 @@ const WIDE_SKY_STARS = wideSkyStars(23, 40, 220);
 /** A row of little spruces along the far shore, seeded so it looks the same every time. */
 const shoreTrees = (() => {
   const random = mulberry32(11);
-  return range(LEFT + 400, 13, Math.ceil((WIDTH - 800) / 13)).map((x) => {
+  return across(13, 400).map((x) => {
     const height = 14 + random() * 22;
     const at = round(x + random() * 8);
     return renderSpruce(at, SHORE + 3, round(height), 0.24);
@@ -81,7 +82,7 @@ const landscape = svg`
  * The last light on the peaks fades and the valley darkens with every animal that falls asleep;
  * at the end the northern lights come out to keep watch.
  */
-export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => renderLandscape(svg`
+const drawing = svg`
   <defs>
     <linearGradient id="mountains-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-400" x2="0"
       y2=${SHORE}>
@@ -101,9 +102,12 @@ export const renderBackdrop = ({ done }: SceneProgress): TemplateResult => rende
   </defs>
   <rect x=${LEFT} y="-400" width=${WIDTH} height=${SHORE + 400} fill="url(#mountains-sky)"></rect>
   ${skyStars([...SKY_STARS, ...WIDE_SKY_STARS])}
-  <ellipse class="alpenglow" cx="200" cy="360" rx="420" ry="140"
-    fill="url(#mountains-dusk-glow)"></ellipse>
+  <ellipse class="fades" cx="200" cy="360" rx="420" ry="140" fill="url(#mountains-dusk-glow)"
+    style="opacity:var(--alpenglow)"></ellipse>
   ${aurora}
   ${landscape}
-  ${dusk("#020414", duskOpacity(done))}
-`, `--glow:${alpenglowOpacity(done)}`);
+  ${dusk("#020414")}
+`;
+
+export const renderBackdrop = ({ done }: SceneProgress): TemplateResult =>
+  renderLandscape(drawing, { alpenglow: alpenglowLevel(done), dusk: duskLevel(done) });

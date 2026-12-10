@@ -7,10 +7,10 @@ import { sky } from "../sky/sky";
 import { renderSloth, sleepingZ } from "../sloth/sloth";
 
 /** The warm white lamp in the room goes down with every star. */
-export const lampOpacity = byFiguresDone([1, 0.62, 0.36, 0.14]);
+export const lampLevel = byFiguresDone([1, 0.62, 0.36, 0.14]);
 /** Cool night falls over the room as the lamp goes down. */
-export const nightOpacity = byFiguresDone([0, 0.2, 0.36, 0.5]);
-export const townLightsOpacity = byFiguresDone([1, 0.55, 0.25, 0.06]);
+export const nightLevel = byFiguresDone([0, 0.2, 0.36, 0.5]);
+export const townLightsLevel = byFiguresDone([1, 0.55, 0.25, 0.06]);
 
 /**
  * The cream room in the evening. Near black, so it darkens without flattening the difference
@@ -48,10 +48,14 @@ const frame = (fill: string) => svg`
 `;
 
 /** Everything but the window opening: the wall, and the light and dark of the room over it. */
-const room = (fill: string, className = "", opacity = 1) => svg`
-  <rect class=${className} x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${fill}
-    mask="url(#stars-room)" style="opacity:${opacity}"></rect>
+const room = (fill: string) => svg`
+  <rect x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${fill} mask="url(#stars-room)">
+  </rect>
 `;
+
+/** At the level of that name; see renderLandscape. */
+const atLevel = (name: string, content: SVGTemplateResult) =>
+  svg`<g class="fades" style="opacity:var(--${name})">${content}</g>`;
 
 /** x, roof height, width and gable height; the houses stand on the sill line. */
 const HOUSES = [
@@ -63,7 +67,7 @@ const HOUSES = [
   [306, 42, 56, 30],
 ] as const;
 
-const town = (done: number) => svg`
+const town = svg`
   <path d="M34 ${SILL - 40} C110 ${SILL - 70} 200 ${SILL - 52} 260 ${SILL - 64}
     S340 ${SILL - 72} 366 ${SILL - 60} V${SILL} H34 Z" fill="#4a3f86"></path>
   <g fill="#1c1f52">
@@ -71,7 +75,7 @@ const town = (done: number) => svg`
       <path d="M${x} ${SILL} V${SILL - height} L${x + width / 2} ${SILL - height - gable * 0.6}
         L${x + width} ${SILL - height} V${SILL} Z"></path>`)}
   </g>
-  <g class="town-lights" fill="#ffd977" style="opacity:${townLightsOpacity(done)}">
+  <g class="fades" fill="#ffd977" style="opacity:var(--town-lights)">
     ${HOUSES.map(([x, height, width]) => svg`
       <rect x=${x + width * 0.3} y=${SILL - height + 10} width="7" height="8" rx="1.5"></rect>`)}
   </g>
@@ -130,19 +134,19 @@ export const renderRoom = ({ done, phase }: SceneProgress): TemplateResult => {
   ${defs}
   <rect x="0" y="0" width="400" height=${SILL} fill="url(#stars-outside)"></rect>
   ${sky}
-  ${town(done)}
+  ${town}
   ${room("url(#stars-wall)")}
   ${frame("#f8f6f1")}
   <rect x="34" y=${SILL} width="332" height="12" fill="#f3efe6"></rect>
   <rect x="34" y=${SILL + 12} width="332" height="9" rx="2" fill="#cfc8b9"></rect>
   ${curtain(false)} ${curtain(true)}
-  ${room("#0e0a05", "room-dusk", DUSK)}
-  ${room("#0c0f22", "room-night", nightOpacity(done))}
-  ${room("url(#stars-lamp)", "room-lamp", lampOpacity(done))}
+  <g opacity=${DUSK}>${room("#0e0a05")}</g>
+  ${atLevel("night", room("#0c0f22"))}
+  ${atLevel("lamp", room("url(#stars-lamp)"))}
   <g opacity=".24">${frame("#d2d8f6")}</g>
   <rect x="46" y=${SILL} width="308" height="12" fill="#c3ccf4" opacity=".3"></rect>
   <rect x="46" y=${SILL + 21} width="308" height="20" fill="url(#stars-sill-shadow)"></rect>
   ${renderSloth({ x: 112, y: SILL + 7 }, asleep)}
   ${asleep ? sleepingZ({ x: 140, y: SILL - 117 }) : null}
-`);
+`, { "lamp": lampLevel(done), "night": nightLevel(done), "town-lights": townLightsLevel(done) });
 };

@@ -1,6 +1,7 @@
 import { html, svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import { FIGURE_COUNT } from "../../config/defaults";
+import { range } from "../../utils/numbers";
 import { mulberry32 } from "../../utils/random";
 import { VIEWBOX, VIEWBOX_ATTRIBUTE } from "../layout";
 
@@ -13,6 +14,10 @@ export const REACH = 720;
 /** Where a landscape's sky and dusk start and how wide they are, with room to spare. */
 export const LEFT = -REACH - 400;
 export const WIDTH = VIEWBOX.width + 2 * REACH + 800;
+
+/** From one side of the widest screen to the other, `step` apart, `margin` inside the edges. */
+export const across = (step: number, margin = 300): number[] =>
+  range(LEFT + margin, step, Math.ceil((WIDTH - 2 * margin) / step) + 1);
 
 /** One value per number of figures done, from none to all; out of range keeps to the ends. */
 export const byFiguresDone = (values: readonly number[]) => (done: number): number =>
@@ -38,19 +43,30 @@ export const skyStars = (stars: readonly SkyStar[]): SVGTemplateResult => svg`
   </g>
 `;
 
-/** Darkens the whole landscape a little more with every figure done. */
-export const dusk = (color: string, opacity: number): SVGTemplateResult => svg`
-  <rect class="dusk" x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${color}
-    style="opacity:${opacity}"></rect>
+/** How far the landscape has darkened, by the number of figures done; see `dusk`. */
+export const duskLevel = byFiguresDone([0, 0.12, 0.22, 0.3]);
+
+/** Darkens the whole landscape a little more with every figure done (level `dusk`). */
+export const dusk = (color: string): SVGTemplateResult => svg`
+  <rect class="fades" x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${color}
+    style="opacity:var(--dusk)"></rect>
 `;
 
 /**
  * Behind the foreground and drawn like it (`meet`), so the two line up; the drawing reaches past
- * the viewBox to fill the screen. `style` sets custom properties for the theme's styles.
+ * the viewBox to fill the screen.
+ *
+ * What changes with every figure done, such as the last light or the dusk, is a level: set here
+ * as a custom property (`{ dusk: 0.12 }` becomes `--dusk`), used in the drawing as
+ * `style="opacity:var(--dusk)"` with the class `fades`. So the drawing itself never changes.
  */
-export const renderLandscape = (drawing: SVGTemplateResult, style = ""): TemplateResult => html`
+export const renderLandscape = (
+  drawing: SVGTemplateResult,
+  levels: Readonly<Record<string, number>> = {},
+): TemplateResult => html`
   <svg class="landscape" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"
-    aria-hidden="true" style=${style}>
+    aria-hidden="true" style=${Object.entries(levels).map(([name, value]) => `--${name}:${value}`)
+      .join(";")}>
     ${drawing}
   </svg>
 `;

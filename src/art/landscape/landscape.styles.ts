@@ -22,7 +22,8 @@ export const landscapeStyles = css`
     }
   }
 
-  .dusk {
+  /* Eases to a new level with every figure done; see renderLandscape. */
+  .fades {
     transition: opacity 1.6s ease;
   }
 

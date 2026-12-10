@@ -5,12 +5,6 @@ export const roomStyles = css`
     background: #4f473d;
   }
 
-  .room-lamp,
-  .room-night,
-  .town-lights {
-    transition: opacity 1.6s ease;
-  }
-
   /*
    * On a phone there is room above the drawing; where the drawing reaches the top edge, the top
    * of the window moves down so the frame does not stick to it. Units are viewBox units. The

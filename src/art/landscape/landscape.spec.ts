@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { byFiguresDone, REACH, wideSkyStars } from "./landscape";
+import { across, byFiguresDone, duskLevel, LEFT, REACH, wideSkyStars, WIDTH } from "./landscape";
 
 describe("byFiguresDone", () => {
   it("picks the value for the number of figures done, keeping to the ends", () => {
@@ -8,6 +8,23 @@ describe("byFiguresDone", () => {
     expect([0, 1, 2, 3].map(step)).toEqual([1, 0.5, 0.25, 0]);
     expect(step(-1)).toBe(1);
     expect(step(9)).toBe(0);
+  });
+});
+
+describe("duskLevel", () => {
+  it("darkens the landscape with every figure done, starting from none", () => {
+    const levels = [0, 1, 2, 3].map(duskLevel);
+    expect(levels).toEqual([...levels].sort((a, b) => a - b));
+    expect(levels[0]).toBe(0);
+  });
+});
+
+describe("across", () => {
+  it("covers the widest screen, `margin` inside its edges", () => {
+    const xs = across(100, 300);
+    expect(xs[0]).toBe(LEFT + 300);
+    expect(xs.at(-1)).toBeGreaterThanOrEqual(LEFT + WIDTH - 300);
+    expect(xs[1]! - xs[0]!).toBe(100);
   });
 });
 

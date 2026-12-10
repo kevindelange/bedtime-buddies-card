@@ -1,6 +1,6 @@
 import { svg, type SVGTemplateResult } from "lit";
 
-import { LEFT, WIDTH } from "../../../art/landscape/landscape";
+import { across, LEFT, WIDTH } from "../../../art/landscape/landscape";
 import { range, round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
 
@@ -35,10 +35,6 @@ export const cluster = (
   });
   return core + leaves.join("");
 };
-
-/** From one side of the widest screen to the other, `step` apart. */
-export const across = (step: number): number[] =>
-  range(LEFT + 300, step, Math.ceil((WIDTH - 600) / step));
 
 const UPWARD = [190, 350] as const;
 

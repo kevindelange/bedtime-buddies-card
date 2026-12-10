@@ -1,9 +1,9 @@
 import { svg, type SVGTemplateResult } from "lit";
 
-import { LEFT, WIDTH } from "../../../art/landscape/landscape";
+import { across, LEFT, WIDTH } from "../../../art/landscape/landscape";
 import { range, round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
-import { across, cluster } from "./foliage";
+import { cluster } from "./foliage";
 
 const LEAVES = { rim: "#1a3f34", back: "#0a1e1c", front: "#0e2622", inside: "#12302a" };
 
