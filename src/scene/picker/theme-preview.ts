@@ -1,8 +1,8 @@
 import { adoptStyles, css, html, LitElement, type PropertyValues, type TemplateResult } from "lit";
 
-import { VIEWBOX_ATTRIBUTE } from "../../art/layout";
 import type { SceneTheme } from "../../themes/theme";
 import { defineOnce } from "../../utils/define";
+import { renderDrawing } from "../drawing";
 
 export const PREVIEW_TAG = "bedtime-theme-preview";
 
@@ -51,13 +51,7 @@ export class ThemePreview extends LitElement {
     if (!theme) return null;
     return html`
       <div class="dialog">
-        ${theme.renderBackdrop({ done: 0, phase: "ritual" })}
-        <svg class="fg" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet">
-          <defs>${theme.defs}</defs>
-          ${theme.scenery}
-          ${theme.figures.map((_, i) => theme.renderFigure(i, "waiting", undefined))}
-          ${theme.front}
-        </svg>
+        ${renderDrawing(theme, { progress: { done: 0, phase: "ritual" }, look: () => "waiting" })}
       </div>
     `;
   }

@@ -1,11 +1,10 @@
-import { adoptStyles, html, LitElement, type TemplateResult } from "lit";
+import { adoptStyles, html, LitElement, svg, type TemplateResult } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { repeat } from "lit/directives/repeat.js";
 
 import type { FigureLook } from "../art/figure";
 import { renderGoodnight } from "../art/goodnight/goodnight";
 import { goodnightStyles } from "../art/goodnight/goodnight.styles";
-import { VIEWBOX_ATTRIBUTE } from "../art/layout";
 import { renderMiss } from "../art/sparkle/sparkle";
 import { sparkleStyles } from "../art/sparkle/sparkle.styles";
 import type { AudioEngine } from "../audio/engine";
@@ -16,6 +15,7 @@ import type { SceneTheme } from "../themes/theme";
 import { defineOnce } from "../utils/define";
 import { type Failure, renderControls } from "./controls/controls";
 import { controlsStyles } from "./controls/controls.styles";
+import { renderDrawing } from "./drawing";
 import { EndingController } from "./ending/ending-controller";
 import { ModalController } from "./modal/modal-controller";
 import { renderPicker } from "./picker/picker";
@@ -197,21 +197,15 @@ export class BedtimeStarsScene extends LitElement {
     const { text, subtext } = endTexts(this.localize, this.config);
     return html`
       <div class="stage" @pointerdown=${this.onPointerDown} @pointerup=${this.onPointerUp}>
-        ${theme.renderBackdrop({ done: doneCount(this._state), phase })}
-        <svg
-          class="fg"
-          viewBox=${VIEWBOX_ATTRIBUTE}
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden="true"
-        >
-          <defs>${theme.defs}</defs>
-          ${theme.scenery}
-          ${theme.figures.map((_, i) =>
-            theme.renderFigure(i, this.figureLook(i), this._state.order[i]))}
-          ${theme.front}
-          ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
-          ${renderGoodnight(text, subtext, theme.goodnight)}
-        </svg>
+        ${renderDrawing(theme, {
+          progress: { done: doneCount(this._state), phase },
+          look: (i) => this.figureLook(i),
+          order: (i) => this._state.order[i],
+          extra: svg`
+            ${repeat(this.misses.misses, (miss) => miss.id, renderMiss)}
+            ${renderGoodnight(text, subtext, theme.goodnight)}
+          `,
+        })}
       </div>
     `;
   }
