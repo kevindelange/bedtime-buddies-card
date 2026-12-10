@@ -35,7 +35,12 @@ export default defineConfig({
     // Vite does not minify whitespace in ES library builds.
     minify: "oxc",
     rolldownOptions: {
-      output: { minify: true },
+      output: {
+        minify: true,
+        // The font's licence asks to travel with it; the minifier drops comments.
+        postBanner: "/*! Nunito, Copyright 2014 The Nunito Project Authors"
+          + " (https://github.com/googlefonts/nunito), SIL Open Font License 1.1 */",
+      },
     },
     sourcemap: false,
     target: "es2022",

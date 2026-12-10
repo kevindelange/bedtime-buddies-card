@@ -202,4 +202,6 @@ npm run build   # dist/bedtime-stars-card.js
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The card brings along the [Nunito](https://github.com/googlefonts/nunito) font,
+under the [SIL Open Font License 1.1](src/styles/nunito/OFL.txt), so it looks the same on every
+phone and works offline.

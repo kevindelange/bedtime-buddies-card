@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   goes down and the town's lights go out with every star; at the end the moon and the sloth fall
   asleep. This replaces the hills and the house.
 - The goodnight lines rise a little as they fade in.
+- A friendlier, rounded font (Nunito) in the scene, the same on every phone. It comes with the
+  card, so it works offline and never loads anything from the internet.
 - The dashboard card looks like a Home Assistant tile: it follows your dashboard's theme, light or
   dark, with a small moon icon instead of the dark night sky.
 

@@ -1,3 +1,4 @@
 import { css } from "lit";
 
-export const roundedFont = css`ui-rounded, 'SF Pro Rounded', Nunito, 'Varela Round', system-ui, sans-serif`;
+/** First the Nunito the scene brings along (NUNITO in nunito/nunito.ts). */
+export const roundedFont = css`'bedtime-stars-nunito', ui-rounded, 'SF Pro Rounded', Nunito, 'Varela Round', system-ui, sans-serif`;

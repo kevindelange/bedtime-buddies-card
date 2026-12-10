@@ -10,6 +10,7 @@ import { sparkleStyles } from "../art/sparkle/sparkle.styles";
 import type { AudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { createLocalize, endTexts, type LocalizeFunc } from "../localize/localize";
+import { addNunito } from "../styles/nunito/nunito";
 import type { FigureLook, SceneTheme } from "../themes/theme";
 import { defineOnce } from "../utils/define";
 import { type Failure, renderControls } from "./controls/controls";
@@ -79,6 +80,7 @@ export class BedtimeStarsScene extends LitElement {
   }
 
   override connectedCallback(): void {
+    addNunito();
     const [only, ...others] = this.themes;
     this.useTheme(others.length === 0 ? only : undefined);
     super.connectedCallback();

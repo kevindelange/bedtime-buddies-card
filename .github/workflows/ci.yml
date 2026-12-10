@@ -23,10 +23,11 @@ jobs:
       - run: npm test
       - run: npm run build
       # Catches what grows the bundle unnoticed, such as a template the minifier skipped.
-      - name: Check bundle size (70 KB + 20 KB per theme)
+      # The bundled font (~100 KB as base64) has a budget of its own.
+      - name: Check bundle size (70 KB + 105 KB font + 20 KB per theme)
         run: |
           themes=$(find src/themes -mindepth 1 -maxdepth 1 -type d | wc -l)
-          limit=$(( (70 + 20 * themes) * 1024 ))
+          limit=$(( (70 + 105 + 20 * themes) * 1024 ))
           size=$(wc -c < dist/bedtime-stars-card.js)
           echo "Bundle size: $size bytes, budget for $themes themes: $limit bytes"
           if [ "$size" -gt "$limit" ]; then
