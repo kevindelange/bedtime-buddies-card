@@ -4,6 +4,8 @@ import {
   BELL_PARTIALS,
   FIGURE_BELLS,
   LULLABY_BEAT,
+  LULLABY_BELL,
+  LULLABY_SECONDS,
   lullabySchedule,
   NOTE,
 } from "./music";
@@ -25,6 +27,10 @@ describe("music data", () => {
       NOTE.C5,
     ]);
     expect(schedule.at(-1)?.time).toBeCloseTo(6.5 * LULLABY_BEAT);
+  });
+
+  it("lasts until the last bell of the lullaby is over", () => {
+    expect(LULLABY_SECONDS).toBeCloseTo(6.5 * LULLABY_BEAT + LULLABY_BELL.duration);
   });
 
   it("keeps the soft bell partials", () => {
