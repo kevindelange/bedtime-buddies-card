@@ -4,6 +4,7 @@ import {
   BELL_PARTIALS,
   CHAIN,
   LULLABY_BELL,
+  LULLABY_FADE,
   LULLABY_PAD,
   lullabySchedule,
   STAR_BELL,
@@ -33,6 +34,8 @@ const audioContextClass = (): AudioContextClass | undefined => {
 
 export class AudioEngine {
   private readonly input: GainNode;
+  /** The lullaby has a volume of its own, so it can be stopped while it plays. */
+  private lullabyVolume: GainNode | undefined;
 
   private constructor(private readonly context: AudioContext) {
     const master = context.createGain();
@@ -77,11 +80,22 @@ export class AudioEngine {
     silence.start();
   }
 
+  /**
+   * The lullaby stops at once: a suspended context resumes where it was, so the rest of it would
+   * play when the scene opens again.
+   */
   suspend(): void {
+    this.stopLullaby(0);
     if (this.context.state === "running") void this.context.suspend().catch(() => undefined);
   }
 
-  bell(frequency: number, at: number, duration: number, volume: number): void {
+  private bell(
+    frequency: number,
+    at: number,
+    duration: number,
+    volume: number,
+    output: AudioNode = this.input,
+  ): void {
     BELL_PARTIALS.forEach((partial) => {
       this.tone({
         frequency: frequency * partial.ratio,
@@ -89,7 +103,7 @@ export class AudioEngine {
         attack: BELL_ATTACK,
         duration: duration * partial.duration,
         peak: volume * partial.volume,
-      });
+      }, output);
     });
   }
 
@@ -100,9 +114,13 @@ export class AudioEngine {
   }
 
   lullaby(): void {
+    this.stopLullaby(0);
+    const volume = this.context.createGain();
+    volume.connect(this.input);
+    this.lullabyVolume = volume;
     const start = this.context.currentTime + 0.05;
-    lullabySchedule().forEach((note) => {
-      this.bell(note.frequency, start + note.time, LULLABY_BELL.duration, LULLABY_BELL.volume);
+    lullabySchedule().forEach(({ frequency, time }) => {
+      this.bell(frequency, start + time, LULLABY_BELL.duration, LULLABY_BELL.volume, volume);
     });
     LULLABY_PAD.frequencies.forEach((frequency) => {
       this.tone({
@@ -111,12 +129,23 @@ export class AudioEngine {
         attack: LULLABY_PAD.attack,
         duration: LULLABY_PAD.duration,
         peak: LULLABY_PAD.volume,
-      });
+      }, volume);
     });
   }
 
+  /** Fades out the lullaby, if it plays; `fadeSeconds` 0 silences it at once. */
+  stopLullaby(fadeSeconds = LULLABY_FADE): void {
+    const volume = this.lullabyVolume;
+    if (!volume) return;
+    this.lullabyVolume = undefined;
+    const now = this.context.currentTime;
+    volume.gain.cancelScheduledValues(now);
+    volume.gain.setValueAtTime(volume.gain.value, now);
+    volume.gain.linearRampToValueAtTime(0, now + fadeSeconds);
+  }
+
   /** A sine with a linear attack and an exponential tail. Times in seconds. */
-  private tone({ frequency, at, attack, duration, peak }: Tone): void {
+  private tone({ frequency, at, attack, duration, peak }: Tone, output: AudioNode): void {
     const end = at + duration;
     const oscillator = this.context.createOscillator();
     oscillator.type = "sine";
@@ -126,7 +155,7 @@ export class AudioEngine {
     gain.gain.setValueAtTime(SILENCE, at);
     gain.gain.linearRampToValueAtTime(peak, at + attack);
     gain.gain.exponentialRampToValueAtTime(SILENCE, end);
-    oscillator.connect(gain).connect(this.input);
+    oscillator.connect(gain).connect(output);
     oscillator.start(at);
     oscillator.stop(end + 0.05);
   }

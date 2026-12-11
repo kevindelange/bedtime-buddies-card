@@ -14,6 +14,9 @@ export const STAR_BELL = { duration: 2.6, volume: 0.34 } as const;
 export const LULLABY_BEAT = 0.62;
 export const LULLABY_BELL = { duration: 2.4, volume: 0.19 } as const;
 
+/** Seconds: quick, but without a click. */
+export const LULLABY_FADE = 0.4;
+
 export interface LullabyNote {
   frequency: number;
   /** Start, in beats. */

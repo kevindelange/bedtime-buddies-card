@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Choose the themes in the visual editor (`themes`). With more than one, you pick one each time
   the screen opens, from a small live preview of each, before the ritual starts; swipe through
   them when they do not all fit. The arrow at the top left takes you back to pick another one;
-  the ritual then starts over. The dashboard card's title follows the first one.
+  the ritual then starts over and the lullaby stops. The dashboard card's title follows the
+  first one.
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including
   regional variants such as de-CH or es-419.
 
@@ -31,6 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   card, so it works offline and never loads anything from the internet.
 - The dashboard card looks like a Home Assistant tile: it follows your dashboard's theme, light or
   dark, with a small moon icon instead of the dark night sky.
+
+### Fixed
+
+- A lullaby that was still playing when you closed the screen no longer goes on when you open it
+  again.
 
 ## [1.0.1] - 2026-12-08
 

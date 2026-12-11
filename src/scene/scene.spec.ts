@@ -26,7 +26,13 @@ const createScene = (
 };
 
 const fakeAudio = () => {
-  const audio = { starBell: vi.fn(), lullaby: vi.fn(), suspend: vi.fn(), unlock: vi.fn() };
+  const audio = {
+    starBell: vi.fn(),
+    lullaby: vi.fn(),
+    stopLullaby: vi.fn(),
+    suspend: vi.fn(),
+    unlock: vi.fn(),
+  };
   return { audio, engine: audio as unknown as AudioEngine };
 };
 
@@ -133,8 +139,10 @@ describe("scene", () => {
     expect(scene.shadowRoot?.querySelector("button.back")).toBeNull();
   });
 
-  it("lets a parent go back to the choice, and starts the ritual over in the next theme", async () => {
+  it("lets a parent go back to the choice, stops the lullaby and starts over in the next theme", async () => {
     const scene = createScene({ auto_close: 1 }, [starsTheme, jungleTheme]);
+    const { audio, engine } = fakeAudio();
+    scene.audio = engine;
     const orders: number[] = [];
     scene.addEventListener("figure-done", ({ detail }) => orders.push(detail.order));
     const root = scene.shadowRoot!;
@@ -151,8 +159,11 @@ describe("scene", () => {
     const back = root.querySelector<HTMLButtonElement>("button.back");
     expect(back?.getAttribute("aria-label")).toBe("Choose another theme");
 
+    expect(audio.lullaby).toHaveBeenCalledOnce();
+
     back?.click();
     await scene.updateComplete;
+    expect(audio.stopLullaby).toHaveBeenCalledOnce();
     expect(scene.theme).toBeUndefined();
     expect(root.querySelector(".picker")).not.toBeNull();
     expect(root.querySelector(".dialog")?.classList.contains("settled")).toBe(false);
