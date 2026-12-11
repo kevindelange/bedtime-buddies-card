@@ -2,9 +2,9 @@
   "card": {
     "name": "Bedtime Buddies Card",
     "description": "Een slaapritueel voor jonge kinderen: je kind maakt één voor één drie sterren wakker of stopt drie dieren in, en elk ervan kan een actie starten.",
-    "title": "Slaapsterretjes",
-    "subtitle": "Laat samen de sterren schijnen",
-    "open": "Slaapsterretjes openen"
+    "title": "Slaapvriendjes",
+    "subtitle": "Tijd om welterusten te zeggen",
+    "open": "Slaapvriendjes openen"
   },
   "theme_names": {
     "stars": "Sterren",
@@ -51,9 +51,6 @@
     "actions_helper": "De sterren mogen in elke volgorde aan. De eerste ster die aangaat start de eerste actie."
   },
   "animals": {
-    "card": {
-      "subtitle": "Stop samen de dieren in"
-    },
     "scene": {
       "warning_figure": "Dier {n}",
       "warning_complete": "Als alle dieren slapen"
@@ -68,20 +65,12 @@
   },
   "themes": {
     "jungle": {
-      "card": {
-        "title": "Slaapjungle",
-        "open": "Slaapjungle openen"
-      },
       "scene": {
         "dialog": "Slaapjungle",
         "watching": "De vuurvliegjes passen op je"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Slaapbergen",
-        "open": "Slaapbergen openen"
-      },
       "scene": {
         "dialog": "Slaapbergen",
         "watching": "Het noorderlicht past op je"

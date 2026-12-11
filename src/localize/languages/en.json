@@ -2,9 +2,9 @@
   "card": {
     "name": "Bedtime Buddies Card",
     "description": "A bedtime ritual for young children: one by one, your child wakes up three stars or tucks in three animals, and each one can run an action.",
-    "title": "Bedtime stars",
-    "subtitle": "Let the stars shine together",
-    "open": "Open bedtime stars"
+    "title": "Bedtime buddies",
+    "subtitle": "Time to say goodnight",
+    "open": "Open bedtime buddies"
   },
   "theme_names": {
     "stars": "Stars",
@@ -51,9 +51,6 @@
     "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
   },
   "animals": {
-    "card": {
-      "subtitle": "Tuck the animals in together"
-    },
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "When all animals are asleep"
@@ -68,20 +65,12 @@
   },
   "themes": {
     "jungle": {
-      "card": {
-        "title": "Bedtime jungle",
-        "open": "Open bedtime jungle"
-      },
       "scene": {
         "dialog": "Bedtime jungle",
         "watching": "The fireflies are watching over you"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Bedtime mountains",
-        "open": "Open bedtime mountains"
-      },
       "scene": {
         "dialog": "Bedtime mountains",
         "watching": "The northern lights are watching over you"

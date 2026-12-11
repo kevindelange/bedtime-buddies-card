@@ -2,9 +2,9 @@
   "card": {
     "name": "Bedtime Buddies Card",
     "description": "Un ritual para la hora de dormir de los más pequeños: uno a uno, tu peque despierta tres estrellas o acuesta a tres animales, y cada uno puede iniciar una acción.",
-    "title": "Estrellitas para dormir",
-    "subtitle": "Hagamos brillar las estrellas",
-    "open": "Abrir las estrellitas para dormir"
+    "title": "Amiguitos para dormir",
+    "subtitle": "Es hora de dar las buenas noches",
+    "open": "Abrir los amiguitos para dormir"
   },
   "theme_names": {
     "stars": "Estrellas",
@@ -51,9 +51,6 @@
     "actions_helper": "Las estrellas se pueden encender en cualquier orden. La primera estrella que se enciende inicia la primera acción."
   },
   "animals": {
-    "card": {
-      "subtitle": "Arropemos juntos a los animales"
-    },
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "Cuando todos los animales duermen"
@@ -68,20 +65,12 @@
   },
   "themes": {
     "jungle": {
-      "card": {
-        "title": "Selva para dormir",
-        "open": "Abrir la selva para dormir"
-      },
       "scene": {
         "dialog": "Selva para dormir",
         "watching": "Las luciérnagas te cuidan"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Montañas para dormir",
-        "open": "Abrir las montañas para dormir"
-      },
       "scene": {
         "dialog": "Montañas para dormir",
         "watching": "La aurora boreal te cuida"

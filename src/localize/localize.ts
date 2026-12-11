@@ -39,8 +39,8 @@ const keysFor = (theme: ThemeName | undefined) => (key: string): string[] => {
 
 /**
  * Missing keys fall back to English, then to the key itself. With a theme, its own texts come
- * first (`themes.jungle.card.title`), then those of its kind of figures (`animals.card.title`),
- * then the default (`card.title`).
+ * first (`themes.jungle.scene.watching`), then those of its kind of figures
+ * (`animals.scene.warning_figure`), then the default (`scene.watching`).
  */
 export const createLocalize = (
   language: string | undefined | null,

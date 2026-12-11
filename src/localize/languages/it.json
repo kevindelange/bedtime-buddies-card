@@ -2,9 +2,9 @@
   "card": {
     "name": "Bedtime Buddies Card",
     "description": "Un rituale della nanna per bambini piccoli: uno alla volta, il tuo bimbo sveglia tre stelle o mette a nanna tre animali, e ognuno può avviare un'azione.",
-    "title": "Stelline della nanna",
-    "subtitle": "Facciamo brillare le stelle",
-    "open": "Apri le stelline della nanna"
+    "title": "Amichetti della nanna",
+    "subtitle": "È ora di dare la buonanotte",
+    "open": "Apri gli amichetti della nanna"
   },
   "theme_names": {
     "stars": "Stelle",
@@ -51,9 +51,6 @@
     "actions_helper": "Le stelle si possono accendere in qualsiasi ordine. La prima stella che si accende avvia la prima azione."
   },
   "animals": {
-    "card": {
-      "subtitle": "Rimbocchiamo le coperte agli animali"
-    },
     "scene": {
       "warning_figure": "Animale {n}",
       "warning_complete": "Quando tutti gli animali dormono"
@@ -68,20 +65,12 @@
   },
   "themes": {
     "jungle": {
-      "card": {
-        "title": "Giungla della nanna",
-        "open": "Apri la giungla della nanna"
-      },
       "scene": {
         "dialog": "Giungla della nanna",
         "watching": "Le lucciole vegliano su di te"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Montagne della nanna",
-        "open": "Apri le montagne della nanna"
-      },
       "scene": {
         "dialog": "Montagne della nanna",
         "watching": "L'aurora boreale veglia su di te"

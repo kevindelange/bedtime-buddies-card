@@ -56,7 +56,7 @@ Requires Home Assistant 2024.8 or newer.
 Edit your dashboard, add a card and search for **Bedtime Buddies**. On the dashboard it is a slim button that opens the ritual:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/card.png" alt="The dashboard card: Bedtime stars, Let the stars shine together" width="422">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/card.png" alt="The dashboard card: Bedtime buddies, Time to say goodnight" width="422">
 </p>
 
 Everything can be set in the visual editor:
@@ -146,8 +146,8 @@ on_complete:
 | Option              | Default                           | Description                                                                         |
 | ------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
 | `themes`            | `[stars]`                         | Any of `stars`, `jungle` and `mountains`. With more than one, you pick one on open. |
-| `title`             | "Bedtime stars"                   | Title on the dashboard card.                                                        |
-| `subtitle`          | "Let the stars shine together"    | Subtitle on the dashboard card.                                                     |
+| `title`             | "Bedtime buddies"                 | Title on the dashboard card.                                                        |
+| `subtitle`          | "Time to say goodnight"           | Subtitle on the dashboard card.                                                     |
 | `child_name`        |                                   | Your child's name, used in the good-night text.                                     |
 | `goodnight_text`    | "Sleep tight, {name}"             | First line at the end. `{name}` becomes `child_name`. `""` leaves the line out.     |
 | `goodnight_subtext` | "The stars are watching over you" | Second line at the end. `{name}` works here too. `""` leaves the line out.          |

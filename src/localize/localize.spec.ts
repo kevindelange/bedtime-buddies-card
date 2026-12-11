@@ -31,15 +31,15 @@ describe("localize", () => {
   });
 
   it("translates to Dutch and falls back to English", () => {
-    expect(createLocalize("nl")("card.title")).toBe("Slaapsterretjes");
-    expect(createLocalize("ja")("card.title")).toBe("Bedtime stars");
+    expect(createLocalize("nl")("card.title")).toBe("Slaapvriendjes");
+    expect(createLocalize("ja")("card.title")).toBe("Bedtime buddies");
   });
 
   it("prefers a theme's own texts, and falls back to the shared ones", () => {
-    expect(createLocalize("nl", "jungle")("card.title")).toBe("Slaapjungle");
+    expect(createLocalize("nl", "jungle")("scene.watching")).toBe("De vuurvliegjes passen op je");
     expect(createLocalize("de", "jungle")("scene.warning_figure", { n: 2 })).toBe("Tier 2");
     expect(createLocalize("nl", "jungle")("scene.close")).toBe("Sluiten");
-    expect(createLocalize("nl", "stars")("card.title")).toBe("Slaapsterretjes");
+    expect(createLocalize("nl", "stars")("scene.watching")).toBe("De sterren passen op je");
   });
 
   it("speaks of animals in every theme with animals, and of stars otherwise", () => {

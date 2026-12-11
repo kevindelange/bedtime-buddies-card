@@ -72,9 +72,8 @@ export class BedtimeBuddiesCard extends LitElement {
     this._language = hassLanguage(hass);
   }
 
-  /** The card looks like its first theme, also when a parent picks one each time. */
   private get localize(): LocalizeFunc {
-    return createLocalize(this._language, this._config?.themes[0]);
+    return createLocalize(this._language);
   }
 
   private open(): void {

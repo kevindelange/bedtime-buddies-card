@@ -62,9 +62,9 @@ describe("bedtime-buddies-card", () => {
   it("shows translated default texts and custom texts", async () => {
     const { card } = createCard({}, "nl");
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapsterretjes");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
     expect(card.shadowRoot?.querySelector("button")?.getAttribute("aria-label")).toBe(
-      "Slaapsterretjes openen",
+      "Slaapvriendjes openen",
     );
     card.setConfig({ type: "custom:bedtime-buddies-card", title: "Time for bed" });
     await card.updateComplete;
@@ -78,21 +78,22 @@ describe("bedtime-buddies-card", () => {
     expect(card.isUpdatePending).toBe(false);
     card.hass = { locale: { language: "nl" }, callService };
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapsterretjes");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
   });
 
-  it("uses the theme's own texts and opens the scene with that theme", async () => {
+  it("keeps its own texts in every theme, and opens the scene with that theme", async () => {
     const { card } = createCard({ themes: ["jungle"] }, "nl");
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapjungle");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
+    expect(card.shadowRoot?.querySelector(".subtitle")?.textContent)
+      .toBe("Tijd om welterusten te zeggen");
     const scene = await openScene(card);
     expect(scene.theme).toBe(jungleTheme);
   });
 
-  it("lets a parent pick from several themes, and looks like the first", async () => {
+  it("lets a parent pick from several themes", async () => {
     const { card } = createCard({ themes: ["jungle", "stars"] });
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Bedtime stars");
     const scene = await openScene(card);
     expect(scene.themes).toEqual([starsTheme, jungleTheme]);
     expect(scene.theme).toBeUndefined();

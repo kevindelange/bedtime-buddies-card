@@ -2,9 +2,9 @@
   "card": {
     "name": "Bedtime Buddies Card",
     "description": "Un rituel du coucher pour les jeunes enfants : un à un, votre enfant réveille trois étoiles ou couche trois animaux, et chacun peut lancer une action.",
-    "title": "Étoiles du dodo",
-    "subtitle": "Faisons briller les étoiles",
-    "open": "Ouvrir les étoiles du dodo"
+    "title": "Les copains du dodo",
+    "subtitle": "C'est l'heure de dire bonne nuit",
+    "open": "Ouvrir les copains du dodo"
   },
   "theme_names": {
     "stars": "Étoiles",
@@ -51,9 +51,6 @@
     "actions_helper": "Les étoiles peuvent s'allumer dans n'importe quel ordre. La première étoile qui s'allume lance la première action."
   },
   "animals": {
-    "card": {
-      "subtitle": "Bordons les animaux ensemble"
-    },
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "Quand tous les animaux dorment"
@@ -68,20 +65,12 @@
   },
   "themes": {
     "jungle": {
-      "card": {
-        "title": "Jungle du dodo",
-        "open": "Ouvrir la jungle du dodo"
-      },
       "scene": {
         "dialog": "Jungle du dodo",
         "watching": "Les lucioles veillent sur toi"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Montagnes du dodo",
-        "open": "Ouvrir les montagnes du dodo"
-      },
       "scene": {
         "dialog": "Montagnes du dodo",
         "watching": "Les aurores boréales veillent sur toi"
