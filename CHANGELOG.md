@@ -23,7 +23,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- A lullaby that was still playing when you closed the screen no longer goes on when you open it again.
+- A bell or the lullaby that was still playing when you closed the screen, or went back to pick another theme, no longer goes on afterwards.
+- The sounds no longer crackle now and then on a busy phone: they are recorded once, as soon as the screen opens for the first time.
 
 ## [1.0.1] - 2026-12-08
 
