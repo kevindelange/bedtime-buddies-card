@@ -89,6 +89,10 @@ describe("localize", () => {
     ).toEqual({ text: "Welterusten Mila", subtext: "Mila, de sterren waken over je" });
   });
 
+  it("puts a name in as it is, even with a $ in it", () => {
+    expect(fillName("Sleep tight, {name}", "Jo$&e")).toBe("Sleep tight, Jo$&e");
+  });
+
   it("drops {name} neatly when there is no name", () => {
     expect(fillName("Sleep tight, {name}", undefined)).toBe("Sleep tight");
     expect(fillName("{name}, sleep tight", undefined)).toBe("sleep tight");

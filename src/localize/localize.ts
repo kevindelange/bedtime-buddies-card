@@ -63,7 +63,8 @@ export const hassLanguage = (hass: HomeAssistant | undefined): string | undefine
 
 /** Without a name, `{name}` goes with its comma: "Sleep tight, {name}" → "Sleep tight". */
 export const fillName = (template: string, name: string | undefined): string => {
-  if (name) return template.replace(/\{name\}/g, name);
+  // A function, so a "$" in the name is not read as a replacement pattern.
+  if (name) return template.replace(/\{name\}/g, () => name);
   return template
     .replace(/^\s*\{name\}[\s,]*/, "")
     .replace(/[\s,]*\{name\}/g, "")
