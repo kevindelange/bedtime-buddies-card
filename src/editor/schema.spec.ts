@@ -14,10 +14,10 @@ describe("editor schema", () => {
     const panels = schema.filter((item) =>
       item.schema?.some(({ selector }) => "ui_action" in (selector ?? {})));
     expect(panels.map(({ title }) => title)).toEqual([
-      "Actie bij de 1e ster · light.turn_on",
-      "Actie bij de 2e ster",
-      "Actie bij de 3e ster",
-      "Als alle sterren aan zijn",
+      "Actie bij de 1e tik · light.turn_on",
+      "Actie bij de 2e tik",
+      "Actie bij de 3e tik",
+      "Als alle drie klaar zijn",
     ]);
     expect(panels.every(({ type, schema: fields }) => type === "expandable" && fields?.length === 1)).toBe(true);
   });
@@ -49,11 +49,11 @@ describe("editor schema", () => {
     });
   });
 
-  it("names the actions after the theme's figures", () => {
+  it("names the actions after the taps, whatever the theme", () => {
     const jungle = createLocalize("nl", "jungle");
     const schema = buildSchema(jungle, { type: "custom:bedtime-buddies-card", themes: ["jungle"] });
     const first = schema.find((item) => item.schema?.[0]?.name === "action_1");
-    expect(first?.title).toBe("Actie bij het 1e dier");
+    expect(first?.title).toBe("Actie bij de 1e tik");
   });
 
   it("starts with every panel collapsed, so the editor fits in Home Assistant's dialog", () => {

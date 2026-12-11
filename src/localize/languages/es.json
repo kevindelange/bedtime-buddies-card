@@ -17,12 +17,11 @@
     "choose": "Elige un tema",
     "back": "Elige otro tema",
     "goodnight_name": "Dulces sueños, {name}",
-    "watching": "Las estrellas te cuidan",
     "warning_button": "Algunas acciones han fallado",
     "warning_title": "No todas las acciones han funcionado",
     "warning_text": "Tu peque no ha notado nada. Encontrarás los detalles en la consola del navegador.",
-    "warning_figure": "Estrella {n}",
-    "warning_complete": "Cuando todas las estrellas brillan"
+    "warning_figure": "Toque {n}",
+    "warning_complete": "Cuando los tres estén listos"
   },
   "editor": {
     "themes": "Temas",
@@ -44,29 +43,25 @@
     "auto_close_helper": "Con 0, la pantalla queda abierta hasta que un adulto la cierre.",
     "feedback": "Sonido y vibración",
     "action": "Acción",
-    "action_1": "Acción de la 1.ª estrella",
-    "action_2": "Acción de la 2.ª estrella",
-    "action_3": "Acción de la 3.ª estrella",
-    "on_complete": "Cuando todas las estrellas brillan",
-    "actions_helper": "Las estrellas se pueden encender en cualquier orden. La primera estrella que se enciende inicia la primera acción."
+    "action_1": "Acción del 1.er toque",
+    "action_2": "Acción del 2.º toque",
+    "action_3": "Acción del 3.er toque",
+    "on_complete": "Cuando los tres estén listos",
+    "actions_helper": "Se pueden tocar en cualquier orden. El primer toque inicia la primera acción."
   },
   "animals": {
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "Cuando todos los animales duermen"
-    },
-    "editor": {
-      "action_1": "Acción del 1.er animal",
-      "action_2": "Acción del 2.º animal",
-      "action_3": "Acción del 3.er animal",
-      "on_complete": "Cuando todos los animales duermen",
-      "actions_helper": "Los animales se pueden arropar en cualquier orden. El primer animal que se duerme inicia la primera acción."
     }
   },
   "themes": {
     "stars": {
       "scene": {
-        "dialog": "Estrellitas para dormir"
+        "dialog": "Estrellitas para dormir",
+        "watching": "Las estrellas te cuidan",
+        "warning_figure": "Estrella {n}",
+        "warning_complete": "Cuando todas las estrellas brillan"
       }
     },
     "jungle": {

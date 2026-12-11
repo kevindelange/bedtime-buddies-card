@@ -110,7 +110,7 @@ describe("bedtime-buddies-card", () => {
     expect(second.shadowRoot?.querySelectorAll(".is-off")).toHaveLength(3);
   });
 
-  it("runs the n-th action for the n-th star, then on_complete", async () => {
+  it("runs the n-th action for the n-th tap, then on_complete", async () => {
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
       actions: [action("light.turn_off"), null, action("light.turn_on")],

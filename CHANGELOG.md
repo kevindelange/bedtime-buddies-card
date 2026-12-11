@@ -19,6 +19,7 @@ All notable changes to this project are documented in this file. The format is b
 - **Breaking:** `star_actions` is now called `actions`, as not every theme has stars. The old name no longer works and shows an error: rename it in your YAML, or set the actions again in the visual editor.
 - The stars theme now looks out of a child's bedroom window: the stars wake up in the sky outside, above a sleeping town, and a cuddly sloth sits on the windowsill. The lamp in the room goes down and the town's lights go out with every star; at the end the moon and the sloth fall asleep. This replaces the hills and the house.
 - The goodnight lines rise a little as they fade in.
+- The visual editor names the actions after the taps, the same in every theme: "Action for the 1st tap" and "When all three are done".
 - A friendlier, rounded font (Nunito) in the scene, the same on every phone. It comes with the card, so it works offline and never loads anything from the internet.
 - The dashboard card looks like a Home Assistant tile: it follows your dashboard's theme, light or dark, with a small moon icon instead of the dark night sky. Its title and subtitle are the same in every theme: "Bedtime buddies" and "Time to say goodnight", or set your own.
 

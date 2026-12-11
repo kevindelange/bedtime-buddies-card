@@ -36,7 +36,7 @@ export class BedtimeBuddiesCardEditor extends LitElement {
 
   private localize: LocalizeFunc = createLocalize(undefined);
 
-  /** Once per render, not per field: the labels and the defaults follow the first theme. */
+  /** Once per render, not per field: the default end texts follow the first theme. */
   protected override willUpdate(): void {
     this.localize = createLocalize(hassLanguage(this.hass), themeList(this._config?.themes)[0]);
   }

@@ -17,12 +17,11 @@
     "choose": "Choose a theme",
     "back": "Choose another theme",
     "goodnight_name": "Sleep tight, {name}",
-    "watching": "The stars are watching over you",
     "warning_button": "Some actions failed",
     "warning_title": "Not every action worked",
     "warning_text": "Your child did not notice anything. Details are in the browser console.",
-    "warning_figure": "Star {n}",
-    "warning_complete": "When all stars are on"
+    "warning_figure": "Tap {n}",
+    "warning_complete": "When all three are done"
   },
   "editor": {
     "themes": "Themes",
@@ -44,29 +43,25 @@
     "auto_close_helper": "0 keeps the screen open until a parent closes it.",
     "feedback": "Sound and vibration",
     "action": "Action",
-    "action_1": "Action for the 1st star",
-    "action_2": "Action for the 2nd star",
-    "action_3": "Action for the 3rd star",
-    "on_complete": "When all stars are on",
-    "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
+    "action_1": "Action for the 1st tap",
+    "action_2": "Action for the 2nd tap",
+    "action_3": "Action for the 3rd tap",
+    "on_complete": "When all three are done",
+    "actions_helper": "They can be tapped in any order. The first tap runs the first action."
   },
   "animals": {
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "When all animals are asleep"
-    },
-    "editor": {
-      "action_1": "Action for the 1st animal",
-      "action_2": "Action for the 2nd animal",
-      "action_3": "Action for the 3rd animal",
-      "on_complete": "When all animals are asleep",
-      "actions_helper": "Animals can be tucked in in any order. The first animal that falls asleep runs the first action."
     }
   },
   "themes": {
     "stars": {
       "scene": {
-        "dialog": "Bedtime stars"
+        "dialog": "Bedtime stars",
+        "watching": "The stars are watching over you",
+        "warning_figure": "Star {n}",
+        "warning_complete": "When all stars are on"
       }
     },
     "jungle": {

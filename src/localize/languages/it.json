@@ -17,12 +17,11 @@
     "choose": "Scegli un tema",
     "back": "Scegli un altro tema",
     "goodnight_name": "Sogni d'oro, {name}",
-    "watching": "Le stelle vegliano su di te",
     "warning_button": "Alcune azioni non sono riuscite",
     "warning_title": "Non tutte le azioni hanno funzionato",
     "warning_text": "Il tuo bimbo non si è accorto di nulla. I dettagli sono nella console del browser.",
-    "warning_figure": "Stella {n}",
-    "warning_complete": "Quando tutte le stelle brillano"
+    "warning_figure": "Tocco {n}",
+    "warning_complete": "Quando tutti e tre sono pronti"
   },
   "editor": {
     "themes": "Temi",
@@ -44,29 +43,25 @@
     "auto_close_helper": "Con 0 lo schermo resta aperto finché un genitore non lo chiude.",
     "feedback": "Suono e vibrazione",
     "action": "Azione",
-    "action_1": "Azione alla 1ª stella",
-    "action_2": "Azione alla 2ª stella",
-    "action_3": "Azione alla 3ª stella",
-    "on_complete": "Quando tutte le stelle brillano",
-    "actions_helper": "Le stelle si possono accendere in qualsiasi ordine. La prima stella che si accende avvia la prima azione."
+    "action_1": "Azione al 1º tocco",
+    "action_2": "Azione al 2º tocco",
+    "action_3": "Azione al 3º tocco",
+    "on_complete": "Quando tutti e tre sono pronti",
+    "actions_helper": "Si possono toccare in qualsiasi ordine. Il primo tocco avvia la prima azione."
   },
   "animals": {
     "scene": {
       "warning_figure": "Animale {n}",
       "warning_complete": "Quando tutti gli animali dormono"
-    },
-    "editor": {
-      "action_1": "Azione al 1º animale",
-      "action_2": "Azione al 2º animale",
-      "action_3": "Azione al 3º animale",
-      "on_complete": "Quando tutti gli animali dormono",
-      "actions_helper": "Gli animali si possono mettere a nanna in qualsiasi ordine. Il primo animale che si addormenta avvia la prima azione."
     }
   },
   "themes": {
     "stars": {
       "scene": {
-        "dialog": "Stelline della nanna"
+        "dialog": "Stelline della nanna",
+        "watching": "Le stelle vegliano su di te",
+        "warning_figure": "Stella {n}",
+        "warning_complete": "Quando tutte le stelle brillano"
       }
     },
     "jungle": {

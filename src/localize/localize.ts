@@ -1,4 +1,4 @@
-import { THEME_FIGURES, type ThemeName } from "../config/defaults";
+import type { ThemeName } from "../config/defaults";
 import type { HomeAssistant } from "../types/ha";
 import { isRecord } from "../utils/record";
 import en from "./languages/en.json";
@@ -30,17 +30,22 @@ const lookup = (strings: unknown, key: string): string | undefined => {
 
 export type LocalizeFunc = (key: string, vars?: Record<string, string | number>) => string;
 
-/** The default texts are about stars; for animals, `animals.*` comes before them. */
+/** Texts that themes share, such as `animals.*` for every theme with animals. */
+const SHARED_TEXTS: Readonly<Partial<Record<ThemeName, string>>> = {
+  jungle: "animals",
+  mountains: "animals",
+};
+
 const keysFor = (theme: ThemeName | undefined) => (key: string): string[] => {
   if (!theme) return [key];
-  const figures = THEME_FIGURES[theme] === "stars" ? [] : [`${THEME_FIGURES[theme]}.${key}`];
-  return [`themes.${theme}.${key}`, ...figures, key];
+  const shared = SHARED_TEXTS[theme];
+  return [`themes.${theme}.${key}`, ...(shared ? [`${shared}.${key}`] : []), key];
 };
 
 /**
  * Missing keys fall back to English, then to the key itself. With a theme, its own texts come
- * first (`themes.jungle.scene.watching`), then those of its kind of figures
- * (`animals.scene.warning_figure`), then the default (`scene.watching`).
+ * first (`themes.jungle.scene.watching`), then those it shares (`animals.scene.warning_figure`),
+ * then the generic ones (`scene.warning_figure`).
  */
 export const createLocalize = (
   language: string | undefined | null,

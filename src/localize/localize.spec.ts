@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { THEME_FIGURES, THEME_NAMES, type ThemeName } from "../config/defaults";
+import { THEME_NAMES } from "../config/defaults";
 import en from "./languages/en.json";
 import { createLocalize, endTexts, fillName, hassLanguage, resolveLanguage } from "./localize";
 
@@ -42,11 +42,21 @@ describe("localize", () => {
     expect(createLocalize("nl", "stars")("scene.watching")).toBe("De sterren passen op je");
   });
 
-  it("speaks of animals in every theme with animals, and of stars otherwise", () => {
-    const label = (theme: ThemeName) => createLocalize("en", theme)("editor.action_1");
-    expect(THEME_NAMES.map(label)).toEqual(
-      THEME_NAMES.map((theme) => `Action for the 1st ${THEME_FIGURES[theme].slice(0, -1)}`),
-    );
+  it("shares texts between the themes with animals, and speaks of taps without a theme", () => {
+    const warning = (theme?: (typeof THEME_NAMES)[number]) =>
+      createLocalize("en", theme)("scene.warning_figure", { n: 2 });
+    expect(THEME_NAMES.map(warning)).toEqual(["Star 2", "Animal 2", "Animal 2"]);
+    expect(warning()).toBe("Tap 2");
+  });
+
+  it("labels the editor the same in every theme", () => {
+    const label = (theme: (typeof THEME_NAMES)[number]) => createLocalize("en", theme)("editor.action_1");
+    expect(new Set(THEME_NAMES.map(label))).toEqual(new Set(["Action for the 1st tap"]));
+  });
+
+  it("has a line about who keeps watch in every theme", () => {
+    const watching = THEME_NAMES.map((theme) => createLocalize("en", theme)("scene.watching"));
+    expect(watching).not.toContain("scene.watching");
   });
 
   it("returns the key for unknown keys", () => {
@@ -55,7 +65,7 @@ describe("localize", () => {
 
   it("fills in the child's name", () => {
     const none = { goodnightText: undefined, goodnightSubtext: undefined };
-    expect(endTexts(createLocalize("en"), { ...none, childName: "Mila" })).toEqual({
+    expect(endTexts(createLocalize("en", "stars"), { ...none, childName: "Mila" })).toEqual({
       text: "Sleep tight, Mila",
       subtext: "The stars are watching over you",
     });
@@ -101,7 +111,7 @@ describe("localize", () => {
   });
 
   it("leaves unknown placeholders alone", () => {
-    expect(createLocalize("en")("scene.warning_figure", {})).toBe("Star {n}");
+    expect(createLocalize("en")("scene.warning_figure", {})).toBe("Tap {n}");
   });
 
   it.each(Object.entries(languages))("%s has the same keys as English", (_, strings) => {
