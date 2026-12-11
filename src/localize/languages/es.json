@@ -12,7 +12,7 @@
     "mountains": "Montañas"
   },
   "scene": {
-    "dialog": "Estrellitas para dormir",
+    "dialog": "Amiguitos para dormir",
     "close": "Cerrar",
     "choose": "Elige un tema",
     "back": "Elige otro tema",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Estrellitas para dormir"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Selva para dormir",

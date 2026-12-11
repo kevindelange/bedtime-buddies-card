@@ -12,7 +12,7 @@
     "mountains": "Montagnes"
   },
   "scene": {
-    "dialog": "Étoiles du dodo",
+    "dialog": "Les copains du dodo",
     "close": "Fermer",
     "choose": "Choisissez un thème",
     "back": "Choisissez un autre thème",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Étoiles du dodo"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Jungle du dodo",

@@ -12,7 +12,7 @@
     "mountains": "Mountains"
   },
   "scene": {
-    "dialog": "Bedtime stars",
+    "dialog": "Bedtime buddies",
     "close": "Close",
     "choose": "Choose a theme",
     "back": "Choose another theme",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Bedtime stars"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Bedtime jungle",

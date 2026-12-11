@@ -2,7 +2,7 @@
   "name": "bedtime-buddies-card",
   "version": "1.1.0",
   "private": true,
-  "description": "A bedtime ritual for young children on your Home Assistant dashboard: wake up three stars, and each one can run an action.",
+  "description": "A bedtime ritual for young children on your Home Assistant dashboard: wake up three stars or tuck in three animals, and each one can run an action.",
   "type": "module",
   "license": "MIT",
   "author": "Kevin de Lange",

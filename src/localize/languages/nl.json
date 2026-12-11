@@ -12,7 +12,7 @@
     "mountains": "Bergen"
   },
   "scene": {
-    "dialog": "Slaapsterretjes",
+    "dialog": "Slaapvriendjes",
     "close": "Sluiten",
     "choose": "Kies een thema",
     "back": "Kies een ander thema",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Slaapsterretjes"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Slaapjungle",

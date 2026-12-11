@@ -110,6 +110,7 @@ describe("scene", () => {
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
+    expect(root.querySelector(".dialog")?.getAttribute("aria-label")).toBe("Bedtime buddies");
     const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .choice")];
     expect(buttons.map((button) => button.querySelector(".name")?.textContent)).toEqual(["Stars", "Jungle"]);
     expect(buttons.map((button) => button.querySelector("bedtime-buddies-theme-preview")?.theme)).toEqual([

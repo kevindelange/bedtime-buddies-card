@@ -12,7 +12,7 @@
     "mountains": "Berge"
   },
   "scene": {
-    "dialog": "Gute-Nacht-Sterne",
+    "dialog": "Gute-Nacht-Freunde",
     "close": "Schließen",
     "choose": "Wähle ein Thema",
     "back": "Wähle ein anderes Thema",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Gute-Nacht-Sterne"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Gute-Nacht-Dschungel",

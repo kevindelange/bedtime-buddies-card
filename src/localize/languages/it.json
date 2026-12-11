@@ -12,7 +12,7 @@
     "mountains": "Montagne"
   },
   "scene": {
-    "dialog": "Stelline della nanna",
+    "dialog": "Amichetti della nanna",
     "close": "Chiudi",
     "choose": "Scegli un tema",
     "back": "Scegli un altro tema",
@@ -64,6 +64,11 @@
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Stelline della nanna"
+      }
+    },
     "jungle": {
       "scene": {
         "dialog": "Giungla della nanna",
