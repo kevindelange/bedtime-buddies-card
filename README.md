@@ -11,7 +11,12 @@ stars keep watch.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars outside the bedroom window one by one, until the moon and the sloth fall asleep" width="300">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/goodnight.png" alt="All stars awake outside the bedroom window, the moon and the sloth on the windowsill asleep: Sleep tight, Mila" width="300">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-stars.png" alt="Stars: all stars awake outside the bedroom window, the moon and the sloth on the windowsill asleep: Sleep tight, Mila" width="250">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-jungle.png" alt="Jungle: a tiger cub, a monkey and a toucan asleep in a big tree, while fireflies keep watch" width="250">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-mountains.png" alt="Mountains: a bear cub, a moose and a beaver asleep by a mountain lake, under the northern lights" width="250">
 </p>
 
 ## Why I made this
