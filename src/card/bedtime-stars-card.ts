@@ -97,11 +97,11 @@ export class BedtimeStarsCard extends LitElement {
       warn(`${label} failed:`, failure.error);
       scene.addFailure(label, failure.error);
     });
-    let runStarActions = newRitual();
+    // One per ritual: a parent who goes back to the themes starts a new one at its first figure.
+    let runStarActions: StarActions | undefined;
     scene.addEventListener("figure-done", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
-      // The ritual starts over when a parent goes back to the themes after a first figure.
-      if (detail.order === 1) runStarActions = newRitual();
+      if (detail.order === 1 || !runStarActions) runStarActions = newRitual();
       void runStarActions(detail);
     });
     scene.addEventListener("scene-closed", () => {
