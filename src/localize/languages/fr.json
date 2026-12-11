@@ -21,7 +21,7 @@
     "warning_button": "Certaines actions ont échoué",
     "warning_title": "Toutes les actions n'ont pas fonctionné",
     "warning_text": "Votre enfant n'a rien remarqué. Les détails se trouvent dans la console du navigateur.",
-    "warning_star": "Étoile {n}",
+    "warning_figure": "Étoile {n}",
     "warning_complete": "Quand toutes les étoiles brillent"
   },
   "editor": {
@@ -44,9 +44,9 @@
     "auto_close_helper": "Avec 0, l'écran reste ouvert jusqu'à ce qu'un parent le ferme.",
     "feedback": "Son et vibration",
     "action": "Action",
-    "star_1": "Action à la 1re étoile",
-    "star_2": "Action à la 2e étoile",
-    "star_3": "Action à la 3e étoile",
+    "action_1": "Action à la 1re étoile",
+    "action_2": "Action à la 2e étoile",
+    "action_3": "Action à la 3e étoile",
     "on_complete": "Quand toutes les étoiles brillent",
     "actions_helper": "Les étoiles peuvent s'allumer dans n'importe quel ordre. La première étoile qui s'allume lance la première action."
   },
@@ -55,13 +55,13 @@
       "subtitle": "Bordons les animaux ensemble"
     },
     "scene": {
-      "warning_star": "Animal {n}",
+      "warning_figure": "Animal {n}",
       "warning_complete": "Quand tous les animaux dorment"
     },
     "editor": {
-      "star_1": "Action au 1er animal",
-      "star_2": "Action au 2e animal",
-      "star_3": "Action au 3e animal",
+      "action_1": "Action au 1er animal",
+      "action_2": "Action au 2e animal",
+      "action_3": "Action au 3e animal",
       "on_complete": "Quand tous les animaux dorment",
       "actions_helper": "Les animaux peuvent être bordés dans n'importe quel ordre. Le premier animal qui s'endort lance la première action."
     }

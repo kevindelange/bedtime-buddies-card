@@ -120,23 +120,24 @@ const validateAction = (
   return action;
 };
 
-const starActions = (
+const actions = (
   raw: Record<string, unknown>,
   warnings: string[],
-): ResolvedConfig["starActions"] => {
-  const value = raw["star_actions"];
+): ResolvedConfig["actions"] => {
+  const value = raw["actions"];
   if (value === undefined || value === null) return [undefined, undefined, undefined];
   if (!Array.isArray(value)) {
-    throw new Error(`"star_actions" must be a list of up to ${FIGURE_COUNT} actions.`);
+    throw new Error(`"actions" must be a list of up to ${FIGURE_COUNT} actions.`);
   }
   if (value.length > FIGURE_COUNT) {
-    throw new Error(`"star_actions" has ${value.length} items, but there are only `
-      + `${FIGURE_COUNT} (one per star or animal).`);
+    throw new Error(
+      `"actions" has ${value.length} items, but there are only ${FIGURE_COUNT} (one per tap).`,
+    );
   }
   const items = value as unknown[];
-  const star = (index: number): ActionConfig | undefined =>
-    validateAction(items[index], `star_actions (action ${index + 1})`, warnings);
-  return [star(0), star(1), star(2)];
+  const item = (index: number): ActionConfig | undefined =>
+    validateAction(items[index], `"actions" item ${index + 1}`, warnings);
+  return [item(0), item(1), item(2)];
 };
 
 /** Throws a readable `Error`; Home Assistant shows it as an error card. */
@@ -144,6 +145,8 @@ export const validateConfig = (raw: unknown): ValidationResult => {
   if (!isRecord(raw)) {
     throw new Error("Invalid configuration: expected a card configuration object.");
   }
+  // Renamed in 1.1.0. Not ignored as an unknown key: the actions would silently do nothing.
+  if ("star_actions" in raw) throw new Error("\"star_actions\" is now called \"actions\".");
   const warnings = Object.keys(raw)
     .filter((key) => !KNOWN_KEYS.has(key))
     .map((key) => `Unknown option "${key}" is ignored.`);
@@ -160,7 +163,7 @@ export const validateConfig = (raw: unknown): ValidationResult => {
       lullaby: optionalBoolean(raw, "lullaby", DEFAULTS.lullaby),
       vibration: optionalBoolean(raw, "vibration", DEFAULTS.vibration),
       autoCloseMinutes: autoClose(raw),
-      starActions: starActions(raw, warnings),
+      actions: actions(raw, warnings),
       onComplete: validateAction(raw["on_complete"], "on_complete", warnings),
     },
     warnings,

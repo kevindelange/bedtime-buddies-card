@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Breaking:** `star_actions` is now called `actions`, as a theme may have animals instead of
+  stars. The old name no longer works and shows an error: rename it in your YAML, or set the
+  actions again in the visual editor.
 - The stars theme now looks out of a child's bedroom window: the stars wake up in the sky
   outside, above a sleeping town, and a cuddly sloth sits on the windowsill. The lamp in the room
   goes down and the town's lights go out with every star; at the end the moon and the sloth fall

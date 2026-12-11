@@ -9,7 +9,7 @@ describe("editor schema", () => {
   it("puts every action in its own collapsible panel, showing what is set", () => {
     const schema = buildSchema(localize, {
       type: "custom:bedtime-stars-card",
-      star_actions: [{ action: "perform-action", perform_action: "light.turn_on" }],
+      actions: [{ action: "perform-action", perform_action: "light.turn_on" }],
     });
     const panels = schema.filter((item) =>
       item.schema?.some(({ selector }) => "ui_action" in (selector ?? {})));
@@ -52,7 +52,7 @@ describe("editor schema", () => {
   it("names the actions after the theme's figures", () => {
     const jungle = createLocalize("nl", "jungle");
     const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card", themes: ["jungle"] });
-    const first = schema.find((item) => item.schema?.[0]?.name === "star_1");
+    const first = schema.find((item) => item.schema?.[0]?.name === "action_1");
     expect(first?.title).toBe("Actie bij het 1e dier");
   });
 
@@ -66,7 +66,7 @@ describe("editor schema", () => {
   it("labels fields in the card's own language, and explains the actions once", () => {
     expect(fieldLabel(localize, { name: "goodnight_text" })).toBe("Regel 1");
     expect(fieldLabel(localize, { name: "unknown" })).toBe("unknown");
-    expect(fieldHelper(localize, { name: "star_1" })).toBeDefined();
-    expect(fieldHelper(localize, { name: "star_2" })).toBeUndefined();
+    expect(fieldHelper(localize, { name: "action_1" })).toBeDefined();
+    expect(fieldHelper(localize, { name: "action_2" })).toBeUndefined();
   });
 });

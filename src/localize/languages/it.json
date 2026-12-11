@@ -21,7 +21,7 @@
     "warning_button": "Alcune azioni non sono riuscite",
     "warning_title": "Non tutte le azioni hanno funzionato",
     "warning_text": "Il tuo bimbo non si è accorto di nulla. I dettagli sono nella console del browser.",
-    "warning_star": "Stella {n}",
+    "warning_figure": "Stella {n}",
     "warning_complete": "Quando tutte le stelle brillano"
   },
   "editor": {
@@ -44,9 +44,9 @@
     "auto_close_helper": "Con 0 lo schermo resta aperto finché un genitore non lo chiude.",
     "feedback": "Suono e vibrazione",
     "action": "Azione",
-    "star_1": "Azione alla 1ª stella",
-    "star_2": "Azione alla 2ª stella",
-    "star_3": "Azione alla 3ª stella",
+    "action_1": "Azione alla 1ª stella",
+    "action_2": "Azione alla 2ª stella",
+    "action_3": "Azione alla 3ª stella",
     "on_complete": "Quando tutte le stelle brillano",
     "actions_helper": "Le stelle si possono accendere in qualsiasi ordine. La prima stella che si accende avvia la prima azione."
   },
@@ -55,13 +55,13 @@
       "subtitle": "Rimbocchiamo le coperte agli animali"
     },
     "scene": {
-      "warning_star": "Animale {n}",
+      "warning_figure": "Animale {n}",
       "warning_complete": "Quando tutti gli animali dormono"
     },
     "editor": {
-      "star_1": "Azione al 1º animale",
-      "star_2": "Azione al 2º animale",
-      "star_3": "Azione al 3º animale",
+      "action_1": "Azione al 1º animale",
+      "action_2": "Azione al 2º animale",
+      "action_3": "Azione al 3º animale",
       "on_complete": "Quando tutti gli animali dormono",
       "actions_helper": "Gli animali si possono mettere a nanna in qualsiasi ordine. Il primo animale che si addormenta avvia la prima azione."
     }

@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import {
   BELL_PARTIALS,
+  FIGURE_BELLS,
   LULLABY_BEAT,
   lullabySchedule,
   NOTE,
-  STAR_BELLS,
 } from "./music";
 
 describe("music data", () => {
   it("rings C5, E5, G5 for the first, second and third star", () => {
-    expect(STAR_BELLS).toEqual([523.25, 659.25, 783.99]);
+    expect(FIGURE_BELLS).toEqual([523.25, 659.25, 783.99]);
   });
 
   it("schedules the lullaby on a 0.62 s beat", () => {

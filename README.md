@@ -111,7 +111,7 @@ This only works for lights that support transitions.
 
 ### Several steps on one light
 
-When all stars are on, the card waits until the last `transition` of the star actions is over,
+After the last tap, the card waits until the last `transition` of the other actions is over,
 plus a second, before it runs `on_complete`. So a light can go to 5% first and then fade to 1%,
 without the second command cutting off the first.
 
@@ -139,7 +139,7 @@ sequence:
 mode: restart
 ```
 
-Home Assistant runs a script to the end, even when the phone locks. In a star action, run a
+Home Assistant runs a script to the end, even when the phone locks. In one of the `actions`, run a
 script as `script.night_light_fades` rather than with `script.turn_on`: then the card waits until
 the script is done before it runs `on_complete`.
 
@@ -148,7 +148,7 @@ the script is done before it runs `on_complete`.
 ```yaml
 type: custom:bedtime-stars-card
 child_name: Mila
-star_actions:
+actions:
   - action: perform-action
     perform_action: light.turn_off
     target:
@@ -187,7 +187,7 @@ on_complete:
 | `lullaby`           | `true`                            | Lullaby at the end. Only plays when `sound` is on.                                  |
 | `vibration`         | `true`                            | A short vibration per star.                                                         |
 | `auto_close`        | `0`                               | Minutes after the last star before the screen closes by itself. `0` keeps it open.  |
-| `star_actions`      |                                   | Up to 3 actions, in the order the stars wake up. Use `null` to skip one.            |
+| `actions`           |                                   | Up to 3 actions: for the 1st, 2nd and 3rd tap. Use `null` to skip one.              |
 | `on_complete`       |                                   | Runs after the action of the last star, once its transitions are over.              |
 
 Texts you do not set follow your Home Assistant language (English, Dutch, German, French, Spanish

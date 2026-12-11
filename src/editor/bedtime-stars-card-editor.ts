@@ -11,7 +11,7 @@ import { buildSchema, fieldHelper, fieldLabel, type SchemaItem } from "./schema"
 export const EDITOR_TAG = "bedtime-stars-card-editor";
 
 /**
- * Not `getConfigForm`: ha-form cannot address list items (`star_actions`), and its labels
+ * Not `getConfigForm`: ha-form cannot address list items (`actions`), and its labels
  * can only use Home Assistant's own translations.
  */
 export class BedtimeStarsCardEditor extends LitElement {

@@ -3,7 +3,7 @@ import { THEME_NAMES } from "../config/defaults";
 import type { BedtimeStarsCardConfig } from "../config/types";
 import type { LocalizeFunc } from "../localize/localize";
 import type { ActionConfig } from "../types/ha";
-import { STAR_KEYS } from "./form-data";
+import { ACTION_KEYS } from "./form-data";
 
 /** The part of Home Assistant's ha-form schema this editor uses. */
 export interface SchemaItem {
@@ -71,7 +71,7 @@ export const buildSchema = (
     { name: "goodnight_text", selector: text },
     { name: "goodnight_subtext", selector: text },
   ]),
-  ...STAR_KEYS.map((name, index) => actionPanel(name, config.star_actions?.[index], localize)),
+  ...ACTION_KEYS.map((name, index) => actionPanel(name, config.actions?.[index], localize)),
   actionPanel("on_complete", config.on_complete, localize),
   panel(localize("editor.feedback"), [
     { name: "sound", selector: toggle },
@@ -97,9 +97,9 @@ const LABELS: Record<string, string> = {
   lullaby: "editor.lullaby",
   vibration: "editor.vibration",
   auto_close: "editor.auto_close",
-  star_1: "editor.action",
-  star_2: "editor.action",
-  star_3: "editor.action",
+  action_1: "editor.action",
+  action_2: "editor.action",
+  action_3: "editor.action",
   on_complete: "editor.action",
 };
 
@@ -110,7 +110,7 @@ const HELPERS: Record<string, string> = {
   lullaby: "editor.lullaby_helper",
   vibration: "editor.vibration_helper",
   auto_close: "editor.auto_close_helper",
-  star_1: "editor.actions_helper",
+  action_1: "editor.actions_helper",
 };
 
 export const fieldLabel = (localize: LocalizeFunc, { name }: SchemaItem): string => {

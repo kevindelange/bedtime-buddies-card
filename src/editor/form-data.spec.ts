@@ -6,10 +6,10 @@ const action = { action: "perform-action" as const, perform_action: "light.turn_
 const defaults = { text: "Sleep tight, {name}", subtext: "The stars are watching over you" };
 
 describe("editor form data", () => {
-  it("flattens star actions and fills defaults", () => {
+  it("flattens the actions and fills defaults", () => {
     expect(
       configToFormData(
-        { type: "custom:bedtime-stars-card", star_actions: [null, action] },
+        { type: "custom:bedtime-stars-card", actions: [null, action] },
         defaults,
       ),
     ).toEqual({
@@ -20,8 +20,17 @@ describe("editor form data", () => {
       lullaby: true,
       vibration: true,
       auto_close: 0,
-      star_2: action,
+      action_2: action,
     });
+  });
+
+  it("takes out star_actions, the old name of actions, so the card works again", () => {
+    const config = formDataToConfig(
+      { type: "custom:bedtime-stars-card", star_actions: [action] } as never,
+      { action_1: action },
+      defaults,
+    );
+    expect(config).toEqual({ type: "custom:bedtime-stars-card", actions: [action] });
   });
 
   it("writes a short config back and keeps unknown keys", () => {
@@ -34,7 +43,7 @@ describe("editor form data", () => {
         lullaby: false,
         vibration: true,
         auto_close: 0,
-        star_2: action,
+        action_2: action,
         on_complete: { action: "none" },
         goodnight_text: "Sleep tight, {name}",
         goodnight_subtext: "The stars are watching over you",
@@ -46,7 +55,7 @@ describe("editor form data", () => {
       grid_options: { rows: 1 },
       child_name: "Mila",
       lullaby: false,
-      star_actions: [null, action],
+      actions: [null, action],
     });
   });
 
@@ -61,10 +70,10 @@ describe("editor form data", () => {
     expect(configToFormData({ ...base, themes: "jungle" }, defaults).themes).toEqual(["jungle"]);
   });
 
-  it("removes star_actions when all are empty", () => {
+  it("removes actions when all are empty", () => {
     const config = formDataToConfig(
-      { type: "custom:bedtime-stars-card", star_actions: [action] },
-      { star_1: { action: "none" } },
+      { type: "custom:bedtime-stars-card", actions: [action] },
+      { action_1: { action: "none" } },
       defaults,
     );
     expect(config).toEqual({ type: "custom:bedtime-stars-card" });

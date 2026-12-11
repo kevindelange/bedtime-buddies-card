@@ -21,7 +21,7 @@
     "warning_button": "Einige Aktionen sind fehlgeschlagen",
     "warning_title": "Nicht jede Aktion hat funktioniert",
     "warning_text": "Dein Kind hat nichts bemerkt. Details findest du in der Browser-Konsole.",
-    "warning_star": "Stern {n}",
+    "warning_figure": "Stern {n}",
     "warning_complete": "Wenn alle Sterne leuchten"
   },
   "editor": {
@@ -44,9 +44,9 @@
     "auto_close_helper": "Bei 0 bleibt der Bildschirm offen, bis ein Elternteil ihn schließt.",
     "feedback": "Ton und Vibration",
     "action": "Aktion",
-    "star_1": "Aktion beim 1. Stern",
-    "star_2": "Aktion beim 2. Stern",
-    "star_3": "Aktion beim 3. Stern",
+    "action_1": "Aktion beim 1. Stern",
+    "action_2": "Aktion beim 2. Stern",
+    "action_3": "Aktion beim 3. Stern",
     "on_complete": "Wenn alle Sterne leuchten",
     "actions_helper": "Die Sterne können in beliebiger Reihenfolge angehen. Der erste Stern, der aufleuchtet, startet die erste Aktion."
   },
@@ -55,13 +55,13 @@
       "subtitle": "Gemeinsam die Tiere zudecken"
     },
     "scene": {
-      "warning_star": "Tier {n}",
+      "warning_figure": "Tier {n}",
       "warning_complete": "Wenn alle Tiere schlafen"
     },
     "editor": {
-      "star_1": "Aktion beim 1. Tier",
-      "star_2": "Aktion beim 2. Tier",
-      "star_3": "Aktion beim 3. Tier",
+      "action_1": "Aktion beim 1. Tier",
+      "action_2": "Aktion beim 2. Tier",
+      "action_3": "Aktion beim 3. Tier",
       "on_complete": "Wenn alle Tiere schlafen",
       "actions_helper": "Die Tiere können in beliebiger Reihenfolge zugedeckt werden. Das erste Tier, das einschläft, startet die erste Aktion."
     }

@@ -1,7 +1,7 @@
 import { html, LitElement, type TemplateResult } from "lit";
 
 import { describeAction } from "../actions/perform-action";
-import { createStarActions, type FailedAction, type StarActions } from "../actions/star-actions";
+import { createRitualActions, type FailedAction, type RitualActions } from "../actions/ritual-actions";
 import { bedtimeIcon } from "../art/icons";
 import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
@@ -18,8 +18,8 @@ import { vibrate } from "./haptics";
 export const CARD_TAG = "bedtime-stars-card";
 
 const failureLabel = (localize: LocalizeFunc, { slot }: FailedAction): string =>
-  slot.kind === "star"
-    ? localize("scene.warning_star", { n: slot.order })
+  slot.kind === "figure"
+    ? localize("scene.warning_figure", { n: slot.order })
     : localize("scene.warning_complete");
 
 export class BedtimeStarsCard extends LitElement {
@@ -90,19 +90,21 @@ export class BedtimeStarsCard extends LitElement {
       audio?.unlock();
       scene.audio = audio;
     }
-    // Outlive the scene on purpose: closing it early must not skip on_complete.
-    const newRitual = (): StarActions => createStarActions(config, () => this.hass, (failure) => {
+    const reportFailure = (failure: FailedAction): void => {
       const localize = createLocalize(hassLanguage(this.hass), scene.theme?.id);
       const label = `${failureLabel(localize, failure)} (${describeAction(failure.action)})`;
       warn(`${label} failed:`, failure.error);
       scene.addFailure(label, failure.error);
-    });
+    };
+    // Outlive the scene on purpose: closing it early must not skip on_complete.
+    const newRitual = (): RitualActions =>
+      createRitualActions(config, () => this.hass, reportFailure);
     // One per ritual: a parent who goes back to the themes starts a new one at its first figure.
-    let runStarActions: StarActions | undefined;
+    let runActions: RitualActions | undefined;
     scene.addEventListener("figure-done", ({ detail }) => {
       if (config.vibration) vibrate(this.hass);
-      if (detail.order === 1 || !runStarActions) runStarActions = newRitual();
-      void runStarActions(detail);
+      if (detail.order === 1 || !runActions) runActions = newRitual();
+      void runActions(detail);
     });
     scene.addEventListener("scene-closed", () => {
       if (this.scene === scene) this.scene = undefined;

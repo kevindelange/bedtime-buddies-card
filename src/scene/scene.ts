@@ -154,7 +154,7 @@ export class BedtimeStarsScene extends LitElement {
     const result = tapFigure(this._state, index);
     if (!result) return;
     this._state = result.state;
-    if (this.config.sound) this.audio?.starBell(result.order);
+    if (this.config.sound) this.audio?.figureBell(result.order);
     // A listener that throws is reported by the browser, but does not stop the scene.
     this.dispatchEvent(
       new CustomEvent<FigureDoneDetail>("figure-done", {

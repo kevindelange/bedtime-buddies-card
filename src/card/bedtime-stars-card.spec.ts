@@ -55,8 +55,8 @@ describe("bedtime-stars-card", () => {
   it("throws a readable error for an invalid config", () => {
     const card = document.createElement("bedtime-stars-card");
     expect(() => {
-      card.setConfig({ type: "custom:bedtime-stars-card", star_actions: [{}, {}, {}, {}] });
-    }).toThrow(/only 3 \(one per star or animal\)/);
+      card.setConfig({ type: "custom:bedtime-stars-card", actions: [{}, {}, {}, {}] });
+    }).toThrow(/only 3 \(one per tap\)/);
   });
 
   it("shows translated default texts and custom texts", async () => {
@@ -112,7 +112,7 @@ describe("bedtime-stars-card", () => {
   it("runs the n-th action for the n-th star, then on_complete", async () => {
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
-      star_actions: [action("light.turn_off"), null, action("light.turn_on")],
+      actions: [action("light.turn_off"), null, action("light.turn_on")],
       on_complete: action("script.turn_on"),
     });
     vi.useFakeTimers();
@@ -130,7 +130,7 @@ describe("bedtime-stars-card", () => {
   it("still runs on_complete after its wait when the scene closed", async () => {
     vi.useFakeTimers();
     const { card, callService } = createCard({
-      star_actions: [null, null, { action: "perform-action", perform_action: "light.turn_on" }],
+      actions: [null, null, { action: "perform-action", perform_action: "light.turn_on" }],
       on_complete: { action: "perform-action", perform_action: "script.turn_on" },
     });
     const scene = await openScene(card);
@@ -146,7 +146,7 @@ describe("bedtime-stars-card", () => {
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
       themes: ["stars", "jungle"],
-      star_actions: [action("light.turn_off"), action("script.turn_on"), action("light.turn_on")],
+      actions: [action("light.turn_off"), action("script.turn_on"), action("light.turn_on")],
       on_complete: action("script.fade"),
     });
     vi.useFakeTimers();
@@ -187,7 +187,7 @@ describe("bedtime-stars-card", () => {
   it("warns parents when an action fails, without stopping the scene", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const { card, callService } = createCard({
-      star_actions: [{ action: "perform-action", perform_action: "light.missing" }],
+      actions: [{ action: "perform-action", perform_action: "light.missing" }],
     });
     callService.mockRejectedValueOnce(new Error("Entity not found"));
     const scene = await openScene(card);

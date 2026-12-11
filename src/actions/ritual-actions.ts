@@ -4,8 +4,8 @@ import { warn } from "../utils/log";
 import { runAction } from "./run-action";
 import { completeDelay, transitionSeconds } from "./transition";
 
-/** Which action failed: the one of the n-th star, or `on_complete`. */
-export type ActionSlot = { kind: "star"; order: number } | { kind: "complete" };
+/** Which action failed: the one of the n-th figure that was tapped, or `on_complete`. */
+export type ActionSlot = { kind: "figure"; order: number } | { kind: "complete" };
 
 export interface FailedAction {
   slot: ActionSlot;
@@ -13,19 +13,19 @@ export interface FailedAction {
   error: string;
 }
 
-export type StarActions = (star: { order: number; complete: boolean }) => Promise<void>;
+export type RitualActions = (figure: { order: number; complete: boolean }) => Promise<void>;
 
 /**
- * Runs the action of the n-th star that was switched on, for one ritual. After the last star,
- * `on_complete` follows once every star's action is done, whether it worked or not, and its
+ * Runs the action of the n-th figure that was tapped, for one ritual. After the last figure,
+ * `on_complete` follows once every other action is done, whether it worked or not, and its
  * `transition` is over: a light told twice in a row may skip the first command. The returned
  * promises never reject.
  */
-export const createStarActions = (
-  config: Pick<ResolvedConfig, "starActions" | "onComplete">,
+export const createRitualActions = (
+  config: Pick<ResolvedConfig, "actions" | "onComplete">,
   hass: () => HomeAssistant | undefined,
   onFailure: (failure: FailedAction) => void,
-): StarActions => {
+): RitualActions => {
   const ends: Promise<number>[] = [];
   const run = async (slot: ActionSlot, action: ActionConfig | undefined): Promise<void> => {
     const result = await runAction(action, hass());
@@ -37,8 +37,8 @@ export const createStarActions = (
     }
   };
   return async ({ order, complete }) => {
-    const action = config.starActions[order - 1];
-    const end = run({ kind: "star", order }, action).then(
+    const action = config.actions[order - 1];
+    const end = run({ kind: "figure", order }, action).then(
       () => Date.now() + transitionSeconds(action) * 1000,
     );
     ends.push(end);

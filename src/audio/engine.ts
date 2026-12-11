@@ -3,12 +3,12 @@ import {
   BELL_ATTACK,
   BELL_PARTIALS,
   CHAIN,
+  FIGURE_BELL,
+  FIGURE_BELLS,
   LULLABY_BELL,
   LULLABY_FADE,
   LULLABY_PAD,
   lullabySchedule,
-  STAR_BELL,
-  STAR_BELLS,
 } from "./music";
 
 const SILENCE = 0.0001;
@@ -107,10 +107,10 @@ export class AudioEngine {
     });
   }
 
-  starBell(order: number): void {
-    const frequency = STAR_BELLS[order - 1];
+  figureBell(order: number): void {
+    const frequency = FIGURE_BELLS[order - 1];
     if (frequency === undefined) return;
-    this.bell(frequency, this.context.currentTime + 0.01, STAR_BELL.duration, STAR_BELL.volume);
+    this.bell(frequency, this.context.currentTime + 0.01, FIGURE_BELL.duration, FIGURE_BELL.volume);
   }
 
   lullaby(): void {

@@ -15,10 +15,10 @@ export interface BedtimeStarsCardConfig {
   sound?: boolean;
   lullaby?: boolean;
   vibration?: boolean;
-  /** Minutes after the last star; 0 = never. */
+  /** Minutes after the last tap; 0 = never. */
   auto_close?: number;
-  /** In the order the stars are switched on, not by position. */
-  star_actions?: (ActionConfig | null | undefined)[];
+  /** In the order the figures are tapped, not by position. */
+  actions?: (ActionConfig | null | undefined)[];
   on_complete?: ActionConfig | null;
 }
 
@@ -35,7 +35,7 @@ export interface ResolvedConfig {
   lullaby: boolean;
   vibration: boolean;
   autoCloseMinutes: number;
-  starActions: readonly [
+  actions: readonly [
     ActionConfig | undefined,
     ActionConfig | undefined,
     ActionConfig | undefined,

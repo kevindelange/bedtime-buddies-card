@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ActionConfig, HomeAssistant } from "../types/ha";
-import { createStarActions } from "./star-actions";
+import { createRitualActions } from "./ritual-actions";
 
 const action = (name: string): ActionConfig => ({ action: "perform-action", perform_action: name });
 
@@ -12,7 +12,7 @@ const dim = (pct: number, transition: number): ActionConfig => ({
 });
 
 const config = {
-  starActions: [action("light.first"), undefined, action("light.third")] as const,
+  actions: [action("light.first"), undefined, action("light.third")] as const,
   onComplete: action("script.complete"),
 };
 
@@ -42,10 +42,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("createStarActions", () => {
+describe("createRitualActions", () => {
   it("runs the action of the n-th star, by lighting order", async () => {
     const { hass, names } = fakeHass();
-    const run = createStarActions(config, hass, vi.fn());
+    const run = createRitualActions(config, hass, vi.fn());
     await run({ order: 1, complete: false });
     await run({ order: 2, complete: false });
     expect(names()).toEqual(["light.first"]);
@@ -53,7 +53,7 @@ describe("createStarActions", () => {
 
   it("runs on_complete a second after the last star's action", async () => {
     const { hass, names } = fakeHass();
-    const running = createStarActions(config, hass, vi.fn())({ order: 3, complete: true });
+    const running = createRitualActions(config, hass, vi.fn())({ order: 3, complete: true });
     await vi.advanceTimersByTimeAsync(999);
     expect(names()).toEqual(["light.third"]);
     await settle(running);
@@ -62,8 +62,8 @@ describe("createStarActions", () => {
 
   it("waits until the last transition of any star is over", async () => {
     const { hass, callService } = fakeHass();
-    const run = createStarActions(
-      { starActions: [undefined, dim(35, 20), dim(5, 4)], onComplete: dim(1, 300) },
+    const run = createRitualActions(
+      { actions: [undefined, dim(35, 20), dim(5, 4)], onComplete: dim(1, 300) },
       hass,
       vi.fn(),
     );
@@ -81,7 +81,8 @@ describe("createStarActions", () => {
     const first = fakeHass();
     const later = fakeHass();
     let hass = first.hass;
-    const running = createStarActions(config, () => hass(), vi.fn())({ order: 3, complete: true });
+    const ritual = createRitualActions(config, () => hass(), vi.fn());
+    const running = ritual({ order: 3, complete: true });
     await vi.advanceTimersByTimeAsync(0);
     hass = later.hass;
     await settle(running);
@@ -92,10 +93,10 @@ describe("createStarActions", () => {
   it("reports each failure and still runs on_complete", async () => {
     const { hass, names } = fakeHass(["light.third", "script.complete"]);
     const onFailure = vi.fn();
-    await settle(createStarActions(config, hass, onFailure)({ order: 3, complete: true }));
+    await settle(createRitualActions(config, hass, onFailure)({ order: 3, complete: true }));
     expect(names()).toEqual(["light.third", "script.complete"]);
     expect(onFailure.mock.calls).toEqual([
-      [{ slot: { kind: "star", order: 3 }, action: config.starActions[2], error: "light.third failed" }],
+      [{ slot: { kind: "figure", order: 3 }, action: config.actions[2], error: "light.third failed" }],
       [{ slot: { kind: "complete" }, action: config.onComplete, error: "script.complete failed" }],
     ]);
   });
@@ -106,7 +107,7 @@ describe("createStarActions", () => {
     const onFailure = vi.fn(() => {
       throw new Error("listener failed");
     });
-    const running = createStarActions(config, hass, onFailure)({ order: 3, complete: true });
+    const running = createRitualActions(config, hass, onFailure)({ order: 3, complete: true });
     await expect(settle(running)).resolves.toBeUndefined();
     expect(names()).toEqual(["light.third", "script.complete"]);
     expect(warn).toHaveBeenCalled();

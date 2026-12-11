@@ -27,7 +27,7 @@ const createScene = (
 
 const fakeAudio = () => {
   const audio = {
-    starBell: vi.fn(),
+    figureBell: vi.fn(),
     lullaby: vi.fn(),
     stopLullaby: vi.fn(),
     suspend: vi.fn(),
@@ -207,7 +207,7 @@ describe("scene", () => {
       { order: 2, complete: false },
       { order: 3, complete: true },
     ]);
-    expect(audio.starBell.mock.calls).toEqual([[1], [2], [3]]);
+    expect(audio.figureBell.mock.calls).toEqual([[1], [2], [3]]);
     await scene.updateComplete;
     expect(scene.shadowRoot?.querySelectorAll(".is-on")).toHaveLength(3);
 
@@ -266,7 +266,7 @@ describe("scene", () => {
       scene.tapFigure(index);
     });
     vi.advanceTimersByTime(TIMELINE.ending);
-    expect(silent.audio.starBell).not.toHaveBeenCalled();
+    expect(silent.audio.figureBell).not.toHaveBeenCalled();
     expect(silent.audio.lullaby).not.toHaveBeenCalled();
     scene.close();
 
@@ -277,7 +277,7 @@ describe("scene", () => {
       second.tapFigure(index);
     });
     vi.advanceTimersByTime(TIMELINE.ending);
-    expect(bells.audio.starBell).toHaveBeenCalledTimes(3);
+    expect(bells.audio.figureBell).toHaveBeenCalledTimes(3);
     expect(bells.audio.lullaby).not.toHaveBeenCalled();
   });
 

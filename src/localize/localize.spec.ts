@@ -37,13 +37,13 @@ describe("localize", () => {
 
   it("prefers a theme's own texts, and falls back to the shared ones", () => {
     expect(createLocalize("nl", "jungle")("card.title")).toBe("Slaapjungle");
-    expect(createLocalize("de", "jungle")("scene.warning_star", { n: 2 })).toBe("Tier 2");
+    expect(createLocalize("de", "jungle")("scene.warning_figure", { n: 2 })).toBe("Tier 2");
     expect(createLocalize("nl", "jungle")("scene.close")).toBe("Sluiten");
     expect(createLocalize("nl", "stars")("card.title")).toBe("Slaapsterretjes");
   });
 
   it("speaks of animals in every theme with animals, and of stars otherwise", () => {
-    const label = (theme: ThemeName) => createLocalize("en", theme)("editor.star_1");
+    const label = (theme: ThemeName) => createLocalize("en", theme)("editor.action_1");
     expect(THEME_NAMES.map(label)).toEqual(
       THEME_NAMES.map((theme) => `Action for the 1st ${THEME_FIGURES[theme].slice(0, -1)}`),
     );
@@ -101,7 +101,7 @@ describe("localize", () => {
   });
 
   it("leaves unknown placeholders alone", () => {
-    expect(createLocalize("en")("scene.warning_star", {})).toBe("Star {n}");
+    expect(createLocalize("en")("scene.warning_figure", {})).toBe("Star {n}");
   });
 
   it.each(Object.entries(languages))("%s has the same keys as English", (_, strings) => {

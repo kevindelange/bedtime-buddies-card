@@ -4,7 +4,7 @@ import { themeList } from "../config/validate";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
 
-/** ha-form cannot address list items: `star_actions[0..2]` become `star_1..star_3`. */
+/** ha-form cannot address list items: `actions[0..2]` become `action_1..action_3`. */
 export interface EditorFormData {
   themes?: ThemeName[];
   title?: string;
@@ -17,9 +17,9 @@ export interface EditorFormData {
   lullaby?: boolean;
   vibration?: boolean;
   auto_close?: number;
-  star_1?: ActionConfig;
-  star_2?: ActionConfig;
-  star_3?: ActionConfig;
+  action_1?: ActionConfig;
+  action_2?: ActionConfig;
+  action_3?: ActionConfig;
   on_complete?: ActionConfig;
 }
 
@@ -27,7 +27,7 @@ const TEXT_KEYS = ["title", "subtitle", "child_name"] as const;
 const END_TEXT_KEYS = ["goodnight_text", "goodnight_subtext"] as const;
 /** All true by default (see DEFAULTS). */
 const TOGGLE_KEYS = ["sound", "lullaby", "vibration"] as const;
-export const STAR_KEYS = ["star_1", "star_2", "star_3"] as const;
+export const ACTION_KEYS = ["action_1", "action_2", "action_3"] as const;
 
 /** Every key the editor writes; other keys (written in YAML) are kept as they are. */
 const MANAGED_KEYS: ReadonlySet<string> = new Set([
@@ -36,8 +36,10 @@ const MANAGED_KEYS: ReadonlySet<string> = new Set([
   ...END_TEXT_KEYS,
   ...TOGGLE_KEYS,
   "auto_close",
-  "star_actions",
+  "actions",
   "on_complete",
+  // The name of `actions` before 1.1.0, an error now: any change in the editor takes it out.
+  "star_actions",
 ]);
 
 export interface EndTextDefaults {
@@ -71,18 +73,18 @@ export const configToFormData = (
     ["lullaby", config.lullaby ?? DEFAULTS.lullaby],
     ["vibration", config.vibration ?? DEFAULTS.vibration],
     ["auto_close", config.auto_close ?? DEFAULTS.autoCloseMinutes],
-    ...STAR_KEYS.map((key, index): Entry => [key, config.star_actions?.[index]]),
+    ...ACTION_KEYS.map((key, index): Entry => [key, config.actions?.[index]]),
     ["on_complete", config.on_complete],
   ];
   return Object.fromEntries(entries.filter(isSet));
 };
 
 /**
- * Up to the last star with an action. An empty one before it stays, as null, so the stars after
+ * Up to the last tap with an action. An empty one before it stays, as null, so the actions after
  * it keep their place.
  */
-const usedStarActions = (data: EditorFormData): (ActionConfig | null)[] => {
-  const actions = STAR_KEYS.map((key) => (isEmptyAction(data[key]) ? null : data[key] ?? null));
+const usedActions = (data: EditorFormData): (ActionConfig | null)[] => {
+  const actions = ACTION_KEYS.map((key) => (isEmptyAction(data[key]) ? null : data[key] ?? null));
   const length = Math.max(0, ...actions.map((action, index) => (action === null ? 0 : index + 1)));
   return actions.slice(0, length);
 };
@@ -121,8 +123,8 @@ export const formDataToConfig = (
 
   if (data.auto_close !== undefined && data.auto_close > 0) config.auto_close = data.auto_close;
 
-  const starActions = usedStarActions(data);
-  if (starActions.length > 0) config.star_actions = starActions;
+  const actions = usedActions(data);
+  if (actions.length > 0) config.actions = actions;
 
   const onComplete = data.on_complete;
   if (onComplete && !isEmptyAction(onComplete)) config.on_complete = onComplete;

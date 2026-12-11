@@ -98,7 +98,7 @@ afterEach(() => {
 describe("audio engine", () => {
   it("fades out the lullaby, and only the lullaby", () => {
     const { engine, context } = createEngine();
-    engine.starBell(1);
+    engine.figureBell(1);
     const bells = outputsOf(context);
     engine.lullaby();
     const lullaby = outputsOf(context).slice(bells.length);

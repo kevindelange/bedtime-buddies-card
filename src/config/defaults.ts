@@ -32,7 +32,7 @@ export const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "lullaby",
   "vibration",
   "auto_close",
-  "star_actions",
+  "actions",
   "on_complete",
   // Keys Home Assistant itself adds to card configs.
   "grid_options",
