@@ -104,7 +104,7 @@ describe("validateConfig", () => {
     expect(config.starActions[1]).toBeUndefined();
     expect(config.onComplete).toBeUndefined();
     expect(warnings).toEqual([
-      "star_actions (star 2): no action chosen yet, so it does nothing.",
+      "star_actions (action 2): no action chosen yet, so it does nothing.",
       "on_complete: no action chosen yet, so it does nothing.",
     ]);
   });
@@ -131,12 +131,12 @@ describe("validateConfig", () => {
     [{ ...base, auto_close: -1 }, /"auto_close"/],
     [{ ...base, auto_close: "5" }, /"auto_close"/],
     [{ ...base, star_actions: {} }, /must be a list/],
-    [{ ...base, star_actions: [null, null, null, null] }, /4 items, but there are only 3 stars/],
-    [{ ...base, star_actions: ["light.turn_on"] }, /star_actions \(star 1\) must be an action/],
+    [{ ...base, star_actions: [null, null, null, null] }, /4 items, but there are only 3 \(/],
+    [{ ...base, star_actions: ["light.turn_on"] }, /star_actions \(action 1\) must be an action/],
     [{ ...base, star_actions: [{}] }, /needs an "action" key/],
     [
       { ...base, star_actions: [null, { action: "toggle" }] },
-      /star_actions \(star 2\): action "toggle"/,
+      /star_actions \(action 2\): action "toggle"/,
     ],
     [
       { ...base, on_complete: { action: "navigate", navigation_path: "/" } },

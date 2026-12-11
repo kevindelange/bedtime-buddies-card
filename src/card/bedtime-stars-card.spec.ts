@@ -56,7 +56,7 @@ describe("bedtime-stars-card", () => {
     const card = document.createElement("bedtime-stars-card");
     expect(() => {
       card.setConfig({ type: "custom:bedtime-stars-card", star_actions: [{}, {}, {}, {}] });
-    }).toThrow(/only 3 stars/);
+    }).toThrow(/only 3 \(one per star or animal\)/);
   });
 
   it("shows translated default texts and custom texts", async () => {

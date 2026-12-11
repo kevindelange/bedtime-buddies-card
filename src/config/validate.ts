@@ -130,13 +130,12 @@ const starActions = (
     throw new Error(`"star_actions" must be a list of up to ${FIGURE_COUNT} actions.`);
   }
   if (value.length > FIGURE_COUNT) {
-    throw new Error(
-      `"star_actions" has ${value.length} items, but there are only ${FIGURE_COUNT} stars.`,
-    );
+    throw new Error(`"star_actions" has ${value.length} items, but there are only `
+      + `${FIGURE_COUNT} (one per star or animal).`);
   }
   const items = value as unknown[];
   const star = (index: number): ActionConfig | undefined =>
-    validateAction(items[index], `star_actions (star ${index + 1})`, warnings);
+    validateAction(items[index], `star_actions (action ${index + 1})`, warnings);
   return [star(0), star(1), star(2)];
 };
 
