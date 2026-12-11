@@ -27,7 +27,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - A bell or the lullaby that was still playing when you closed the screen, or went back to pick another theme, no longer goes on afterwards.
-- The sounds no longer crackle now and then on a busy phone: they are recorded once, as soon as the screen opens for the first time.
+- The bells and the lullaby no longer crackle now and then on a busy phone: the card now prepares them in the background when the screen opens, instead of making every sound while it plays. Nothing is ever recorded with the microphone.
 
 ## [1.0.1] - 2026-12-08
 
