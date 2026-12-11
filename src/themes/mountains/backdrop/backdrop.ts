@@ -53,6 +53,9 @@ const shoreTrees = (() => {
 const MEADOW = `M${LEFT} 456C-300 444 60 466 200 454S640 444 ${LEFT + WIDTH} 458V1300H${LEFT}Z`;
 const SLOPE = `M${LEFT} 620C-200 596 80 612 200 606S600 592 ${LEFT + WIDTH} 616V1300H${LEFT}Z`;
 
+/** Below the bottom of the tallest phones (21:9), so the big spruces at the edges reach it. */
+const EDGE_TREE_BASE = 920;
+
 /** x, base and height; only beside the viewBox, for wide screens. */
 const ALONG_THE_MEADOW = [
   [-200, 510, 300],
@@ -74,8 +77,8 @@ const landscape = svg`
   </g>
   <path d=${SLOPE} fill="#11163e"></path>
   <g fill="#0b0e2c">
-    ${renderSpruce(-14, 800, 660, 0.15)}
-    ${renderSpruce(414, 800, 600, 0.15)}
+    ${renderSpruce(-14, EDGE_TREE_BASE, EDGE_TREE_BASE - 140, 0.15)}
+    ${renderSpruce(414, EDGE_TREE_BASE, EDGE_TREE_BASE - 200, 0.15)}
   </g>
 `;
 
