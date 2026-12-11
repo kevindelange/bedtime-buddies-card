@@ -1,25 +1,31 @@
 import { warn } from "../utils/log";
-import {
-  BELL_ATTACK,
-  BELL_PARTIALS,
-  CHAIN,
-  FIGURE_BELL,
-  FIGURE_BELLS,
-  LULLABY_BELL,
-  LULLABY_FADE,
-  LULLABY_PAD,
-  lullabySchedule,
-} from "./music";
+import { createChain, impulseResponse } from "./chain";
+import { Instrument } from "./instrument";
+import { CHAIN, FIGURE_BELL, FIGURE_BELLS, LULLABY_FADE, LULLABY_SECONDS } from "./music";
+import { Recordings, type Sound } from "./recordings";
 
-const SILENCE = 0.0001;
+type SoundName = `bell ${number}` | "lullaby";
 
-interface Tone {
-  frequency: number;
-  at: number;
-  attack: number;
-  duration: number;
-  peak: number;
-}
+/** In the order they are needed: the first bell is ready first. */
+const SOUNDS: readonly Sound<SoundName>[] = [
+  ...FIGURE_BELLS.map((frequency, index): Sound<SoundName> => ({
+    name: `bell ${index + 1}`,
+    seconds: FIGURE_BELL.duration + CHAIN.reverbSeconds,
+    play: (instrument) => {
+      instrument.bell(frequency, 0, FIGURE_BELL);
+    },
+  })),
+  {
+    name: "lullaby",
+    seconds: LULLABY_SECONDS + CHAIN.reverbSeconds,
+    play: (instrument) => {
+      instrument.lullaby(0);
+    },
+  },
+];
+
+/** Seconds ahead, so a sound is set up before it starts. */
+const LEAD = 0.05;
 
 type AudioContextClass = typeof AudioContext;
 
@@ -33,31 +39,16 @@ const audioContextClass = (): AudioContextClass | undefined => {
 };
 
 export class AudioEngine {
-  private readonly input: GainNode;
+  /** Where live sound goes in; recordings already went through it. */
+  private readonly chain: AudioNode;
+  private readonly recordings: Recordings<SoundName>;
   /** The lullaby has a volume of its own, so it can be stopped while it plays. */
   private lullabyVolume: GainNode | undefined;
 
   private constructor(private readonly context: AudioContext) {
-    const master = context.createGain();
-    master.gain.value = CHAIN.masterGain;
-
-    const lowpass = context.createBiquadFilter();
-    lowpass.type = "lowpass";
-    lowpass.frequency.value = CHAIN.lowpassHz;
-    lowpass.Q.value = CHAIN.lowpassQ;
-
-    const dry = context.createGain();
-    dry.gain.value = CHAIN.dryGain;
-
-    const reverb = context.createConvolver();
-    reverb.buffer = this.impulseResponse(CHAIN.reverbSeconds);
-    const wet = context.createGain();
-    wet.gain.value = CHAIN.wetGain;
-
-    master.connect(lowpass);
-    lowpass.connect(dry).connect(context.destination);
-    lowpass.connect(reverb).connect(wet).connect(context.destination);
-    this.input = master;
+    const impulse = impulseResponse(context);
+    this.chain = createChain(context, impulse);
+    this.recordings = new Recordings(context.sampleRate, impulse, SOUNDS);
   }
 
   static create(): AudioEngine | undefined {
@@ -89,47 +80,18 @@ export class AudioEngine {
     if (this.context.state === "running") void this.context.suspend().catch(() => undefined);
   }
 
-  private bell(
-    frequency: number,
-    at: number,
-    duration: number,
-    volume: number,
-    output: AudioNode = this.input,
-  ): void {
-    BELL_PARTIALS.forEach((partial) => {
-      this.tone({
-        frequency: frequency * partial.ratio,
-        at,
-        attack: BELL_ATTACK,
-        duration: duration * partial.duration,
-        peak: volume * partial.volume,
-      }, output);
-    });
-  }
-
   figureBell(order: number): void {
     const frequency = FIGURE_BELLS[order - 1];
     if (frequency === undefined) return;
-    this.bell(frequency, this.context.currentTime + 0.01, FIGURE_BELL.duration, FIGURE_BELL.volume);
+    this.play(`bell ${order}`, (instrument, at) => {
+      instrument.bell(frequency, at, FIGURE_BELL);
+    });
   }
 
   lullaby(): void {
     this.stopLullaby(0);
-    const volume = this.context.createGain();
-    volume.connect(this.input);
-    this.lullabyVolume = volume;
-    const start = this.context.currentTime + 0.05;
-    lullabySchedule().forEach(({ frequency, time }) => {
-      this.bell(frequency, start + time, LULLABY_BELL.duration, LULLABY_BELL.volume, volume);
-    });
-    LULLABY_PAD.frequencies.forEach((frequency) => {
-      this.tone({
-        frequency,
-        at: start,
-        attack: LULLABY_PAD.attack,
-        duration: LULLABY_PAD.duration,
-        peak: LULLABY_PAD.volume,
-      }, volume);
+    this.lullabyVolume = this.play("lullaby", (instrument, at) => {
+      instrument.lullaby(at);
     });
   }
 
@@ -144,33 +106,25 @@ export class AudioEngine {
     volume.gain.linearRampToValueAtTime(0, now + fadeSeconds);
   }
 
-  /** A sine with a linear attack and an exponential tail. Times in seconds. */
-  private tone({ frequency, at, attack, duration, peak }: Tone, output: AudioNode): void {
-    const end = at + duration;
-    const oscillator = this.context.createOscillator();
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    const gain = this.context.createGain();
-    // Exponential ramps cannot start from or reach 0.
-    gain.gain.setValueAtTime(SILENCE, at);
-    gain.gain.linearRampToValueAtTime(peak, at + attack);
-    gain.gain.exponentialRampToValueAtTime(SILENCE, end);
-    oscillator.connect(gain).connect(output);
-    oscillator.start(at);
-    oscillator.stop(end + 0.05);
-  }
-
-  /** Stereo noise that fades out with a cubic curve. */
-  private impulseResponse(seconds: number): AudioBuffer {
-    const length = Math.floor(this.context.sampleRate * seconds);
-    const buffer = this.context.createBuffer(2, length, this.context.sampleRate);
-    const noise = (): Float32Array<ArrayBuffer> =>
-      Float32Array.from({ length }, (_, sample) =>
-        (Math.random() * 2 - 1) * (1 - sample / length) ** 3);
-    [0, 1].forEach((channel) => {
-      buffer.copyToChannel(noise(), channel);
-    });
-    return buffer;
+  /**
+   * Plays the recording, or, until it is ready, the same sound live through the chain: never
+   * silence. Returns the sound's own volume.
+   */
+  private play(name: SoundName, playLive: (instrument: Instrument, at: number) => void): GainNode {
+    const at = this.context.currentTime + LEAD;
+    const volume = this.context.createGain();
+    const recording = this.recordings.get(name);
+    if (recording) {
+      volume.connect(this.context.destination);
+      const source = this.context.createBufferSource();
+      source.buffer = recording;
+      source.connect(volume);
+      source.start(at);
+    } else {
+      volume.connect(this.chain);
+      playLive(new Instrument(this.context, volume), at);
+    }
+    return volume;
   }
 }
 

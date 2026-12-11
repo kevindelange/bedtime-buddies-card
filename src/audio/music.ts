@@ -8,11 +8,17 @@ export const NOTE = {
   G5: 783.99,
 } as const;
 
+/** Seconds and peak volume. */
+export interface BellSound {
+  duration: number;
+  volume: number;
+}
+
 export const FIGURE_BELLS = [NOTE.C5, NOTE.E5, NOTE.G5] as const;
-export const FIGURE_BELL = { duration: 2.6, volume: 0.34 } as const;
+export const FIGURE_BELL: BellSound = { duration: 2.6, volume: 0.34 };
 
 export const LULLABY_BEAT = 0.62;
-export const LULLABY_BELL = { duration: 2.4, volume: 0.19 } as const;
+export const LULLABY_BELL: BellSound = { duration: 2.4, volume: 0.19 };
 
 /** Seconds: quick, but without a click. */
 export const LULLABY_FADE = 0.4;
@@ -68,3 +74,9 @@ export const CHAIN = {
 /** Start times in seconds. */
 export const lullabySchedule = (): { frequency: number; time: number }[] =>
   LULLABY_NOTES.map((note) => ({ frequency: note.frequency, time: note.beat * LULLABY_BEAT }));
+
+/** Until the last bell and the pad are over, without the reverb. */
+export const LULLABY_SECONDS = Math.max(
+  ...lullabySchedule().map(({ time }) => time + LULLABY_BELL.duration),
+  LULLABY_PAD.duration,
+);
