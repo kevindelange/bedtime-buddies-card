@@ -2,7 +2,7 @@
 
 A bedtime ritual for young children, on your [Home Assistant](https://www.home-assistant.io/) dashboard.
 
-Your child says goodnight to three bedtime buddies, one by one. In the stars theme, your child looks out of the bedroom window and wakes up three sleepy stars, so they can watch over your child all night; in the jungle and the mountains, your child tucks in three animals. Every buddy can run a Home Assistant action of your choice, such as dimming the lights. When all three are done, a lullaby plays and the moon falls asleep, while the stars, the fireflies or the northern lights keep watch.
+Your child says goodnight to three bedtime buddies, one by one. Every buddy can run a Home Assistant action of your choice, such as dimming the lights, so the room gets a little calmer with each one. When all three are done, a lullaby plays and the scene settles down for the night.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars outside the bedroom window one by one, until the moon and the sloth fall asleep" width="300">
@@ -24,15 +24,15 @@ If your child likes to help out at bedtime too, I hope it works as well for you.
 
 ## Features
 
-- **Made for small hands.** It fills the screen, so scrolling, zooming and swiping cannot break it. A tap, a long press or a swipe on a star or an animal all count.
-- **An optional action for each tap.** The stars and animals can be tapped in any order: the first one runs the first action, the second one the second action, and so on.
+- **Made for small hands.** It fills the screen, so scrolling, zooming and swiping cannot break it. A tap, a long press or a swipe on a buddy all count.
+- **An optional action for each tap.** The buddies can be tapped in any order: the first one runs the first action, the second one the second action, and so on.
 - **One more action at the end**, when all three are done.
 - **Three themes.** Wake three sleeping stars; tuck in a tiger cub, a monkey and a toucan in a big jungle tree, while fireflies keep watch; or tuck in a bear cub, a moose and a beaver in the mountains, while the northern lights keep watch. Turn on more than one, and you pick one each time you open it; the arrow at the top left takes you back to pick another.
 - **Gentle sound.** Soft bells and a short lullaby. No audio files, so it also works offline.
 - **A short vibration per tap** in the Home Assistant app (Android and iPhone) and in Android browsers.
 - **Only a parent closes it.** It closes with the button at the top right. The back button and Escape do nothing while it is open.
 - **Six languages**: English, Dutch, German, French, Spanish and Italian, following your Home Assistant language. The visual editor is translated too.
-- **Reduced motion.** With reduced motion turned on in your phone's settings, nothing bounces or floats: the stars fade in and the animals simply fall asleep.
+- **Reduced motion.** With reduced motion turned on in your phone's settings, nothing bounces or floats.
 
 ## Installation
 
