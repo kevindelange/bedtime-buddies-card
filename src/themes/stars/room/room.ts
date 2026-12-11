@@ -78,11 +78,12 @@ const town = svg`
       <path d="M${x} ${SILL} V${SILL - height} L${x + width / 2} ${SILL - height - gable * 0.6}
         L${x + width} ${SILL - height} V${SILL} Z"></path>`)}
   </g>
-  ${atLevel("town-lights", svg`<g fill="#ffd977">
-    ${HOUSES.map(([x, height, width]) => svg`
-      <rect x=${x + width * 0.3} y=${SILL - height + 10} width="7" height="8" rx="1.5"></rect>`)}
-  </g>`)}
 `;
+
+const townLights = atLevel("town-lights", svg`<g fill="#ffd977">
+  ${HOUSES.map(([x, height, width]) => svg`
+    <rect x=${x + width * 0.3} y=${SILL - height + 10} width="7" height="8" rx="1.5"></rect>`)}
+</g>`);
 
 /** A straight panel, gathered in soft folds: light and shade, no lines. */
 const curtain = (flip: boolean) => svg`
@@ -133,23 +134,30 @@ const defs = svg`
  */
 export const renderRoom = ({ done, phase }: SceneProgress): TemplateResult => {
   const asleep = reached(phase, "settled");
-  return renderLandscape(svg`
-  ${defs}
-  <rect x="0" y="0" width="400" height=${SILL} fill="url(#stars-outside)"></rect>
-  ${sky}
-  ${town}
-  ${room("url(#stars-wall)")}
-  ${frame("#f8f6f1")}
-  <rect x="34" y=${SILL} width="332" height="12" fill="#f3efe6"></rect>
-  <rect x="34" y=${SILL + 12} width="332" height="9" rx="2" fill="#cfc8b9"></rect>
-  ${curtain(false)} ${curtain(true)}
-  <g opacity=${DUSK}>${room("#0e0a05")}</g>
-  ${atLevel("night", room("#0c0f22"))}
-  ${atLevel("lamp", room("url(#stars-lamp)"))}
-  <g opacity=".24">${frame("#d2d8f6")}</g>
-  <rect x="46" y=${SILL} width="308" height="12" fill="#c3ccf4" opacity=".3"></rect>
-  <rect x="46" y=${SILL + 21} width="308" height="20" fill="url(#stars-sill-shadow)"></rect>
-  ${renderSloth({ x: 112, y: SILL + 7 }, asleep)}
-  ${when(asleep, () => sleepingZ({ x: 140, y: SILL - 117 }))}
-`, { "lamp": lampLevel(done), "night": nightLevel(done), "town-lights": townLightsLevel(done) });
+  return renderLandscape([
+    svg`
+      ${defs}
+      <rect x="0" y="0" width="400" height=${SILL} fill="url(#stars-outside)"></rect>
+      ${sky}
+      ${town}
+    `,
+    townLights,
+    svg`
+      ${room("url(#stars-wall)")}
+      ${frame("#f8f6f1")}
+      <rect x="34" y=${SILL} width="332" height="12" fill="#f3efe6"></rect>
+      <rect x="34" y=${SILL + 12} width="332" height="9" rx="2" fill="#cfc8b9"></rect>
+      ${curtain(false)} ${curtain(true)}
+      <g opacity=${DUSK}>${room("#0e0a05")}</g>
+    `,
+    atLevel("night", room("#0c0f22")),
+    atLevel("lamp", room("url(#stars-lamp)")),
+    svg`
+      <g opacity=".24">${frame("#d2d8f6")}</g>
+      <rect x="46" y=${SILL} width="308" height="12" fill="#c3ccf4" opacity=".3"></rect>
+      <rect x="46" y=${SILL + 21} width="308" height="20" fill="url(#stars-sill-shadow)"></rect>
+      ${renderSloth({ x: 112, y: SILL + 7 }, asleep)}
+      ${when(asleep, () => sleepingZ({ x: 140, y: SILL - 117 }))}
+    `,
+  ], { "lamp": lampLevel(done), "night": nightLevel(done), "town-lights": townLightsLevel(done) });
 };

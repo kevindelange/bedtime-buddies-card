@@ -6,6 +6,7 @@ import {
   byFiguresDone,
   dusk,
   duskLevel,
+  type Layer,
   LEFT,
   renderLandscape,
   type SkyStar,
@@ -63,9 +64,7 @@ const ALONG_THE_MEADOW = [
   [1040, 510, 300],
 ] as const;
 
-const landscape = svg`
-  ${renderRidge(FAR, "#454a8c", "#d4d6f6", 290)}
-  ${renderRidge(NEAR, "#2c3070", "#b7bbe8", 330)}
+const valley = svg`
   <g fill="#161c4a">${shoreTrees}</g>
   ${lake}
   <path d=${MEADOW} fill="#1a2052"></path>
@@ -79,11 +78,7 @@ const landscape = svg`
   </g>
 `;
 
-/**
- * The last light on the peaks fades and the valley darkens with every animal that falls asleep;
- * at the end the northern lights come out to keep watch.
- */
-const drawing = svg`
+const sky = svg`
   <defs>
     <linearGradient id="mountains-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-400" x2="0"
       y2=${SHORE}>
@@ -103,13 +98,23 @@ const drawing = svg`
   </defs>
   <rect x=${LEFT} y="-400" width=${WIDTH} height=${SHORE + 400} fill="url(#mountains-sky)"></rect>
   ${skyStars([...SKY_STARS, ...WIDE_SKY_STARS])}
-  ${atLevel("alpenglow", svg`
-    <ellipse cx="200" cy="360" rx="420" ry="140" fill="url(#mountains-dusk-glow)"></ellipse>
-  `)}
-  ${aurora}
-  ${landscape}
-  ${dusk("#020414")}
 `;
 
+/**
+ * The last light on the peaks fades and the valley darkens with every animal that falls asleep;
+ * at the end the northern lights come out to keep watch.
+ */
+const layers: readonly Layer[] = [
+  sky,
+  atLevel("alpenglow", svg`
+    <ellipse cx="200" cy="360" rx="420" ry="140" fill="url(#mountains-dusk-glow)"></ellipse>
+  `),
+  aurora,
+  ...renderRidge(FAR, "#454a8c", "#d4d6f6", 290),
+  ...renderRidge(NEAR, "#2c3070", "#b7bbe8", 330),
+  valley,
+  dusk("#020414"),
+];
+
 export const renderBackdrop = ({ done }: SceneProgress): TemplateResult =>
-  renderLandscape(drawing, { alpenglow: alpenglowLevel(done), dusk: duskLevel(done) });
+  renderLandscape(layers, { alpenglow: alpenglowLevel(done), dusk: duskLevel(done) });

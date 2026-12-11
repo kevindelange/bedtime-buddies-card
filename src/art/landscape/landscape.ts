@@ -1,4 +1,4 @@
-import { html, svg, type SVGTemplateResult, type TemplateResult } from "lit";
+import { html, nothing, svg, type SVGTemplateResult, type TemplateResult } from "lit";
 
 import { FIGURE_COUNT } from "../../config/defaults";
 import { range } from "../../utils/numbers";
@@ -46,17 +46,34 @@ export const skyStars = (stars: readonly SkyStar[]): SVGTemplateResult => svg`
 /** How far the landscape has darkened, by the number of figures done; see `dusk`. */
 export const duskLevel = byFiguresDone([0, 0.12, 0.22, 0.3]);
 
-/**
- * Shows `content` as bright as the level of that name, and eases to every new level; the levels
- * are set by renderLandscape.
- */
-export const atLevel = (name: string, content: SVGTemplateResult): SVGTemplateResult =>
-  svg`<g class="fades" style="opacity:var(--${name})">${content}</g>`;
+/** A part of a landscape that is as bright as the level of that name; see renderLandscape. */
+export interface Level {
+  level: string;
+  drawing: SVGTemplateResult;
+}
+
+/** A landscape is drawn as a stack of these, back to front. */
+export type Layer = SVGTemplateResult | Level;
+
+export const atLevel = (level: string, drawing: SVGTemplateResult): Level => ({ level, drawing });
 
 /** Darkens the whole landscape a little more with every figure done (level `dusk`). */
-export const dusk = (color: string): SVGTemplateResult => atLevel("dusk", svg`
+export const dusk = (color: string): Level => atLevel("dusk", svg`
   <rect x=${LEFT} y="-400" width=${WIDTH} height="1700" fill=${color}></rect>
 `);
+
+const isLevel = (layer: Layer): layer is Level => "level" in layer;
+
+/** Every layer is an <svg> of its own, the same size, so they line up. */
+const renderLayer = (layer: Layer): TemplateResult => {
+  const { level, drawing } = isLevel(layer) ? layer : { level: undefined, drawing: layer };
+  return html`
+    <svg class=${level ? "fades" : nothing} viewBox=${VIEWBOX_ATTRIBUTE}
+      preserveAspectRatio="xMidYMid meet" style=${level ? `opacity:var(--${level})` : nothing}>
+      ${drawing}
+    </svg>
+  `;
+};
 
 /**
  * Behind the foreground and drawn like it (`meet`), so the two line up; the drawing reaches past
@@ -64,15 +81,16 @@ export const dusk = (color: string): SVGTemplateResult => atLevel("dusk", svg`
  *
  * What changes with every figure done, such as the last light or the dusk, is a level: set here
  * as a custom property (`{ dusk: 0.12 }` becomes `--dusk`) and shown with `atLevel("dusk", …)`.
- * So the drawing itself never changes.
+ * So the drawing itself never changes. A level is a layer of its own, so a phone fades it as a
+ * whole: inside one <svg> it drew the whole landscape again in every frame of the fade, and on
+ * Android what it could not draw in time flashed black.
  */
 export const renderLandscape = (
-  drawing: SVGTemplateResult,
+  layers: readonly Layer[],
   levels: Readonly<Record<string, number>> = {},
 ): TemplateResult => html`
-  <svg class="landscape" viewBox=${VIEWBOX_ATTRIBUTE} preserveAspectRatio="xMidYMid meet"
-    aria-hidden="true" style=${Object.entries(levels).map(([name, value]) => `--${name}:${value}`)
-      .join(";")}>
-    ${drawing}
-  </svg>
+  <div class="landscape" aria-hidden="true"
+    style=${Object.entries(levels).map(([name, value]) => `--${name}:${value}`).join(";")}>
+    ${layers.map(renderLayer)}
+  </div>
 `;
