@@ -56,7 +56,7 @@ Requires Home Assistant 2024.8 or newer.
 Edit your dashboard, add a card and search for **Bedtime Stars**. On the dashboard it is a slim button that opens the stars:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/card.png" alt="The dashboard card: Bedtime stars, Let the stars shine together" width="420">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/card.png" alt="The dashboard card: Bedtime stars, Let the stars shine together" width="422">
 </p>
 
 Everything can be set in the visual editor:
