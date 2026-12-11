@@ -6,18 +6,27 @@
     "subtitle": "Laat samen de sterren schijnen",
     "open": "Slaapsterretjes openen"
   },
-  "game": {
+  "theme_names": {
+    "stars": "Sterren",
+    "jungle": "Jungle",
+    "mountains": "Bergen"
+  },
+  "scene": {
     "dialog": "Slaapsterretjes",
     "close": "Sluiten",
+    "choose": "Kies een thema",
+    "back": "Kies een ander thema",
     "goodnight_name": "Slaap lekker, {name}",
     "watching": "De sterren passen op je",
     "warning_button": "Sommige acties zijn mislukt",
     "warning_title": "Niet elke actie is gelukt",
     "warning_text": "Je kind heeft niets gemerkt. Details staan in de console van de browser.",
-    "warning_star": "Ster {n}",
+    "warning_figure": "Ster {n}",
     "warning_complete": "Als alle sterren aan zijn"
   },
   "editor": {
+    "themes": "Thema's",
+    "themes_helper": "Met meer dan één thema kies je er elke keer bij het openen een.",
     "title": "Titel",
     "subtitle": "Ondertitel",
     "card_texts": "Dashboardkaart",
@@ -35,10 +44,48 @@
     "auto_close_helper": "Bij 0 blijft het scherm open tot een ouder het sluit.",
     "feedback": "Geluid en trillen",
     "action": "Actie",
-    "star_1": "Actie bij de 1e ster",
-    "star_2": "Actie bij de 2e ster",
-    "star_3": "Actie bij de 3e ster",
+    "action_1": "Actie bij de 1e ster",
+    "action_2": "Actie bij de 2e ster",
+    "action_3": "Actie bij de 3e ster",
     "on_complete": "Als alle sterren aan zijn",
     "actions_helper": "De sterren mogen in elke volgorde aan. De eerste ster die aangaat start de eerste actie."
+  },
+  "animals": {
+    "card": {
+      "subtitle": "Stop samen de dieren in"
+    },
+    "scene": {
+      "warning_figure": "Dier {n}",
+      "warning_complete": "Als alle dieren slapen"
+    },
+    "editor": {
+      "action_1": "Actie bij het 1e dier",
+      "action_2": "Actie bij het 2e dier",
+      "action_3": "Actie bij het 3e dier",
+      "on_complete": "Als alle dieren slapen",
+      "actions_helper": "De dieren mogen in elke volgorde worden ingestopt. Het eerste dier dat in slaap valt, start de eerste actie."
+    }
+  },
+  "themes": {
+    "jungle": {
+      "card": {
+        "title": "Slaapjungle",
+        "open": "Slaapjungle openen"
+      },
+      "scene": {
+        "dialog": "Slaapjungle",
+        "watching": "De vuurvliegjes passen op je"
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Slaapbergen",
+        "open": "Slaapbergen openen"
+      },
+      "scene": {
+        "dialog": "Slaapbergen",
+        "watching": "Het noorderlicht past op je"
+      }
+    }
   }
 }

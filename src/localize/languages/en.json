@@ -6,18 +6,27 @@
     "subtitle": "Let the stars shine together",
     "open": "Open bedtime stars"
   },
-  "game": {
+  "theme_names": {
+    "stars": "Stars",
+    "jungle": "Jungle",
+    "mountains": "Mountains"
+  },
+  "scene": {
     "dialog": "Bedtime stars",
     "close": "Close",
+    "choose": "Choose a theme",
+    "back": "Choose another theme",
     "goodnight_name": "Sleep tight, {name}",
     "watching": "The stars are watching over you",
     "warning_button": "Some actions failed",
     "warning_title": "Not every action worked",
     "warning_text": "Your child did not notice anything. Details are in the browser console.",
-    "warning_star": "Star {n}",
+    "warning_figure": "Star {n}",
     "warning_complete": "When all stars are on"
   },
   "editor": {
+    "themes": "Themes",
+    "themes_helper": "With more than one, you choose one each time the screen opens.",
     "title": "Title",
     "subtitle": "Subtitle",
     "card_texts": "Dashboard card",
@@ -35,10 +44,48 @@
     "auto_close_helper": "0 keeps the screen open until a parent closes it.",
     "feedback": "Sound and vibration",
     "action": "Action",
-    "star_1": "Action for the 1st star",
-    "star_2": "Action for the 2nd star",
-    "star_3": "Action for the 3rd star",
+    "action_1": "Action for the 1st star",
+    "action_2": "Action for the 2nd star",
+    "action_3": "Action for the 3rd star",
     "on_complete": "When all stars are on",
     "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
+  },
+  "animals": {
+    "card": {
+      "subtitle": "Tuck the animals in together"
+    },
+    "scene": {
+      "warning_figure": "Animal {n}",
+      "warning_complete": "When all animals are asleep"
+    },
+    "editor": {
+      "action_1": "Action for the 1st animal",
+      "action_2": "Action for the 2nd animal",
+      "action_3": "Action for the 3rd animal",
+      "on_complete": "When all animals are asleep",
+      "actions_helper": "Animals can be tucked in in any order. The first animal that falls asleep runs the first action."
+    }
+  },
+  "themes": {
+    "jungle": {
+      "card": {
+        "title": "Bedtime jungle",
+        "open": "Open bedtime jungle"
+      },
+      "scene": {
+        "dialog": "Bedtime jungle",
+        "watching": "The fireflies are watching over you"
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Bedtime mountains",
+        "open": "Open bedtime mountains"
+      },
+      "scene": {
+        "dialog": "Bedtime mountains",
+        "watching": "The northern lights are watching over you"
+      }
+    }
   }
 }

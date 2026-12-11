@@ -1,4 +1,17 @@
-export const STAR_COUNT = 3;
+/** Always three: three stars, or three animals in another theme. */
+export const FIGURE_COUNT = 3;
+
+/** The first is the default. Also the order in which they are offered. */
+export const THEME_NAMES = ["stars", "jungle", "mountains"] as const;
+
+export type ThemeName = (typeof THEME_NAMES)[number];
+
+/** What a theme's three figures are: its texts say "animal" where the default says "star". */
+export const THEME_FIGURES: Readonly<Record<ThemeName, "stars" | "animals">> = {
+  stars: "stars",
+  jungle: "animals",
+  mountains: "animals",
+};
 
 export const DEFAULTS = {
   sound: true,
@@ -9,6 +22,7 @@ export const DEFAULTS = {
 
 export const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "type",
+  "themes",
   "title",
   "subtitle",
   "child_name",
@@ -18,7 +32,7 @@ export const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "lullaby",
   "vibration",
   "auto_close",
-  "star_actions",
+  "actions",
   "on_complete",
   // Keys Home Assistant itself adds to card configs.
   "grid_options",

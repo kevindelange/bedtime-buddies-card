@@ -1,12 +1,12 @@
-/** Keeps every timer, so closing the game can stop them all. */
+/** Keeps every timer, so closing the scene can stop them all. */
 export class Timers {
   private readonly ids = new Set<ReturnType<typeof setTimeout>>();
 
-  set(callback: () => void, ms: number): void {
+  set(callback: () => void, delayMs: number): void {
     const id = setTimeout(() => {
       this.ids.delete(id);
       callback();
-    }, ms);
+    }, delayMs);
     this.ids.add(id);
   }
 
@@ -15,9 +15,5 @@ export class Timers {
       clearTimeout(id);
     });
     this.ids.clear();
-  }
-
-  get size(): number {
-    return this.ids.size;
   }
 }

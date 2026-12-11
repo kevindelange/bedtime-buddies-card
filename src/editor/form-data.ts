@@ -1,10 +1,12 @@
-import { DEFAULTS } from "../config/defaults";
+import { DEFAULTS, THEME_NAMES, type ThemeName } from "../config/defaults";
 import type { BedtimeStarsCardConfig } from "../config/types";
+import { themeList } from "../config/validate";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
 
-/** ha-form cannot address list items: `star_actions[0..2]` become `star_1..star_3`. */
+/** ha-form cannot address list items: `actions[0..2]` become `action_1..action_3`. */
 export interface EditorFormData {
+  themes?: ThemeName[];
   title?: string;
   subtitle?: string;
   child_name?: string;
@@ -15,36 +17,44 @@ export interface EditorFormData {
   lullaby?: boolean;
   vibration?: boolean;
   auto_close?: number;
-  star_1?: ActionConfig;
-  star_2?: ActionConfig;
-  star_3?: ActionConfig;
+  action_1?: ActionConfig;
+  action_2?: ActionConfig;
+  action_3?: ActionConfig;
   on_complete?: ActionConfig;
 }
 
 const TEXT_KEYS = ["title", "subtitle", "child_name"] as const;
-const STAR_KEYS = ["star_1", "star_2", "star_3"] as const;
-const FLAT_KEYS = [
+const END_TEXT_KEYS = ["goodnight_text", "goodnight_subtext"] as const;
+/** All true by default (see DEFAULTS). */
+const TOGGLE_KEYS = ["sound", "lullaby", "vibration"] as const;
+export const ACTION_KEYS = ["action_1", "action_2", "action_3"] as const;
+
+/** Every key the editor writes; other keys (written in YAML) are kept as they are. */
+const MANAGED_KEYS: ReadonlySet<string> = new Set([
+  "themes",
   ...TEXT_KEYS,
-  "goodnight_text",
-  "goodnight_subtext",
-  "sound",
-  "lullaby",
-  "vibration",
+  ...END_TEXT_KEYS,
+  ...TOGGLE_KEYS,
   "auto_close",
-  ...STAR_KEYS,
+  "actions",
   "on_complete",
-] as const;
-
-const isFilled = (value: unknown): boolean => typeof value === "string" && value.trim() !== "";
-
-const isEmptyAction = (value: unknown): boolean =>
-  value === undefined || value === null || (isRecord(value) && value["action"] === "none");
+  // The name of `actions` before 1.1.0, an error now: any change in the editor takes it out.
+  "star_actions",
+]);
 
 export interface EndTextDefaults {
   text: string;
   subtext: string;
 }
 
+type Entry = readonly [string, unknown];
+
+const isEmptyAction = (value: unknown): boolean =>
+  value === undefined || value === null || (isRecord(value) && value["action"] === "none");
+
+const isSet = ([, value]: Entry): boolean => value !== undefined && value !== null;
+
+/** Missing: the default, filled in so you can see where {name} goes. Empty: no line. */
 const endTextField = (value: string | null | undefined, fallback: string): string =>
   value === undefined ? fallback : (value ?? "");
 
@@ -52,64 +62,72 @@ export const configToFormData = (
   config: BedtimeStarsCardConfig,
   defaults: EndTextDefaults,
 ): EditorFormData => {
-  const data: Record<string, unknown> = {
-    // Filled in with the default, so you can see where {name} goes.
-    goodnight_text: endTextField(config.goodnight_text, defaults.text),
-    goodnight_subtext: endTextField(config.goodnight_subtext, defaults.subtext),
-    sound: config.sound ?? DEFAULTS.sound,
-    lullaby: config.lullaby ?? DEFAULTS.lullaby,
-    vibration: config.vibration ?? DEFAULTS.vibration,
-    auto_close: config.auto_close ?? DEFAULTS.autoCloseMinutes,
-  };
-  if (config.title !== undefined) data["title"] = config.title;
-  if (config.subtitle !== undefined) data["subtitle"] = config.subtitle;
-  if (config.child_name !== undefined) data["child_name"] = config.child_name;
-  STAR_KEYS.forEach((key, index) => {
-    const action = config.star_actions?.[index];
-    if (action) data[key] = action;
-  });
-  if (config.on_complete) data["on_complete"] = config.on_complete;
-  return data;
+  const entries: Entry[] = [
+    ["themes", [...themeList(config.themes)]],
+    ["title", config.title],
+    ["subtitle", config.subtitle],
+    ["child_name", config.child_name],
+    ["goodnight_text", endTextField(config.goodnight_text, defaults.text)],
+    ["goodnight_subtext", endTextField(config.goodnight_subtext, defaults.subtext)],
+    ["sound", config.sound ?? DEFAULTS.sound],
+    ["lullaby", config.lullaby ?? DEFAULTS.lullaby],
+    ["vibration", config.vibration ?? DEFAULTS.vibration],
+    ["auto_close", config.auto_close ?? DEFAULTS.autoCloseMinutes],
+    ...ACTION_KEYS.map((key, index): Entry => [key, config.actions?.[index]]),
+    ["on_complete", config.on_complete],
+  ];
+  return Object.fromEntries(entries.filter(isSet));
 };
 
-/** Keys the editor does not know (written in YAML) are kept. */
+/**
+ * Up to the last tap with an action. An empty one before it stays, as null, so the actions after
+ * it keep their place.
+ */
+const usedActions = (data: EditorFormData): (ActionConfig | null)[] => {
+  const actions = ACTION_KEYS.map((key) => (isEmptyAction(data[key]) ? null : data[key] ?? null));
+  const length = Math.max(0, ...actions.map((action, index) => (action === null ? 0 : index + 1)));
+  return actions.slice(0, length);
+};
+
+/** Writes only what differs from the defaults, to keep the YAML short. */
 export const formDataToConfig = (
   previous: BedtimeStarsCardConfig,
   data: EditorFormData,
   defaults: EndTextDefaults,
 ): BedtimeStarsCardConfig => {
-  const managed = new Set<string>([...FLAT_KEYS, "star_actions"]);
-  const config: Record<string, unknown> = Object.fromEntries(
-    Object.entries(previous).filter(([key]) => !managed.has(key)),
-  );
+  const config: BedtimeStarsCardConfig = {
+    ...Object.fromEntries(Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key))),
+    type: previous.type,
+  };
 
-  const values = data as Record<string, unknown>;
-  TEXT_KEYS.filter((key) => isFilled(values[key])).forEach((key) => {
-    config[key] = values[key];
+  // None ticked counts as the default, like a missing key.
+  const themes = themeList(data.themes);
+  if (themes.length > 1 || themes[0] !== THEME_NAMES[0]) config.themes = [...themes];
+
+  TEXT_KEYS.forEach((key) => {
+    const text = data[key];
+    if (text?.trim()) config[key] = text;
   });
-  // Only stored when changed, so the default keeps following the language. Cleared: "".
-  const endTexts = [
-    ["goodnight_text", defaults.text],
-    ["goodnight_subtext", defaults.subtext],
-  ] as const;
-  endTexts
-    .filter(([key]) => key in values)
-    .forEach(([key, fallback]) => {
-      const value = values[key];
-      const text = typeof value === "string" ? value.trim() : "";
-      if (text !== fallback) config[key] = text;
-    });
-  // Only what differs from the defaults, to keep the YAML short.
-  if (values["sound"] === false) config["sound"] = false;
-  if (values["lullaby"] === false) config["lullaby"] = false;
-  if (values["vibration"] === false) config["vibration"] = false;
-  const autoClose = values["auto_close"];
-  if (typeof autoClose === "number" && autoClose > 0) config["auto_close"] = autoClose;
 
-  const stars = STAR_KEYS.map((key) => (isEmptyAction(values[key]) ? null : values[key]));
-  const lastSet = stars.reduce<number>((last, star, index) => (star === null ? last : index), -1);
-  if (lastSet >= 0) config["star_actions"] = stars.slice(0, lastSet + 1);
-  if (!isEmptyAction(values["on_complete"])) config["on_complete"] = values["on_complete"];
+  // A default end text is not stored, so it keeps following the language. Cleared: "".
+  const endTextDefaults = { goodnight_text: defaults.text, goodnight_subtext: defaults.subtext };
+  END_TEXT_KEYS.forEach((key) => {
+    if (!(key in data)) return;
+    const text = data[key]?.trim() ?? "";
+    if (text !== endTextDefaults[key]) config[key] = text;
+  });
 
-  return config as unknown as BedtimeStarsCardConfig;
+  TOGGLE_KEYS.forEach((key) => {
+    if (data[key] === false) config[key] = false;
+  });
+
+  if (data.auto_close !== undefined && data.auto_close > 0) config.auto_close = data.auto_close;
+
+  const actions = usedActions(data);
+  if (actions.length > 0) config.actions = actions;
+
+  const onComplete = data.on_complete;
+  if (onComplete && !isEmptyAction(onComplete)) config.on_complete = onComplete;
+
+  return config;
 };

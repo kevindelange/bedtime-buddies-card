@@ -8,45 +8,58 @@
     <style>
       body {
         margin: 0;
-        background: #070b2a;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f5f5f5;
+        font: 16px system-ui, sans-serif;
+      }
+      button {
+        padding: 14px 22px;
+        border: none;
+        border-radius: 12px;
+        background: rgb(108, 99, 214);
+        color: white;
+        font: inherit;
+        cursor: pointer;
       }
     </style>
   </head>
   <body>
+    <button type="button" id="open">Open the scene</button>
     <script type="module">
       import { sharedAudioEngine } from "/src/audio/engine.ts";
+      import { THEME_NAMES } from "/src/config/defaults.ts";
       import { validateConfig } from "/src/config/validate.ts";
-      import { GAME_TAG } from "/src/game/game-screen.ts";
-      import { createLocalize } from "/src/localize/localize.ts";
+      import { SCENE_TAG } from "/src/scene/scene.ts";
+      import { THEMES } from "/src/themes/themes.ts";
 
-      // The game screen on its own, to play with. Actions, the editor and the Companion app
-      // are tested in Home Assistant. ?lang=nl for Dutch.
-      const language = new URLSearchParams(location.search).get("lang") ?? "en";
-      const { config } = validateConfig({ type: "custom:bedtime-stars-card", child_name: "Mila" });
+      // The scene on its own, to play with. Actions, the editor and the Companion app
+      // are tested in Home Assistant. Every theme is offered; ?themes=jungle for one, ?lang=nl for Dutch.
+      // It opens with a tap, as from the card: browsers allow audio only after one, and may skip history
+      // entries that a page added without one, so that the history guard goes back too far.
+      const query = new URLSearchParams(location.search);
+      const language = query.get("lang") ?? "en";
+      const { config } = validateConfig({
+        type: "custom:bedtime-stars-card",
+        child_name: "Mila",
+        themes: query.get("themes")?.split(",") ?? THEME_NAMES,
+      });
       const audio = sharedAudioEngine();
+      const button = document.querySelector("#open");
 
-      // Browsers only allow audio after a user gesture; in Home Assistant that is the tap on the card.
-      window.addEventListener("pointerdown", () => audio?.unlock(), true);
-
-      const start = () => {
-        const game = document.createElement(GAME_TAG);
-        game.config = config;
-        game.localize = createLocalize(language);
-        game.audio = audio;
-        game.onStar = (order, complete) => console.info(`Star ${order}${complete ? ", all on" : ""}`);
-        game.onClose = () => {
-          // Wait for the history guard to step back before the next game pushes its entries.
-          const again = () => {
-            window.removeEventListener("popstate", again);
-            clearTimeout(timer);
-            start();
-          };
-          const timer = setTimeout(again, 500);
-          window.addEventListener("popstate", again);
-        };
-        document.body.append(game);
-      };
-      start();
+      button.addEventListener("click", () => {
+        audio?.unlock();
+        const scene = document.createElement(SCENE_TAG);
+        scene.config = config;
+        scene.themes = config.themes.map((name) => THEMES[name]);
+        scene.language = language;
+        scene.audio = audio;
+        scene.addEventListener("figure-done", ({ detail }) =>
+          console.info(`Figure ${detail.order}${detail.complete ? ", all done" : ""}`));
+        scene.addEventListener("scene-closed", () => button.focus());
+        document.body.append(scene);
+      });
     </script>
   </body>
 </html>

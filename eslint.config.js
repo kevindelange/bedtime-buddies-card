@@ -1,8 +1,9 @@
 import js from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
-import tseslint from "typescript-eslint";
 import { configs as litConfigs } from "eslint-plugin-lit";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   { ignores: ["dist/", "node_modules/", "coverage/"] },
@@ -18,10 +19,15 @@ export default tseslint.config(
     arrowParens: true,
   }),
   {
+    plugins: { "simple-import-sort": simpleImportSort },
     rules: {
+      "simple-import-sort/imports": "error",
+      "simple-import-sort/exports": "error",
       "@stylistic/max-len": ["error", { code: 100, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true }],
       "@stylistic/quotes": ["error", "double", { avoidEscape: true }],
       "@stylistic/operator-linebreak": ["error", "before"],
+      // A word, not a letter: `width`, not `w`. Coordinates are x and y; `_` is a value not used.
+      "id-length": ["error", { min: 2, exceptions: ["x", "y", "_"], properties: "never" }],
     },
   },
   {

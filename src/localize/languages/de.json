@@ -1,0 +1,91 @@
+{
+  "card": {
+    "name": "Bedtime Stars Card",
+    "description": "Ein Einschlafritual für kleine Kinder: Dein Kind weckt drei Sterne, die über die Nacht wachen, und jeder Stern kann eine Aktion starten.",
+    "title": "Gute-Nacht-Sterne",
+    "subtitle": "Gemeinsam die Sterne leuchten lassen",
+    "open": "Gute-Nacht-Sterne öffnen"
+  },
+  "theme_names": {
+    "stars": "Sterne",
+    "jungle": "Dschungel",
+    "mountains": "Berge"
+  },
+  "scene": {
+    "dialog": "Gute-Nacht-Sterne",
+    "close": "Schließen",
+    "choose": "Wähle ein Thema",
+    "back": "Wähle ein anderes Thema",
+    "goodnight_name": "Schlaf gut, {name}",
+    "watching": "Die Sterne passen auf dich auf",
+    "warning_button": "Einige Aktionen sind fehlgeschlagen",
+    "warning_title": "Nicht jede Aktion hat funktioniert",
+    "warning_text": "Dein Kind hat nichts bemerkt. Details findest du in der Browser-Konsole.",
+    "warning_figure": "Stern {n}",
+    "warning_complete": "Wenn alle Sterne leuchten"
+  },
+  "editor": {
+    "themes": "Themen",
+    "themes_helper": "Bei mehr als einem wählst du beim Öffnen jedes Mal eins aus.",
+    "title": "Titel",
+    "subtitle": "Untertitel",
+    "card_texts": "Dashboard-Karte",
+    "goodnight": "Gute-Nacht-Text",
+    "child_name": "Name des Kindes",
+    "line_1": "Zeile 1",
+    "line_2": "Zeile 2",
+    "goodnight_helper": "{name} wird durch den Namen deines Kindes ersetzt. Lass eine Zeile leer, um sie wegzulassen.",
+    "sound": "Ton",
+    "lullaby": "Schlaflied am Ende",
+    "lullaby_helper": "Spielt nur, wenn der Ton an ist.",
+    "vibration": "Vibration",
+    "vibration_helper": "Funktioniert in der Home Assistant-App (Android und iPhone) und in Browsern auf Android.",
+    "auto_close": "Automatisch schließen nach (Minuten)",
+    "auto_close_helper": "Bei 0 bleibt der Bildschirm offen, bis ein Elternteil ihn schließt.",
+    "feedback": "Ton und Vibration",
+    "action": "Aktion",
+    "action_1": "Aktion beim 1. Stern",
+    "action_2": "Aktion beim 2. Stern",
+    "action_3": "Aktion beim 3. Stern",
+    "on_complete": "Wenn alle Sterne leuchten",
+    "actions_helper": "Die Sterne können in beliebiger Reihenfolge angehen. Der erste Stern, der aufleuchtet, startet die erste Aktion."
+  },
+  "animals": {
+    "card": {
+      "subtitle": "Gemeinsam die Tiere zudecken"
+    },
+    "scene": {
+      "warning_figure": "Tier {n}",
+      "warning_complete": "Wenn alle Tiere schlafen"
+    },
+    "editor": {
+      "action_1": "Aktion beim 1. Tier",
+      "action_2": "Aktion beim 2. Tier",
+      "action_3": "Aktion beim 3. Tier",
+      "on_complete": "Wenn alle Tiere schlafen",
+      "actions_helper": "Die Tiere können in beliebiger Reihenfolge zugedeckt werden. Das erste Tier, das einschläft, startet die erste Aktion."
+    }
+  },
+  "themes": {
+    "jungle": {
+      "card": {
+        "title": "Gute-Nacht-Dschungel",
+        "open": "Gute-Nacht-Dschungel öffnen"
+      },
+      "scene": {
+        "dialog": "Gute-Nacht-Dschungel",
+        "watching": "Die Glühwürmchen passen auf dich auf"
+      }
+    },
+    "mountains": {
+      "card": {
+        "title": "Gute-Nacht-Berge",
+        "open": "Gute-Nacht-Berge öffnen"
+      },
+      "scene": {
+        "dialog": "Gute-Nacht-Berge",
+        "watching": "Das Nordlicht passt auf dich auf"
+      }
+    }
+  }
+}

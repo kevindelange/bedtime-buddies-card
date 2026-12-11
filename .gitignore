@@ -4,6 +4,7 @@ coverage/
 .idea/
 .DS_Store
 *.log
+sketches/
 
 CLAUDE.md
 .claude/
