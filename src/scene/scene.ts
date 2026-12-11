@@ -125,7 +125,7 @@ export class BedtimeStarsScene extends LitElement {
     if (this.modal.released || !this._theme || !this.canChooseAgain) return;
     this._state = INITIAL_STATE;
     this.ending.reset();
-    this.audio?.stopLullaby();
+    this.audio?.silence();
     this.misses.clear();
     this.useTheme(undefined);
     this.adoptThemeStyles(this.renderRoot as ShadowRoot);

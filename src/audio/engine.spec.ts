@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AudioEngine } from "./engine";
-import { BELL_PARTIALS, CHAIN, FIGURE_BELL, LULLABY_FADE, LULLABY_SECONDS } from "./music";
+import { BELL_PARTIALS, CHAIN, FADE_OUT, FIGURE_BELL, LULLABY_SECONDS } from "./music";
 
 const audioParam = () => ({
   value: 1,
@@ -190,24 +190,29 @@ describe("audio engine", () => {
     expect(older.context.oscillators.length).toBeGreaterThan(0);
   });
 
-  it("fades out the lullaby, and only the lullaby", async () => {
+  it("fades out every sound that still plays, but not the ones after", async () => {
     const { engine, context } = createEngine();
     await recorded();
     engine.figureBell(1);
     engine.lullaby();
-    const [bell, lullaby] = context.sources.map((source) => source.targets[0] as FakeGain);
-
-    engine.stopLullaby();
-    expect(lullaby?.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 10 + LULLABY_FADE);
-    expect(bell?.gain.linearRampToValueAtTime).not.toHaveBeenCalled();
+    engine.silence();
+    engine.figureBell(2);
+    const [bell, lullaby, next] = context.sources.map((source) => source.targets[0] as FakeGain);
+    expect(bell?.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 10 + FADE_OUT);
+    expect(lullaby?.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 10 + FADE_OUT);
+    expect(next?.gain.linearRampToValueAtTime).not.toHaveBeenCalled();
   });
 
-  it("silences the lullaby at once when it suspends: it must not go on in the next scene", () => {
+  it("silences everything at once when it suspends: nothing may go on in the next scene", () => {
     const { engine, context } = createEngine();
+    engine.figureBell(3);
     engine.lullaby();
-    const volume = volumesOf(context.oscillators)[0] as FakeGain;
+    const volumes = [...new Set(volumesOf(context.oscillators))] as FakeGain[];
+    expect(volumes).toHaveLength(2);
     engine.suspend();
-    expect(volume.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 10);
+    volumes.forEach(({ gain }) => {
+      expect(gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 10);
+    });
     expect(context.suspend).toHaveBeenCalled();
   });
 });

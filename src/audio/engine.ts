@@ -1,7 +1,7 @@
 import { warn } from "../utils/log";
 import { createChain, impulseResponse } from "./chain";
 import { Instrument } from "./instrument";
-import { CHAIN, FIGURE_BELL, FIGURE_BELLS, LULLABY_FADE, LULLABY_SECONDS } from "./music";
+import { CHAIN, FADE_OUT, FIGURE_BELL, FIGURE_BELLS, LULLABY_SECONDS } from "./music";
 import { Recordings, type Sound } from "./recordings";
 
 type SoundName = `bell ${number}` | "lullaby";
@@ -42,8 +42,8 @@ export class AudioEngine {
   /** Where live sound goes in; recordings already went through it. */
   private readonly chain: AudioNode;
   private readonly recordings: Recordings<SoundName>;
-  /** The lullaby has a volume of its own, so it can be stopped while it plays. */
-  private lullabyVolume: GainNode | undefined;
+  /** The volume of every sound since the last silence, so they can all be stopped. */
+  private sounds: GainNode[] = [];
 
   private constructor(private readonly context: AudioContext) {
     const impulse = impulseResponse(context);
@@ -72,11 +72,11 @@ export class AudioEngine {
   }
 
   /**
-   * The lullaby stops at once: a suspended context resumes where it was, so the rest of it would
-   * play when the scene opens again.
+   * Everything stops at once: a suspended context resumes where it was, so the rest of a bell or
+   * the lullaby would play when the scene opens again.
    */
   suspend(): void {
-    this.stopLullaby(0);
+    this.silence(0);
     if (this.context.state === "running") void this.context.suspend().catch(() => undefined);
   }
 
@@ -89,28 +89,27 @@ export class AudioEngine {
   }
 
   lullaby(): void {
-    this.stopLullaby(0);
-    this.lullabyVolume = this.play("lullaby", (instrument, at) => {
+    this.play("lullaby", (instrument, at) => {
       instrument.lullaby(at);
     });
   }
 
-  /** Fades out the lullaby, if it plays; `fadeSeconds` 0 silences it at once. */
-  stopLullaby(fadeSeconds = LULLABY_FADE): void {
-    const volume = this.lullabyVolume;
-    if (!volume) return;
-    this.lullabyVolume = undefined;
+  /** Fades out whatever still sounds, bells and lullaby; `fadeSeconds` 0 silences it at once. */
+  silence(fadeSeconds = FADE_OUT): void {
     const now = this.context.currentTime;
-    volume.gain.cancelScheduledValues(now);
-    volume.gain.setValueAtTime(volume.gain.value, now);
-    volume.gain.linearRampToValueAtTime(0, now + fadeSeconds);
+    this.sounds.forEach(({ gain }) => {
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gain.value, now);
+      gain.linearRampToValueAtTime(0, now + fadeSeconds);
+    });
+    this.sounds = [];
   }
 
   /**
    * Plays the recording, or, until it is ready, the same sound live through the chain: never
-   * silence. Returns the sound's own volume.
+   * silence. Each sound has a volume of its own, so it can be stopped while it plays.
    */
-  private play(name: SoundName, playLive: (instrument: Instrument, at: number) => void): GainNode {
+  private play(name: SoundName, playLive: (instrument: Instrument, at: number) => void): void {
     const at = this.context.currentTime + LEAD;
     const volume = this.context.createGain();
     const recording = this.recordings.get(name);
@@ -124,7 +123,7 @@ export class AudioEngine {
       volume.connect(this.chain);
       playLive(new Instrument(this.context, volume), at);
     }
-    return volume;
+    this.sounds.push(volume);
   }
 }
 

@@ -29,7 +29,7 @@ const fakeAudio = () => {
   const audio = {
     figureBell: vi.fn(),
     lullaby: vi.fn(),
-    stopLullaby: vi.fn(),
+    silence: vi.fn(),
     suspend: vi.fn(),
     unlock: vi.fn(),
   };
@@ -163,7 +163,7 @@ describe("scene", () => {
 
     back?.click();
     await scene.updateComplete;
-    expect(audio.stopLullaby).toHaveBeenCalledOnce();
+    expect(audio.silence).toHaveBeenCalledOnce();
     expect(scene.theme).toBeUndefined();
     expect(root.querySelector(".picker")).not.toBeNull();
     expect(root.querySelector(".dialog")?.classList.contains("settled")).toBe(false);

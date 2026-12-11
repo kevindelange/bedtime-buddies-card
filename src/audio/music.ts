@@ -21,7 +21,7 @@ export const LULLABY_BEAT = 0.62;
 export const LULLABY_BELL: BellSound = { duration: 2.4, volume: 0.19 };
 
 /** Seconds: quick, but without a click. */
-export const LULLABY_FADE = 0.4;
+export const FADE_OUT = 0.4;
 
 export interface LullabyNote {
   frequency: number;
