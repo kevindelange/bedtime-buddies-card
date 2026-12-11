@@ -10,15 +10,15 @@ import { TIMELINE } from "../ritual/timeline";
 import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { SceneTheme } from "../themes/theme";
-import { BedtimeStarsScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
+import { BedtimeBuddiesScene, type FigureDoneDetail, SCENE_TAG } from "./scene";
 import { COOLDOWN_MS } from "./touch/hit-test";
 
 const createScene = (
   raw: Record<string, unknown> = {},
   themes: SceneTheme[] = [starsTheme],
-): BedtimeStarsScene => {
+): BedtimeBuddiesScene => {
   const scene = document.createElement(SCENE_TAG);
-  scene.config = validateConfig({ type: "custom:bedtime-stars-card", ...raw }).config;
+  scene.config = validateConfig({ type: "custom:bedtime-buddies-card", ...raw }).config;
   scene.themes = themes;
   scene.language = "en";
   document.body.append(scene);
@@ -110,9 +110,10 @@ describe("scene", () => {
     await scene.updateComplete;
     const root = scene.shadowRoot!;
     expect(root.querySelector(".picker-heading")?.textContent).toBe("Choose a theme");
+    expect(root.querySelector(".dialog")?.getAttribute("aria-label")).toBe("Bedtime buddies");
     const buttons = [...root.querySelectorAll<HTMLButtonElement>(".choices .choice")];
     expect(buttons.map((button) => button.querySelector(".name")?.textContent)).toEqual(["Stars", "Jungle"]);
-    expect(buttons.map((button) => button.querySelector("bedtime-theme-preview")?.theme)).toEqual([
+    expect(buttons.map((button) => button.querySelector("bedtime-buddies-theme-preview")?.theme)).toEqual([
       starsTheme,
       jungleTheme,
     ]);
@@ -290,7 +291,7 @@ describe("scene", () => {
       vi.spyOn(performance, "now").mockImplementation(() => now);
     });
 
-    const touch = (scene: BedtimeStarsScene, type: "pointerdown" | "pointerup", at: Point) => {
+    const touch = (scene: BedtimeBuddiesScene, type: "pointerdown" | "pointerup", at: Point) => {
       const event = new PointerEvent(type, {
         clientX: at.x,
         clientY: at.y,
@@ -301,7 +302,7 @@ describe("scene", () => {
       return event;
     };
 
-    const tappedOrders = (scene: BedtimeStarsScene): number[] => {
+    const tappedOrders = (scene: BedtimeBuddiesScene): number[] => {
       const orders: number[] = [];
       scene.addEventListener("figure-done", ({ detail }) => orders.push(detail.order));
       return orders;

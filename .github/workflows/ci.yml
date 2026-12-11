@@ -28,7 +28,7 @@ jobs:
         run: |
           themes=$(find src/themes -mindepth 1 -maxdepth 1 -type d | wc -l)
           limit=$(( (70 + 105 + 20 * themes) * 1024 ))
-          size=$(wc -c < dist/bedtime-stars-card.js)
+          size=$(wc -c < dist/bedtime-buddies-card.js)
           echo "Bundle size: $size bytes, budget for $themes themes: $limit bytes"
           if [ "$size" -gt "$limit" ]; then
             echo "::error::Bundle is $size bytes, over the budget of $limit bytes."
@@ -36,5 +36,5 @@ jobs:
           fi
       - uses: actions/upload-artifact@v7
         with:
-          name: bedtime-stars-card
-          path: dist/bedtime-stars-card.js
+          name: bedtime-buddies-card
+          path: dist/bedtime-buddies-card.js

@@ -1,7 +1,7 @@
 import type { ActionConfig } from "../types/ha";
 import type { ThemeName } from "./defaults";
 
-export interface BedtimeStarsCardConfig {
+export interface BedtimeBuddiesCardConfig {
   type: string;
   /** More than one: a parent picks one each time the screen opens. */
   themes?: ThemeName | ThemeName[];

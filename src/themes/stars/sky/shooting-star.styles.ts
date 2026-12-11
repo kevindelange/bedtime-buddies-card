@@ -1,13 +1,11 @@
 import { css } from "lit";
 
-import { TIMELINE } from "../../../ritual/timeline";
-
 export const shootingStarStyles = css`
   .shooting-star {
     opacity: 0;
   }
   .night .shooting-star {
-    animation: shoot ${TIMELINE.shootingStarLoop}ms linear infinite;
+    animation: shoot 9s linear infinite;
   }
   @keyframes shoot {
     0% {

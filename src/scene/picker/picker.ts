@@ -44,8 +44,8 @@ export const renderPicker = ({ themes, localize, onPick }: PickerOptions): Templ
               onPick(theme);
             }}
           >
-            <bedtime-theme-preview class="preview" .theme=${theme} aria-hidden="true">
-            </bedtime-theme-preview>
+            <bedtime-buddies-theme-preview class="preview" .theme=${theme} aria-hidden="true">
+            </bedtime-buddies-theme-preview>
             <span class="name">${name}</span>
           </button>
         `;

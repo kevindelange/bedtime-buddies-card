@@ -4,7 +4,7 @@ import type { SceneTheme } from "../../themes/theme";
 import { defineOnce } from "../../utils/define";
 import { renderDrawing } from "../drawing";
 
-export const PREVIEW_TAG = "bedtime-theme-preview";
+export const PREVIEW_TAG = "bedtime-buddies-theme-preview";
 
 const previewStyles = css`
   :host {
@@ -61,6 +61,6 @@ defineOnce(PREVIEW_TAG, ThemePreview);
 
 declare global {
   interface HTMLElementTagNameMap {
-    "bedtime-theme-preview": ThemePreview;
+    "bedtime-buddies-theme-preview": ThemePreview;
   }
 }

@@ -1,10 +1,10 @@
 {
   "card": {
-    "name": "Bedtime Stars Card",
-    "description": "A bedtime ritual for young children: your child wakes up three stars to watch over the night, and each star can run an action.",
-    "title": "Bedtime stars",
-    "subtitle": "Let the stars shine together",
-    "open": "Open bedtime stars"
+    "name": "Bedtime Buddies Card",
+    "description": "A bedtime ritual for young children: one by one, your child says goodnight to three bedtime buddies, and each one can run an action.",
+    "title": "Bedtime buddies",
+    "subtitle": "Time to say goodnight",
+    "open": "Open bedtime buddies"
   },
   "theme_names": {
     "stars": "Stars",
@@ -12,17 +12,16 @@
     "mountains": "Mountains"
   },
   "scene": {
-    "dialog": "Bedtime stars",
+    "dialog": "Bedtime buddies",
     "close": "Close",
     "choose": "Choose a theme",
     "back": "Choose another theme",
     "goodnight_name": "Sleep tight, {name}",
-    "watching": "The stars are watching over you",
     "warning_button": "Some actions failed",
     "warning_title": "Not every action worked",
     "warning_text": "Your child did not notice anything. Details are in the browser console.",
-    "warning_figure": "Star {n}",
-    "warning_complete": "When all stars are on"
+    "warning_figure": "Tap {n}",
+    "warning_complete": "When all three are done"
   },
   "editor": {
     "themes": "Themes",
@@ -34,7 +33,9 @@
     "child_name": "Child's name",
     "line_1": "Line 1",
     "line_2": "Line 2",
-    "goodnight_helper": "{name} becomes your child's name. Leave a line empty to leave it out.",
+    "goodnight_helper": "{name} becomes your child's name.",
+    "custom_goodnight": "Change the text",
+    "custom_goodnight_helper": "Off: every theme has its own text. On: your text, in every theme.",
     "sound": "Sound",
     "lullaby": "Lullaby at the end",
     "lullaby_helper": "Only plays when sound is on.",
@@ -44,44 +45,34 @@
     "auto_close_helper": "0 keeps the screen open until a parent closes it.",
     "feedback": "Sound and vibration",
     "action": "Action",
-    "action_1": "Action for the 1st star",
-    "action_2": "Action for the 2nd star",
-    "action_3": "Action for the 3rd star",
-    "on_complete": "When all stars are on",
-    "actions_helper": "Stars can be switched on in any order. The first star that lights up runs the first action."
+    "action_1": "Action for the 1st tap",
+    "action_2": "Action for the 2nd tap",
+    "action_3": "Action for the 3rd tap",
+    "on_complete": "When all three are done",
+    "actions_helper": "They can be tapped in any order. The first tap runs the first action."
   },
   "animals": {
-    "card": {
-      "subtitle": "Tuck the animals in together"
-    },
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "When all animals are asleep"
-    },
-    "editor": {
-      "action_1": "Action for the 1st animal",
-      "action_2": "Action for the 2nd animal",
-      "action_3": "Action for the 3rd animal",
-      "on_complete": "When all animals are asleep",
-      "actions_helper": "Animals can be tucked in in any order. The first animal that falls asleep runs the first action."
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Bedtime stars",
+        "watching": "The stars are watching over you",
+        "warning_figure": "Star {n}",
+        "warning_complete": "When all stars are on"
+      }
+    },
     "jungle": {
-      "card": {
-        "title": "Bedtime jungle",
-        "open": "Open bedtime jungle"
-      },
       "scene": {
         "dialog": "Bedtime jungle",
         "watching": "The fireflies are watching over you"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Bedtime mountains",
-        "open": "Open bedtime mountains"
-      },
       "scene": {
         "dialog": "Bedtime mountains",
         "watching": "The northern lights are watching over you"

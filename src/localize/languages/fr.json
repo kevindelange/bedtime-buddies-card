@@ -1,10 +1,10 @@
 {
   "card": {
-    "name": "Bedtime Stars Card",
-    "description": "Un rituel du coucher pour les jeunes enfants : votre enfant réveille trois étoiles qui veillent sur la nuit, et chaque étoile peut lancer une action.",
-    "title": "Étoiles du dodo",
-    "subtitle": "Faisons briller les étoiles",
-    "open": "Ouvrir les étoiles du dodo"
+    "name": "Bedtime Buddies Card",
+    "description": "Un rituel du coucher pour les jeunes enfants : un à un, votre enfant dit bonne nuit à trois copains du dodo, et chacun peut lancer une action.",
+    "title": "Les copains du dodo",
+    "subtitle": "C'est l'heure de dire bonne nuit",
+    "open": "Ouvrir les copains du dodo"
   },
   "theme_names": {
     "stars": "Étoiles",
@@ -12,17 +12,16 @@
     "mountains": "Montagnes"
   },
   "scene": {
-    "dialog": "Étoiles du dodo",
+    "dialog": "Les copains du dodo",
     "close": "Fermer",
     "choose": "Choisissez un thème",
     "back": "Choisissez un autre thème",
     "goodnight_name": "Dors bien, {name}",
-    "watching": "Les étoiles veillent sur toi",
     "warning_button": "Certaines actions ont échoué",
     "warning_title": "Toutes les actions n'ont pas fonctionné",
     "warning_text": "Votre enfant n'a rien remarqué. Les détails se trouvent dans la console du navigateur.",
-    "warning_figure": "Étoile {n}",
-    "warning_complete": "Quand toutes les étoiles brillent"
+    "warning_figure": "Toucher {n}",
+    "warning_complete": "Quand les trois sont terminés"
   },
   "editor": {
     "themes": "Thèmes",
@@ -34,7 +33,9 @@
     "child_name": "Prénom de l'enfant",
     "line_1": "Ligne 1",
     "line_2": "Ligne 2",
-    "goodnight_helper": "{name} est remplacé par le prénom de votre enfant. Laissez une ligne vide pour la masquer.",
+    "goodnight_helper": "{name} est remplacé par le prénom de votre enfant.",
+    "custom_goodnight": "Modifier le texte",
+    "custom_goodnight_helper": "Désactivé : chaque thème a son propre texte. Activé : votre texte, dans chaque thème.",
     "sound": "Son",
     "lullaby": "Berceuse à la fin",
     "lullaby_helper": "Ne joue que si le son est activé.",
@@ -44,44 +45,34 @@
     "auto_close_helper": "Avec 0, l'écran reste ouvert jusqu'à ce qu'un parent le ferme.",
     "feedback": "Son et vibration",
     "action": "Action",
-    "action_1": "Action à la 1re étoile",
-    "action_2": "Action à la 2e étoile",
-    "action_3": "Action à la 3e étoile",
-    "on_complete": "Quand toutes les étoiles brillent",
-    "actions_helper": "Les étoiles peuvent s'allumer dans n'importe quel ordre. La première étoile qui s'allume lance la première action."
+    "action_1": "Action au 1er toucher",
+    "action_2": "Action au 2e toucher",
+    "action_3": "Action au 3e toucher",
+    "on_complete": "Quand les trois sont terminés",
+    "actions_helper": "Ils peuvent être touchés dans n'importe quel ordre. Le premier toucher lance la première action."
   },
   "animals": {
-    "card": {
-      "subtitle": "Bordons les animaux ensemble"
-    },
     "scene": {
       "warning_figure": "Animal {n}",
       "warning_complete": "Quand tous les animaux dorment"
-    },
-    "editor": {
-      "action_1": "Action au 1er animal",
-      "action_2": "Action au 2e animal",
-      "action_3": "Action au 3e animal",
-      "on_complete": "Quand tous les animaux dorment",
-      "actions_helper": "Les animaux peuvent être bordés dans n'importe quel ordre. Le premier animal qui s'endort lance la première action."
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Étoiles du dodo",
+        "watching": "Les étoiles veillent sur toi",
+        "warning_figure": "Étoile {n}",
+        "warning_complete": "Quand toutes les étoiles brillent"
+      }
+    },
     "jungle": {
-      "card": {
-        "title": "Jungle du dodo",
-        "open": "Ouvrir la jungle du dodo"
-      },
       "scene": {
         "dialog": "Jungle du dodo",
         "watching": "Les lucioles veillent sur toi"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Montagnes du dodo",
-        "open": "Ouvrir les montagnes du dodo"
-      },
       "scene": {
         "dialog": "Montagnes du dodo",
         "watching": "Les aurores boréales veillent sur toi"

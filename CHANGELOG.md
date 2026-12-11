@@ -10,16 +10,19 @@ All notable changes to this project are documented in this file. The format is b
 
 - A jungle theme: tuck in a tiger cub, a monkey and a toucan on the branches of a big jungle tree, one by one. The setting sun glows behind the trees and fades with every animal, and at the end the moon rises in a gap in the canopy and fireflies keep watch.
 - A mountains theme: tuck in a bear cub, a moose and a beaver by a mountain lake. The last light on the peaks fades with every animal, and at the end the northern lights keep watch.
-- Choose the themes in the visual editor (`themes`). With more than one, you pick one each time the screen opens, from a small live preview of each, before the ritual starts; swipe through them when they do not all fit. The arrow at the top left takes you back to pick another one; the ritual then starts over and the lullaby stops. The dashboard card's title follows the first one.
+- Choose the themes in the visual editor (`themes`). With more than one, you pick one each time the screen opens, from a small live preview of each, before the ritual starts; swipe through them when they do not all fit. The arrow at the top left takes you back to pick another one; the ritual then starts over and the lullaby stops.
 - German, French, Spanish and Italian. The card follows your Home Assistant language, including regional variants such as de-CH or es-419.
 
 ### Changed
 
-- **Breaking:** `star_actions` is now called `actions`, as a theme may have animals instead of stars. The old name no longer works and shows an error: rename it in your YAML, or set the actions again in the visual editor.
+- **Breaking:** the card is now called Bedtime Buddies Card, a name that fits every theme. The card type is now `custom:bedtime-buddies-card` and the file `bedtime-buddies-card.js`. In HACS, remove Bedtime Stars Card and its custom repository, add `https://github.com/kevindelange/bedtime-buddies-card` with type Dashboard and download it; then change the type in your dashboard's YAML.
+- **Breaking:** `star_actions` is now called `actions`, as not every theme has stars. The old name no longer works and shows an error: rename it in your YAML, or set the actions again in the visual editor.
 - The stars theme now looks out of a child's bedroom window: the stars wake up in the sky outside, above a sleeping town, and a cuddly sloth sits on the windowsill. The lamp in the room goes down and the town's lights go out with every star; at the end the moon and the sloth fall asleep. This replaces the hills and the house.
 - The goodnight lines rise a little as they fade in.
+- The visual editor names the actions after the taps, the same in every theme: "Action for the 1st tap" and "When all three are done".
+- The good-night lines go with the theme. In the visual editor, turn on "Change the text" to write your own; they then hold for every theme. A line can no longer be left empty there; in YAML, `""` still leaves it out.
 - A friendlier, rounded font (Nunito) in the scene, the same on every phone. It comes with the card, so it works offline and never loads anything from the internet.
-- The dashboard card looks like a Home Assistant tile: it follows your dashboard's theme, light or dark, with a small moon icon instead of the dark night sky.
+- The dashboard card looks like a Home Assistant tile: it follows your dashboard's theme, light or dark, with a small moon icon instead of the dark night sky. Its title and subtitle are the same in every theme: "Bedtime buddies" and "Time to say goodnight", or set your own.
 
 ### Fixed
 
@@ -51,7 +54,7 @@ First release.
 - English and Dutch, following the Home Assistant language.
 - Reduced motion support: stars fade in instead of bouncing.
 
-[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/kevindelange/bedtime-stars-card/releases/tag/v1.0.0
+[Unreleased]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/kevindelange/bedtime-buddies-card/releases/tag/v1.0.0

@@ -27,11 +27,10 @@ describe("HistoryGuard", () => {
     const guard = new HistoryGuard();
     guard.engage();
     expect(push).toHaveBeenCalledTimes(2);
-    popstate({
-      bedtimeStarsBuffer: (push.mock.calls[0]?.[0] as Record<string, string>).bedtimeStarsBuffer,
-    });
+    const buffer = push.mock.calls[0]?.[0] as Record<string, string>;
+    popstate({ bedtimeBuddiesBuffer: buffer.bedtimeBuddiesBuffer });
     expect(push).toHaveBeenCalledTimes(3);
-    expect(push.mock.calls[2]?.[0]).toHaveProperty("bedtimeStarsGuard");
+    expect(push.mock.calls[2]?.[0]).toHaveProperty("bedtimeBuddiesGuard");
     guard.release();
   });
 
@@ -73,9 +72,9 @@ describe("HistoryGuard", () => {
     const guard = new HistoryGuard();
     guard.engage();
     guard.release();
-    window.history.replaceState({ bedtimeStarsBuffer: "other" }, "", window.location.href);
+    window.history.replaceState({ bedtimeBuddiesBuffer: "other" }, "", window.location.href);
     popstate();
-    expect(window.history.state).toEqual({ bedtimeStarsBuffer: "other" });
+    expect(window.history.state).toEqual({ bedtimeBuddiesBuffer: "other" });
   });
 
   it("puts Home Assistant's dialog state on the buffer it lands on", () => {

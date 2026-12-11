@@ -1,10 +1,10 @@
 {
   "card": {
-    "name": "Bedtime Stars Card",
-    "description": "Een slaapritueel voor jonge kinderen: je kind maakt drie sterren wakker die 's nachts over je waken, en elke ster kan een actie starten.",
-    "title": "Slaapsterretjes",
-    "subtitle": "Laat samen de sterren schijnen",
-    "open": "Slaapsterretjes openen"
+    "name": "Bedtime Buddies Card",
+    "description": "Een slaapritueel voor jonge kinderen: je kind zegt één voor één welterusten tegen drie slaapvriendjes, en elk ervan kan een actie starten.",
+    "title": "Slaapvriendjes",
+    "subtitle": "Tijd om welterusten te zeggen",
+    "open": "Slaapvriendjes openen"
   },
   "theme_names": {
     "stars": "Sterren",
@@ -12,17 +12,16 @@
     "mountains": "Bergen"
   },
   "scene": {
-    "dialog": "Slaapsterretjes",
+    "dialog": "Slaapvriendjes",
     "close": "Sluiten",
     "choose": "Kies een thema",
     "back": "Kies een ander thema",
     "goodnight_name": "Slaap lekker, {name}",
-    "watching": "De sterren passen op je",
     "warning_button": "Sommige acties zijn mislukt",
     "warning_title": "Niet elke actie is gelukt",
     "warning_text": "Je kind heeft niets gemerkt. Details staan in de console van de browser.",
-    "warning_figure": "Ster {n}",
-    "warning_complete": "Als alle sterren aan zijn"
+    "warning_figure": "Tik {n}",
+    "warning_complete": "Als alle drie klaar zijn"
   },
   "editor": {
     "themes": "Thema's",
@@ -34,7 +33,9 @@
     "child_name": "Naam van het kind",
     "line_1": "Regel 1",
     "line_2": "Regel 2",
-    "goodnight_helper": "{name} wordt de naam van het kind. Laat een regel leeg om hem weg te laten.",
+    "goodnight_helper": "{name} wordt de naam van het kind.",
+    "custom_goodnight": "Tekst aanpassen",
+    "custom_goodnight_helper": "Uit: elk thema heeft zijn eigen tekst. Aan: jouw tekst, in elk thema.",
     "sound": "Geluid",
     "lullaby": "Slaapliedje aan het eind",
     "lullaby_helper": "Speelt alleen als geluid aanstaat.",
@@ -44,44 +45,34 @@
     "auto_close_helper": "Bij 0 blijft het scherm open tot een ouder het sluit.",
     "feedback": "Geluid en trillen",
     "action": "Actie",
-    "action_1": "Actie bij de 1e ster",
-    "action_2": "Actie bij de 2e ster",
-    "action_3": "Actie bij de 3e ster",
-    "on_complete": "Als alle sterren aan zijn",
-    "actions_helper": "De sterren mogen in elke volgorde aan. De eerste ster die aangaat start de eerste actie."
+    "action_1": "Actie bij de 1e tik",
+    "action_2": "Actie bij de 2e tik",
+    "action_3": "Actie bij de 3e tik",
+    "on_complete": "Als alle drie klaar zijn",
+    "actions_helper": "Ze mogen in elke volgorde worden aangetikt. De eerste tik start de eerste actie."
   },
   "animals": {
-    "card": {
-      "subtitle": "Stop samen de dieren in"
-    },
     "scene": {
       "warning_figure": "Dier {n}",
       "warning_complete": "Als alle dieren slapen"
-    },
-    "editor": {
-      "action_1": "Actie bij het 1e dier",
-      "action_2": "Actie bij het 2e dier",
-      "action_3": "Actie bij het 3e dier",
-      "on_complete": "Als alle dieren slapen",
-      "actions_helper": "De dieren mogen in elke volgorde worden ingestopt. Het eerste dier dat in slaap valt, start de eerste actie."
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Slaapsterretjes",
+        "watching": "De sterren passen op je",
+        "warning_figure": "Ster {n}",
+        "warning_complete": "Als alle sterren aan zijn"
+      }
+    },
     "jungle": {
-      "card": {
-        "title": "Slaapjungle",
-        "open": "Slaapjungle openen"
-      },
       "scene": {
         "dialog": "Slaapjungle",
         "watching": "De vuurvliegjes passen op je"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Slaapbergen",
-        "open": "Slaapbergen openen"
-      },
       "scene": {
         "dialog": "Slaapbergen",
         "watching": "Het noorderlicht past op je"

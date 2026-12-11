@@ -2,27 +2,27 @@ import "../main";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { BedtimeStarsScene } from "../scene/scene";
+import type { BedtimeBuddiesScene } from "../scene/scene";
 import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { HomeAssistant } from "../types/ha";
-import { BedtimeStarsCard } from "./bedtime-stars-card";
+import { BedtimeBuddiesCard } from "./bedtime-buddies-card";
 
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const createCard = (config: Record<string, unknown> = {}, language = "en") => {
-  const card = document.createElement("bedtime-stars-card");
+  const card = document.createElement("bedtime-buddies-card");
   const callService = vi.fn<HomeAssistant["callService"]>(() => Promise.resolve());
   card.hass = { locale: { language }, callService };
-  card.setConfig({ type: "custom:bedtime-stars-card", ...config });
+  card.setConfig({ type: "custom:bedtime-buddies-card", ...config });
   document.body.append(card);
   return { card, callService };
 };
 
-const openScene = async (card: BedtimeStarsCard): Promise<BedtimeStarsScene> => {
+const openScene = async (card: BedtimeBuddiesCard): Promise<BedtimeBuddiesScene> => {
   await card.updateComplete;
   card.shadowRoot?.querySelector("button")?.click();
-  const scene = document.body.querySelector("bedtime-stars-scene");
+  const scene = document.body.querySelector("bedtime-buddies-scene");
   if (!scene) throw new Error("scene did not open");
   return scene;
 };
@@ -37,10 +37,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("bedtime-stars-card", () => {
+describe("bedtime-buddies-card", () => {
   it("registers itself for the card picker", () => {
-    expect(customElements.get("bedtime-stars-card")).toBe(BedtimeStarsCard);
-    expect(window.customCards?.some(({ type }) => type === "bedtime-stars-card")).toBe(true);
+    expect(customElements.get("bedtime-buddies-card")).toBe(BedtimeBuddiesCard);
+    expect(window.customCards?.some(({ type }) => type === "bedtime-buddies-card")).toBe(true);
   });
 
   it("reports its size and a working stub config", () => {
@@ -48,25 +48,25 @@ describe("bedtime-stars-card", () => {
     expect(card.getCardSize()).toBe(1);
     expect(card.getGridOptions()).toEqual({ columns: 12, rows: "auto", min_rows: 1 });
     expect(() => {
-      card.setConfig({ type: "custom:bedtime-stars-card", ...BedtimeStarsCard.getStubConfig() });
+      card.setConfig({ type: "custom:bedtime-buddies-card", ...BedtimeBuddiesCard.getStubConfig() });
     }).not.toThrow();
   });
 
   it("throws a readable error for an invalid config", () => {
-    const card = document.createElement("bedtime-stars-card");
+    const card = document.createElement("bedtime-buddies-card");
     expect(() => {
-      card.setConfig({ type: "custom:bedtime-stars-card", actions: [{}, {}, {}, {}] });
+      card.setConfig({ type: "custom:bedtime-buddies-card", actions: [{}, {}, {}, {}] });
     }).toThrow(/only 3 \(one per tap\)/);
   });
 
   it("shows translated default texts and custom texts", async () => {
     const { card } = createCard({}, "nl");
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapsterretjes");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
     expect(card.shadowRoot?.querySelector("button")?.getAttribute("aria-label")).toBe(
-      "Slaapsterretjes openen",
+      "Slaapvriendjes openen",
     );
-    card.setConfig({ type: "custom:bedtime-stars-card", title: "Time for bed" });
+    card.setConfig({ type: "custom:bedtime-buddies-card", title: "Time for bed" });
     await card.updateComplete;
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Time for bed");
   });
@@ -78,21 +78,22 @@ describe("bedtime-stars-card", () => {
     expect(card.isUpdatePending).toBe(false);
     card.hass = { locale: { language: "nl" }, callService };
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapsterretjes");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
   });
 
-  it("uses the theme's own texts and opens the scene with that theme", async () => {
+  it("keeps its own texts in every theme, and opens the scene with that theme", async () => {
     const { card } = createCard({ themes: ["jungle"] }, "nl");
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapjungle");
+    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Slaapvriendjes");
+    expect(card.shadowRoot?.querySelector(".subtitle")?.textContent)
+      .toBe("Tijd om welterusten te zeggen");
     const scene = await openScene(card);
     expect(scene.theme).toBe(jungleTheme);
   });
 
-  it("lets a parent pick from several themes, and looks like the first", async () => {
+  it("lets a parent pick from several themes", async () => {
     const { card } = createCard({ themes: ["jungle", "stars"] });
     await card.updateComplete;
-    expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Bedtime stars");
     const scene = await openScene(card);
     expect(scene.themes).toEqual([starsTheme, jungleTheme]);
     expect(scene.theme).toBeUndefined();
@@ -109,7 +110,7 @@ describe("bedtime-stars-card", () => {
     expect(second.shadowRoot?.querySelectorAll(".is-off")).toHaveLength(3);
   });
 
-  it("runs the n-th action for the n-th star, then on_complete", async () => {
+  it("runs the n-th action for the n-th tap, then on_complete", async () => {
     const action = (name: string) => ({ action: "perform-action", perform_action: name });
     const { card, callService } = createCard({
       actions: [action("light.turn_off"), null, action("light.turn_on")],

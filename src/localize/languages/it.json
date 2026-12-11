@@ -1,10 +1,10 @@
 {
   "card": {
-    "name": "Bedtime Stars Card",
-    "description": "Un rituale della nanna per bambini piccoli: il tuo bimbo sveglia tre stelle che vegliano sulla notte, e ogni stella può avviare un'azione.",
-    "title": "Stelline della nanna",
-    "subtitle": "Facciamo brillare le stelle",
-    "open": "Apri le stelline della nanna"
+    "name": "Bedtime Buddies Card",
+    "description": "Un rituale della nanna per bambini piccoli: uno alla volta, il tuo bimbo dà la buonanotte a tre amichetti, e ognuno può avviare un'azione.",
+    "title": "Amichetti della nanna",
+    "subtitle": "È ora di dare la buonanotte",
+    "open": "Apri gli amichetti della nanna"
   },
   "theme_names": {
     "stars": "Stelle",
@@ -12,17 +12,16 @@
     "mountains": "Montagne"
   },
   "scene": {
-    "dialog": "Stelline della nanna",
+    "dialog": "Amichetti della nanna",
     "close": "Chiudi",
     "choose": "Scegli un tema",
     "back": "Scegli un altro tema",
     "goodnight_name": "Sogni d'oro, {name}",
-    "watching": "Le stelle vegliano su di te",
     "warning_button": "Alcune azioni non sono riuscite",
     "warning_title": "Non tutte le azioni hanno funzionato",
     "warning_text": "Il tuo bimbo non si è accorto di nulla. I dettagli sono nella console del browser.",
-    "warning_figure": "Stella {n}",
-    "warning_complete": "Quando tutte le stelle brillano"
+    "warning_figure": "Tocco {n}",
+    "warning_complete": "Quando tutti e tre sono pronti"
   },
   "editor": {
     "themes": "Temi",
@@ -34,7 +33,9 @@
     "child_name": "Nome del bambino o della bambina",
     "line_1": "Riga 1",
     "line_2": "Riga 2",
-    "goodnight_helper": "{name} viene sostituito dal nome del tuo bimbo. Lascia vuota una riga per toglierla.",
+    "goodnight_helper": "{name} viene sostituito dal nome del tuo bimbo.",
+    "custom_goodnight": "Modifica il testo",
+    "custom_goodnight_helper": "Disattivato: ogni tema ha il suo testo. Attivato: il tuo testo, in ogni tema.",
     "sound": "Suono",
     "lullaby": "Ninna nanna alla fine",
     "lullaby_helper": "Suona solo se il suono è attivo.",
@@ -44,44 +45,34 @@
     "auto_close_helper": "Con 0 lo schermo resta aperto finché un genitore non lo chiude.",
     "feedback": "Suono e vibrazione",
     "action": "Azione",
-    "action_1": "Azione alla 1ª stella",
-    "action_2": "Azione alla 2ª stella",
-    "action_3": "Azione alla 3ª stella",
-    "on_complete": "Quando tutte le stelle brillano",
-    "actions_helper": "Le stelle si possono accendere in qualsiasi ordine. La prima stella che si accende avvia la prima azione."
+    "action_1": "Azione al 1º tocco",
+    "action_2": "Azione al 2º tocco",
+    "action_3": "Azione al 3º tocco",
+    "on_complete": "Quando tutti e tre sono pronti",
+    "actions_helper": "Si possono toccare in qualsiasi ordine. Il primo tocco avvia la prima azione."
   },
   "animals": {
-    "card": {
-      "subtitle": "Rimbocchiamo le coperte agli animali"
-    },
     "scene": {
       "warning_figure": "Animale {n}",
       "warning_complete": "Quando tutti gli animali dormono"
-    },
-    "editor": {
-      "action_1": "Azione al 1º animale",
-      "action_2": "Azione al 2º animale",
-      "action_3": "Azione al 3º animale",
-      "on_complete": "Quando tutti gli animali dormono",
-      "actions_helper": "Gli animali si possono mettere a nanna in qualsiasi ordine. Il primo animale che si addormenta avvia la prima azione."
     }
   },
   "themes": {
+    "stars": {
+      "scene": {
+        "dialog": "Stelline della nanna",
+        "watching": "Le stelle vegliano su di te",
+        "warning_figure": "Stella {n}",
+        "warning_complete": "Quando tutte le stelle brillano"
+      }
+    },
     "jungle": {
-      "card": {
-        "title": "Giungla della nanna",
-        "open": "Apri la giungla della nanna"
-      },
       "scene": {
         "dialog": "Giungla della nanna",
         "watching": "Le lucciole vegliano su di te"
       }
     },
     "mountains": {
-      "card": {
-        "title": "Montagne della nanna",
-        "open": "Apri le montagne della nanna"
-      },
       "scene": {
         "dialog": "Montagne della nanna",
         "watching": "L'aurora boreale veglia su di te"
