@@ -1,6 +1,17 @@
+import { render, svg } from "lit";
 import { describe, expect, it } from "vitest";
 
-import { across, byFiguresDone, duskLevel, LEFT, REACH, wideSkyStars, WIDTH } from "./landscape";
+import {
+  across,
+  atLevel,
+  byFiguresDone,
+  duskLevel,
+  LEFT,
+  REACH,
+  renderLandscape,
+  wideSkyStars,
+  WIDTH,
+} from "./landscape";
 
 describe("byFiguresDone", () => {
   it("picks the value for the number of figures done, keeping to the ends", () => {
@@ -38,5 +49,27 @@ describe("wideSkyStars", () => {
       expect(x).toBeLessThanOrEqual(400 + REACH);
       expect(y).toBeLessThanOrEqual(330);
     });
+  });
+});
+
+describe("renderLandscape", () => {
+  it("draws every layer as an <svg> of its own, each level as bright as it is set", () => {
+    const container = document.createElement("div");
+    render(renderLandscape([
+      svg`<rect class="sky"></rect>`,
+      atLevel("dusk", svg`<rect class="dark"></rect>`),
+      svg`<rect class="hills"></rect>`,
+    ], { dusk: 0.3 }), container);
+    const landscape = container.querySelector<HTMLElement>(".landscape");
+    expect(landscape?.style.getPropertyValue("--dusk")).toBe("0.3");
+    const layers = [...(landscape?.children ?? [])];
+    expect(layers.map((layer) => layer.tagName.toLowerCase())).toEqual(["svg", "svg", "svg"]);
+    expect(layers.map((layer) => layer.firstElementChild?.getAttribute("class"))).toEqual([
+      "sky",
+      "dark",
+      "hills",
+    ]);
+    expect(layers.map((layer) => layer.getAttribute("class"))).toEqual([null, "fades", null]);
+    expect((layers[1] as SVGElement | undefined)?.style.opacity).toBe("var(--dusk)");
   });
 });

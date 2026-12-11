@@ -1,6 +1,6 @@
-import { svg, type SVGTemplateResult } from "lit";
+import { svg } from "lit";
 
-import { atLevel, REACH } from "../../../art/landscape/landscape";
+import { atLevel, type Layer, REACH } from "../../../art/landscape/landscape";
 import type { Point } from "../../../art/layout";
 import { range, round } from "../../../utils/numbers";
 import { mulberry32 } from "../../../utils/random";
@@ -127,12 +127,14 @@ export const renderRidge = (
   fill: string,
   snow: string,
   below: number,
-): SVGTemplateResult => {
+): Layer[] => {
   const shape = outline(ridge);
-  return svg`
-    <path d=${shape} fill=${fill}></path>
-    <path d=${shade(ridge)} fill="#0a0d2a" opacity=".22"></path>
-    <path d=${snowCaps(ridge, below, 26)} fill=${snow}></path>
-    ${atLevel("alpenglow", svg`<path d=${shape} fill="url(#mountains-glow)"></path>`)}
-  `;
+  return [
+    svg`
+      <path d=${shape} fill=${fill}></path>
+      <path d=${shade(ridge)} fill="#0a0d2a" opacity=".22"></path>
+      <path d=${snowCaps(ridge, below, 26)} fill=${snow}></path>
+    `,
+    atLevel("alpenglow", svg`<path d=${shape} fill="url(#mountains-glow)"></path>`),
+  ];
 };

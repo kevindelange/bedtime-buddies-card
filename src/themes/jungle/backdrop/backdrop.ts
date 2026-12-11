@@ -5,6 +5,7 @@ import {
   byFiguresDone,
   dusk,
   duskLevel,
+  type Layer,
   LEFT,
   renderLandscape,
   type SkyStar,
@@ -91,21 +92,25 @@ const sunset = atLevel("sunset", svg`
  * and big leaves in front. The setting sun glows low behind the trees; it fades and the jungle
  * darkens with every animal.
  */
-const drawing = svg`
-  ${defs}
-  ${skyStars(SKY_STARS)}
-  ${far}
-  <rect x=${LEFT} y="300" width=${WIDTH} height="400" fill="url(#jungle-mist)"></rect>
-  ${sunset}
-  ${distantTrees}
-  ${middle}
-  ${near}
-  <path d=${GROUND_PATH} fill=${GROUND}></path>
-  ${tree}
-  ${canopy}
-  ${plants}
-  ${dusk("#020a12")}
-`;
+const layers: readonly Layer[] = [
+  svg`
+    ${defs}
+    ${skyStars(SKY_STARS)}
+    ${far}
+    <rect x=${LEFT} y="300" width=${WIDTH} height="400" fill="url(#jungle-mist)"></rect>
+  `,
+  sunset,
+  svg`
+    ${distantTrees}
+    ${middle}
+    ${near}
+    <path d=${GROUND_PATH} fill=${GROUND}></path>
+    ${tree}
+    ${canopy}
+    ${plants}
+  `,
+  dusk("#020a12"),
+];
 
 export const renderBackdrop = ({ done }: SceneProgress): TemplateResult =>
-  renderLandscape(drawing, { sunset: sunsetLevel(done), dusk: duskLevel(done) });
+  renderLandscape(layers, { sunset: sunsetLevel(done), dusk: duskLevel(done) });
