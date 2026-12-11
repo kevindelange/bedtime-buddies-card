@@ -1,7 +1,7 @@
 import { asRecord } from "../../utils/record";
 
-const MARKER = "bedtimeStarsGuard";
-const BUFFER = "bedtimeStarsBuffer";
+const MARKER = "bedtimeBuddiesGuard";
+const BUFFER = "bedtimeBuddiesBuffer";
 
 /** History state keys of Home Assistant's open dialogs (dialogs/make-dialog-manager.ts). */
 const HA_DIALOG_KEYS = ["dialog", "dialogData"] as const;

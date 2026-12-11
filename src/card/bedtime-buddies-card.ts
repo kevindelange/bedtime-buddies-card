@@ -7,22 +7,22 @@ import { sharedAudioEngine } from "../audio/engine";
 import type { ResolvedConfig } from "../config/types";
 import { validateConfig } from "../config/validate";
 import { createLocalize, hassLanguage, type LocalizeFunc } from "../localize/localize";
-import { BedtimeStarsScene, SCENE_TAG } from "../scene/scene";
+import { BedtimeBuddiesScene, SCENE_TAG } from "../scene/scene";
 import { THEMES } from "../themes/themes";
 import type { HomeAssistant } from "../types/ha";
 import { defineOnce } from "../utils/define";
 import { warn } from "../utils/log";
-import { cardStyles } from "./bedtime-stars-card.styles";
+import { cardStyles } from "./bedtime-buddies-card.styles";
 import { vibrate } from "./haptics";
 
-export const CARD_TAG = "bedtime-stars-card";
+export const CARD_TAG = "bedtime-buddies-card";
 
 const failureLabel = (localize: LocalizeFunc, { slot }: FailedAction): string =>
   slot.kind === "figure"
     ? localize("scene.warning_figure", { n: slot.order })
     : localize("scene.warning_complete");
 
-export class BedtimeStarsCard extends LitElement {
+export class BedtimeBuddiesCard extends LitElement {
   static override styles = cardStyles;
 
   static override properties = {
@@ -33,10 +33,10 @@ export class BedtimeStarsCard extends LitElement {
   private _hass: HomeAssistant | undefined;
   private _config: ResolvedConfig | undefined;
   private _language: string | undefined;
-  private scene: BedtimeStarsScene | undefined;
+  private scene: BedtimeBuddiesScene | undefined;
 
   static getConfigElement(): HTMLElement {
-    return document.createElement("bedtime-stars-card-editor");
+    return document.createElement("bedtime-buddies-card-editor");
   }
 
   static getStubConfig(): Record<string, unknown> {
@@ -140,10 +140,10 @@ export class BedtimeStarsCard extends LitElement {
   }
 }
 
-defineOnce(CARD_TAG, BedtimeStarsCard);
+defineOnce(CARD_TAG, BedtimeBuddiesCard);
 
 declare global {
   interface HTMLElementTagNameMap {
-    "bedtime-stars-card": BedtimeStarsCard;
+    "bedtime-buddies-card": BedtimeBuddiesCard;
   }
 }

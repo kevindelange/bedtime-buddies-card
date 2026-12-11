@@ -27,7 +27,7 @@ import { HitTester, type TouchPhase } from "./touch/hit-test";
 import { MissController } from "./touch/miss-controller";
 import { svgPoint } from "./touch/svg-point";
 
-export const SCENE_TAG = "bedtime-stars-scene";
+export const SCENE_TAG = "bedtime-buddies-scene";
 
 export interface FigureDoneDetail {
   /** 1-based: the n-th figure that was tapped. */
@@ -45,7 +45,7 @@ export interface FigureDoneDetail {
  * @fires figure-done - A figure was tapped for the first time.
  * @fires scene-closed - Closed with the close button or by `auto_close`, and removed.
  */
-export class BedtimeStarsScene extends LitElement {
+export class BedtimeBuddiesScene extends LitElement {
   static override styles = [
     sceneStyles,
     sparkleStyles,
@@ -99,7 +99,7 @@ export class BedtimeStarsScene extends LitElement {
   private adoptThemeStyles(root: ShadowRoot): void {
     adoptStyles(
       root,
-      BedtimeStarsScene.finalizeStyles([BedtimeStarsScene.styles, this._theme?.styles ?? []]),
+      BedtimeBuddiesScene.finalizeStyles([BedtimeBuddiesScene.styles, this._theme?.styles ?? []]),
     );
   }
 
@@ -263,11 +263,11 @@ export class BedtimeStarsScene extends LitElement {
   }
 }
 
-defineOnce(SCENE_TAG, BedtimeStarsScene);
+defineOnce(SCENE_TAG, BedtimeBuddiesScene);
 
 declare global {
   interface HTMLElementTagNameMap {
-    "bedtime-stars-scene": BedtimeStarsScene;
+    "bedtime-buddies-scene": BedtimeBuddiesScene;
   }
   interface HTMLElementEventMap {
     "figure-done": CustomEvent<FigureDoneDetail>;

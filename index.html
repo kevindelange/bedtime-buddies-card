@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Bedtime stars</title>
+    <title>Bedtime Buddies</title>
     <link rel="icon" href="data:," />
     <style>
       body {
@@ -41,7 +41,7 @@
       const query = new URLSearchParams(location.search);
       const language = query.get("lang") ?? "en";
       const { config } = validateConfig({
-        type: "custom:bedtime-stars-card",
+        type: "custom:bedtime-buddies-card",
         child_name: "Mila",
         themes: query.get("themes")?.split(",") ?? THEME_NAMES,
       });

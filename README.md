@@ -1,17 +1,17 @@
-# Bedtime Stars Card
+# Bedtime Buddies Card
 
 A bedtime ritual for young children, on your [Home Assistant](https://www.home-assistant.io/) dashboard.
 
 Stars sleep during the day. At bedtime, your child looks out of the bedroom window and wakes up three of them, one by one, so they can watch over your child all night. Every star that wakes up can run a Home Assistant action of your choice, such as dimming the lights. When all three are awake, a lullaby plays, the moon and the cuddly sloth on the windowsill fall asleep, and the stars keep watch.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars outside the bedroom window one by one, until the moon and the sloth fall asleep" width="300">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/bedtime-stars.gif" alt="Waking up the three stars outside the bedroom window one by one, until the moon and the sloth fall asleep" width="300">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-stars.png" alt="Stars: all stars awake outside the bedroom window, the moon and the sloth on the windowsill asleep: Sleep tight, Mila" width="250">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-jungle.png" alt="Jungle: a tiger cub, a monkey and a toucan asleep in a big tree, while fireflies keep watch" width="250">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/theme-mountains.png" alt="Mountains: a bear cub, a moose and a beaver asleep by a mountain lake, under the northern lights" width="250">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/theme-stars.png" alt="Stars: all stars awake outside the bedroom window, the moon and the sloth on the windowsill asleep: Sleep tight, Mila" width="250">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/theme-jungle.png" alt="Jungle: a tiger cub, a monkey and a toucan asleep in a big tree, while fireflies keep watch" width="250">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/theme-mountains.png" alt="Mountains: a bear cub, a moose and a beaver asleep by a mountain lake, under the northern lights" width="250">
 </p>
 
 ## Why I made this
@@ -41,22 +41,22 @@ Requires Home Assistant 2024.8 or newer.
 ### HACS
 
 1. In HACS, open the menu (⋮) → **Custom repositories**.
-2. Add `https://github.com/kevindelange/bedtime-stars-card` with type **Dashboard**.
-3. Search for **Bedtime Stars Card** and download it.
+2. Add `https://github.com/kevindelange/bedtime-buddies-card` with type **Dashboard**.
+3. Search for **Bedtime Buddies Card** and download it.
 4. Reload your browser.
 
 ### Manual
 
-1. Download `bedtime-stars-card.js` from the [latest release](https://github.com/kevindelange/bedtime-stars-card/releases/latest).
+1. Download `bedtime-buddies-card.js` from the [latest release](https://github.com/kevindelange/bedtime-buddies-card/releases/latest).
 2. Copy it to the `www` folder in your Home Assistant configuration folder.
-3. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter the URL `/local/bedtime-stars-card.js` and choose **JavaScript module**.
+3. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter the URL `/local/bedtime-buddies-card.js` and choose **JavaScript module**.
 
 ## Setup
 
-Edit your dashboard, add a card and search for **Bedtime Stars**. On the dashboard it is a slim button that opens the stars:
+Edit your dashboard, add a card and search for **Bedtime Buddies**. On the dashboard it is a slim button that opens the ritual:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-stars-card/main/docs/images/card.png" alt="The dashboard card: Bedtime stars, Let the stars shine together" width="422">
+  <img src="https://raw.githubusercontent.com/kevindelange/bedtime-buddies-card/main/docs/images/card.png" alt="The dashboard card: Bedtime stars, Let the stars shine together" width="422">
 </p>
 
 Everything can be set in the visual editor:
@@ -114,7 +114,7 @@ Home Assistant runs a script to the end, even when the phone locks. In one of th
 ### YAML
 
 ```yaml
-type: custom:bedtime-stars-card
+type: custom:bedtime-buddies-card
 child_name: Mila
 actions:
   - action: perform-action
@@ -168,7 +168,7 @@ Actions use `perform-action`, the same format as the actions in Home Assistant's
 npm install
 npm run dev     # the star screen in your browser; add ?lang=nl for Dutch
 npm test
-npm run build   # dist/bedtime-stars-card.js
+npm run build   # dist/bedtime-buddies-card.js
 ```
 
 ## Support

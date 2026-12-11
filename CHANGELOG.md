@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- **Breaking:** the card is now called Bedtime Buddies Card, as its themes have stars and animals. The card type is now `custom:bedtime-buddies-card` and the file `bedtime-buddies-card.js`. In HACS, remove Bedtime Stars Card and its custom repository, add `https://github.com/kevindelange/bedtime-buddies-card` with type Dashboard and download it; then change the type in your dashboard's YAML.
 - **Breaking:** `star_actions` is now called `actions`, as a theme may have animals instead of stars. The old name no longer works and shows an error: rename it in your YAML, or set the actions again in the visual editor.
 - The stars theme now looks out of a child's bedroom window: the stars wake up in the sky outside, above a sleeping town, and a cuddly sloth sits on the windowsill. The lamp in the room goes down and the town's lights go out with every star; at the end the moon and the sloth fall asleep. This replaces the hills and the house.
 - The goodnight lines rise a little as they fade in.
@@ -51,7 +52,7 @@ First release.
 - English and Dutch, following the Home Assistant language.
 - Reduced motion support: stars fade in instead of bouncing.
 
-[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/kevindelange/bedtime-stars-card/releases/tag/v1.0.0
+[Unreleased]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/kevindelange/bedtime-buddies-card/releases/tag/v1.0.0

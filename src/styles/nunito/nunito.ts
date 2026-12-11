@@ -4,7 +4,7 @@ import latin from "./latin.woff2?inline";
 import latinExt from "./latin-ext.woff2?inline";
 
 /** Our own family name, so a Nunito of the dashboard's theme is left alone. */
-export const NUNITO = "bedtime-stars-nunito";
+export const NUNITO = "bedtime-buddies-nunito";
 
 /** Google Fonts' subsets: every European letter a name or a line of text may have. */
 const FACES = [

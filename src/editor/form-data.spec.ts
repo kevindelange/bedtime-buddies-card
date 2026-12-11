@@ -9,7 +9,7 @@ describe("editor form data", () => {
   it("flattens the actions and fills defaults", () => {
     expect(
       configToFormData(
-        { type: "custom:bedtime-stars-card", actions: [null, action] },
+        { type: "custom:bedtime-buddies-card", actions: [null, action] },
         defaults,
       ),
     ).toEqual({
@@ -26,16 +26,16 @@ describe("editor form data", () => {
 
   it("takes out star_actions, the old name of actions, so the card works again", () => {
     const config = formDataToConfig(
-      { type: "custom:bedtime-stars-card", star_actions: [action] } as never,
+      { type: "custom:bedtime-buddies-card", star_actions: [action] } as never,
       { action_1: action },
       defaults,
     );
-    expect(config).toEqual({ type: "custom:bedtime-stars-card", actions: [action] });
+    expect(config).toEqual({ type: "custom:bedtime-buddies-card", actions: [action] });
   });
 
   it("writes a short config back and keeps unknown keys", () => {
     const config = formDataToConfig(
-      { type: "custom:bedtime-stars-card", grid_options: { rows: 1 } } as never,
+      { type: "custom:bedtime-buddies-card", grid_options: { rows: 1 } } as never,
       {
         title: "",
         child_name: "Mila",
@@ -51,7 +51,7 @@ describe("editor form data", () => {
       defaults,
     );
     expect(config).toEqual({
-      type: "custom:bedtime-stars-card",
+      type: "custom:bedtime-buddies-card",
       grid_options: { rows: 1 },
       child_name: "Mila",
       lullaby: false,
@@ -60,7 +60,7 @@ describe("editor form data", () => {
   });
 
   it("stores the themes in a fixed order, and nothing for the default", () => {
-    const base = { type: "custom:bedtime-stars-card" as const };
+    const base = { type: "custom:bedtime-buddies-card" as const };
     const write = (themes: ("stars" | "jungle")[]) =>
       formDataToConfig({ ...base, themes: ["jungle"] }, { themes }, defaults);
     expect(write(["jungle", "stars"])).toEqual({ ...base, themes: ["stars", "jungle"] });
@@ -72,16 +72,16 @@ describe("editor form data", () => {
 
   it("removes actions when all are empty", () => {
     const config = formDataToConfig(
-      { type: "custom:bedtime-stars-card", actions: [action] },
+      { type: "custom:bedtime-buddies-card", actions: [action] },
       { action_1: { action: "none" } },
       defaults,
     );
-    expect(config).toEqual({ type: "custom:bedtime-stars-card" });
+    expect(config).toEqual({ type: "custom:bedtime-buddies-card" });
   });
 
   it("stores end texts only when they differ from the default", () => {
     const config = formDataToConfig(
-      { type: "custom:bedtime-stars-card", goodnight_text: "Good night, {name}" },
+      { type: "custom:bedtime-buddies-card", goodnight_text: "Good night, {name}" },
       {
         goodnight_text: "Sweet dreams, {name}",
         goodnight_subtext: "The stars are watching over you",
@@ -89,7 +89,7 @@ describe("editor form data", () => {
       defaults,
     );
     expect(config).toEqual({
-      type: "custom:bedtime-stars-card",
+      type: "custom:bedtime-buddies-card",
       goodnight_text: "Sweet dreams, {name}",
     });
   });
@@ -97,12 +97,12 @@ describe("editor form data", () => {
   it("stores a cleared end text as an empty line, and the default again as nothing", () => {
     // Home Assistant's text field sends `undefined` when you clear it.
     const cleared = formDataToConfig(
-      { type: "custom:bedtime-stars-card", goodnight_subtext: "Sweet dreams" },
+      { type: "custom:bedtime-buddies-card", goodnight_subtext: "Sweet dreams" },
       { goodnight_text: undefined, goodnight_subtext: "  " },
       defaults,
     );
     expect(cleared).toEqual({
-      type: "custom:bedtime-stars-card",
+      type: "custom:bedtime-buddies-card",
       goodnight_text: "",
       goodnight_subtext: "",
     });
@@ -111,12 +111,12 @@ describe("editor form data", () => {
       { goodnight_text: "Sleep tight, {name}", goodnight_subtext: "" },
       defaults,
     );
-    expect(restored).toEqual({ type: "custom:bedtime-stars-card", goodnight_subtext: "" });
+    expect(restored).toEqual({ type: "custom:bedtime-buddies-card", goodnight_subtext: "" });
   });
 
   it("shows an empty line as an empty field, not as the default", () => {
     const data = configToFormData(
-      { type: "custom:bedtime-stars-card", goodnight_text: "", goodnight_subtext: null },
+      { type: "custom:bedtime-buddies-card", goodnight_text: "", goodnight_subtext: null },
       defaults,
     );
     expect([data.goodnight_text, data.goodnight_subtext]).toEqual(["", ""]);
@@ -125,7 +125,7 @@ describe("editor form data", () => {
   it("shows a stored end text instead of the default", () => {
     expect(
       configToFormData(
-        { type: "custom:bedtime-stars-card", goodnight_subtext: "Sweet dreams" },
+        { type: "custom:bedtime-buddies-card", goodnight_subtext: "Sweet dreams" },
         defaults,
       ).goodnight_subtext,
     ).toBe("Sweet dreams");

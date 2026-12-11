@@ -1,6 +1,6 @@
 import { css, html, LitElement, type TemplateResult } from "lit";
 
-import type { BedtimeStarsCardConfig } from "../config/types";
+import type { BedtimeBuddiesCardConfig } from "../config/types";
 import { themeList } from "../config/validate";
 import { createLocalize, defaultEndTexts, hassLanguage, type LocalizeFunc } from "../localize/localize";
 import type { HomeAssistant } from "../types/ha";
@@ -8,13 +8,13 @@ import { defineOnce } from "../utils/define";
 import { configToFormData, type EditorFormData, formDataToConfig } from "./form-data";
 import { buildSchema, fieldHelper, fieldLabel, type SchemaItem } from "./schema";
 
-export const EDITOR_TAG = "bedtime-stars-card-editor";
+export const EDITOR_TAG = "bedtime-buddies-card-editor";
 
 /**
  * Not `getConfigForm`: ha-form cannot address list items (`actions`), and its labels
  * can only use Home Assistant's own translations.
  */
-export class BedtimeStarsCardEditor extends LitElement {
+export class BedtimeBuddiesCardEditor extends LitElement {
   // Inline (the default for custom elements), the form gets line spacing below it.
   static override styles = css`
     :host {
@@ -28,9 +28,9 @@ export class BedtimeStarsCardEditor extends LitElement {
   };
 
   hass: HomeAssistant | undefined;
-  private _config: BedtimeStarsCardConfig | undefined;
+  private _config: BedtimeBuddiesCardConfig | undefined;
 
-  setConfig(config: BedtimeStarsCardConfig): void {
+  setConfig(config: BedtimeBuddiesCardConfig): void {
     this._config = config;
   }
 
@@ -73,10 +73,10 @@ export class BedtimeStarsCardEditor extends LitElement {
   }
 }
 
-defineOnce(EDITOR_TAG, BedtimeStarsCardEditor);
+defineOnce(EDITOR_TAG, BedtimeBuddiesCardEditor);
 
 declare global {
   interface HTMLElementTagNameMap {
-    "bedtime-stars-card-editor": BedtimeStarsCardEditor;
+    "bedtime-buddies-card-editor": BedtimeBuddiesCardEditor;
   }
 }

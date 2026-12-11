@@ -1,6 +1,6 @@
-import "./editor/bedtime-stars-card-editor";
+import "./editor/bedtime-buddies-card-editor";
 
-import { CARD_TAG } from "./card/bedtime-stars-card";
+import { CARD_TAG } from "./card/bedtime-buddies-card";
 import { createLocalize } from "./localize/localize";
 
 declare const __CARD_VERSION__: string;
@@ -16,10 +16,10 @@ if (!registered) {
     name: localize("card.name"),
     description: localize("card.description"),
     preview: true,
-    documentationURL: "https://github.com/kevindelange/bedtime-stars-card",
+    documentationURL: "https://github.com/kevindelange/bedtime-buddies-card",
   });
   console.info(
-    `%c BEDTIME-STARS-CARD %c v${__CARD_VERSION__} `,
+    `%c BEDTIME-BUDDIES-CARD %c v${__CARD_VERSION__} `,
     "color:#1a1d58;background:#ffe066;font-weight:700;border-radius:4px 0 0 4px",
     "color:#fff;background:#3b3290;border-radius:0 4px 4px 0",
   );

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { validateConfig } from "./validate";
 
-const base = { type: "custom:bedtime-stars-card" };
+const base = { type: "custom:bedtime-buddies-card" };
 
 describe("validateConfig", () => {
   it("applies defaults for a minimal config", () => {
@@ -56,14 +56,14 @@ describe("validateConfig", () => {
 
   it("keeps an empty end text as an empty line, and a missing one as the default", () => {
     const empty = validateConfig({
-      type: "custom:bedtime-stars-card",
+      type: "custom:bedtime-buddies-card",
       goodnight_text: "  ",
       goodnight_subtext: null,
     }).config;
     expect([empty.goodnightText, empty.goodnightSubtext]).toEqual(["", ""]);
-    const missing = validateConfig({ type: "custom:bedtime-stars-card" }).config;
+    const missing = validateConfig({ type: "custom:bedtime-buddies-card" }).config;
     expect([missing.goodnightText, missing.goodnightSubtext]).toEqual([undefined, undefined]);
-    expect(() => validateConfig({ type: "custom:bedtime-stars-card", goodnight_text: 3 })).toThrow(
+    expect(() => validateConfig({ type: "custom:bedtime-buddies-card", goodnight_text: 3 })).toThrow(
       /goodnight_text/,
     );
   });

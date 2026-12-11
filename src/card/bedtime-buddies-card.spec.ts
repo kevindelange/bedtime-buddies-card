@@ -2,27 +2,27 @@ import "../main";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { BedtimeStarsScene } from "../scene/scene";
+import type { BedtimeBuddiesScene } from "../scene/scene";
 import { jungleTheme } from "../themes/jungle/jungle-theme";
 import { starsTheme } from "../themes/stars/stars-theme";
 import type { HomeAssistant } from "../types/ha";
-import { BedtimeStarsCard } from "./bedtime-stars-card";
+import { BedtimeBuddiesCard } from "./bedtime-buddies-card";
 
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const createCard = (config: Record<string, unknown> = {}, language = "en") => {
-  const card = document.createElement("bedtime-stars-card");
+  const card = document.createElement("bedtime-buddies-card");
   const callService = vi.fn<HomeAssistant["callService"]>(() => Promise.resolve());
   card.hass = { locale: { language }, callService };
-  card.setConfig({ type: "custom:bedtime-stars-card", ...config });
+  card.setConfig({ type: "custom:bedtime-buddies-card", ...config });
   document.body.append(card);
   return { card, callService };
 };
 
-const openScene = async (card: BedtimeStarsCard): Promise<BedtimeStarsScene> => {
+const openScene = async (card: BedtimeBuddiesCard): Promise<BedtimeBuddiesScene> => {
   await card.updateComplete;
   card.shadowRoot?.querySelector("button")?.click();
-  const scene = document.body.querySelector("bedtime-stars-scene");
+  const scene = document.body.querySelector("bedtime-buddies-scene");
   if (!scene) throw new Error("scene did not open");
   return scene;
 };
@@ -37,10 +37,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("bedtime-stars-card", () => {
+describe("bedtime-buddies-card", () => {
   it("registers itself for the card picker", () => {
-    expect(customElements.get("bedtime-stars-card")).toBe(BedtimeStarsCard);
-    expect(window.customCards?.some(({ type }) => type === "bedtime-stars-card")).toBe(true);
+    expect(customElements.get("bedtime-buddies-card")).toBe(BedtimeBuddiesCard);
+    expect(window.customCards?.some(({ type }) => type === "bedtime-buddies-card")).toBe(true);
   });
 
   it("reports its size and a working stub config", () => {
@@ -48,14 +48,14 @@ describe("bedtime-stars-card", () => {
     expect(card.getCardSize()).toBe(1);
     expect(card.getGridOptions()).toEqual({ columns: 12, rows: "auto", min_rows: 1 });
     expect(() => {
-      card.setConfig({ type: "custom:bedtime-stars-card", ...BedtimeStarsCard.getStubConfig() });
+      card.setConfig({ type: "custom:bedtime-buddies-card", ...BedtimeBuddiesCard.getStubConfig() });
     }).not.toThrow();
   });
 
   it("throws a readable error for an invalid config", () => {
-    const card = document.createElement("bedtime-stars-card");
+    const card = document.createElement("bedtime-buddies-card");
     expect(() => {
-      card.setConfig({ type: "custom:bedtime-stars-card", actions: [{}, {}, {}, {}] });
+      card.setConfig({ type: "custom:bedtime-buddies-card", actions: [{}, {}, {}, {}] });
     }).toThrow(/only 3 \(one per tap\)/);
   });
 
@@ -66,7 +66,7 @@ describe("bedtime-stars-card", () => {
     expect(card.shadowRoot?.querySelector("button")?.getAttribute("aria-label")).toBe(
       "Slaapsterretjes openen",
     );
-    card.setConfig({ type: "custom:bedtime-stars-card", title: "Time for bed" });
+    card.setConfig({ type: "custom:bedtime-buddies-card", title: "Time for bed" });
     await card.updateComplete;
     expect(card.shadowRoot?.querySelector(".title")?.textContent).toBe("Time for bed");
   });

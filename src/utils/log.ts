@@ -1,4 +1,4 @@
-const PREFIX = "[bedtime-stars-card]";
+const PREFIX = "[bedtime-buddies-card]";
 
 export const warn = (...details: unknown[]): void => {
   console.warn(PREFIX, ...details);

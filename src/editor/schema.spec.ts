@@ -8,7 +8,7 @@ const localize = createLocalize("nl");
 describe("editor schema", () => {
   it("puts every action in its own collapsible panel, showing what is set", () => {
     const schema = buildSchema(localize, {
-      type: "custom:bedtime-stars-card",
+      type: "custom:bedtime-buddies-card",
       actions: [{ action: "perform-action", perform_action: "light.turn_on" }],
     });
     const panels = schema.filter((item) =>
@@ -23,7 +23,7 @@ describe("editor schema", () => {
   });
 
   it("groups the end texts under their own title, as Line 1 and Line 2", () => {
-    const schema = buildSchema(localize, { type: "custom:bedtime-stars-card" });
+    const schema = buildSchema(localize, { type: "custom:bedtime-buddies-card" });
     const goodnight = schema.find((item) => item.title === "Welterusten-tekst");
     expect(goodnight?.schema?.map(({ name }) => name)).toEqual([
       "child_name",
@@ -34,7 +34,7 @@ describe("editor schema", () => {
   });
 
   it("offers the themes first, as checkboxes", () => {
-    const [themes] = buildSchema(localize, { type: "custom:bedtime-stars-card" });
+    const [themes] = buildSchema(localize, { type: "custom:bedtime-buddies-card" });
     expect(themes?.name).toBe("themes");
     expect(themes?.selector).toEqual({
       select: {
@@ -51,13 +51,13 @@ describe("editor schema", () => {
 
   it("names the actions after the theme's figures", () => {
     const jungle = createLocalize("nl", "jungle");
-    const schema = buildSchema(jungle, { type: "custom:bedtime-stars-card", themes: ["jungle"] });
+    const schema = buildSchema(jungle, { type: "custom:bedtime-buddies-card", themes: ["jungle"] });
     const first = schema.find((item) => item.schema?.[0]?.name === "action_1");
     expect(first?.title).toBe("Actie bij het 1e dier");
   });
 
   it("starts with every panel collapsed, so the editor fits in Home Assistant's dialog", () => {
-    const schema = buildSchema(localize, { type: "custom:bedtime-stars-card" });
+    const schema = buildSchema(localize, { type: "custom:bedtime-buddies-card" });
     const panels = schema.filter((item) => item.type === "expandable");
     expect(panels.length).toBe(schema.length - 1);
     expect(panels.every((item) => !item.expanded)).toBe(true);

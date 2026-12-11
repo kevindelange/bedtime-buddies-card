@@ -1,6 +1,6 @@
 import { describeAction } from "../actions/perform-action";
 import { THEME_NAMES } from "../config/defaults";
-import type { BedtimeStarsCardConfig } from "../config/types";
+import type { BedtimeBuddiesCardConfig } from "../config/types";
 import type { LocalizeFunc } from "../localize/localize";
 import type { ActionConfig } from "../types/ha";
 import { ACTION_KEYS } from "./form-data";
@@ -59,7 +59,7 @@ const themesField = (localize: LocalizeFunc): SchemaItem => ({
  */
 export const buildSchema = (
   localize: LocalizeFunc,
-  config: BedtimeStarsCardConfig,
+  config: BedtimeBuddiesCardConfig,
 ): SchemaItem[] => [
   themesField(localize),
   panel(localize("editor.card_texts"), [

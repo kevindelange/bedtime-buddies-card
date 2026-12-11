@@ -1,5 +1,5 @@
 import { DEFAULTS, THEME_NAMES, type ThemeName } from "../config/defaults";
-import type { BedtimeStarsCardConfig } from "../config/types";
+import type { BedtimeBuddiesCardConfig } from "../config/types";
 import { themeList } from "../config/validate";
 import type { ActionConfig } from "../types/ha";
 import { isRecord } from "../utils/record";
@@ -59,7 +59,7 @@ const endTextField = (value: string | null | undefined, fallback: string): strin
   value === undefined ? fallback : (value ?? "");
 
 export const configToFormData = (
-  config: BedtimeStarsCardConfig,
+  config: BedtimeBuddiesCardConfig,
   defaults: EndTextDefaults,
 ): EditorFormData => {
   const entries: Entry[] = [
@@ -91,11 +91,11 @@ const usedActions = (data: EditorFormData): (ActionConfig | null)[] => {
 
 /** Writes only what differs from the defaults, to keep the YAML short. */
 export const formDataToConfig = (
-  previous: BedtimeStarsCardConfig,
+  previous: BedtimeBuddiesCardConfig,
   data: EditorFormData,
   defaults: EndTextDefaults,
-): BedtimeStarsCardConfig => {
-  const config: BedtimeStarsCardConfig = {
+): BedtimeBuddiesCardConfig => {
+  const config: BedtimeBuddiesCardConfig = {
     ...Object.fromEntries(Object.entries(previous).filter(([key]) => !MANAGED_KEYS.has(key))),
     type: previous.type,
   };

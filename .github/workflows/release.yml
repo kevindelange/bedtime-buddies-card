@@ -27,7 +27,7 @@ jobs:
           fi
       - run: npm test
       - run: npm run build
-      - name: Upload bedtime-stars-card.js to the release
+      - name: Upload bedtime-buddies-card.js to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" dist/bedtime-stars-card.js --clobber
+        run: gh release upload "$GITHUB_REF_NAME" dist/bedtime-buddies-card.js --clobber
