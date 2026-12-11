@@ -40,18 +40,24 @@ export const spruce = ({ x, base, height, spread, seed }: Spruce): string => {
   const levels = gaps
     .map((_, index) => gaps.slice(0, index + 1).reduce((sum, gap) => sum + gap, 0) / total);
 
-  const branches = (sign: number): Branch[] =>
-    levels.map((level, index) => {
-      const y = top.y + level * crown;
+  const branches = (sign: number): Branch[] => {
+    const shapes = levels.map((level) => ({
+      length: height * spread * level ** 0.9 * (random() < 0.15 ? 0.7 : 0.85 + random() * 0.35),
+      inner: 0.3 + random() * 0.2,
+    }));
+    return shapes.map(({ inner }, index) => {
+      const y = top.y + (levels[index] ?? 1) * crown;
       const step = (gaps[index] ?? 1) / total * crown;
-      const reach = random() < 0.15 ? 0.7 : 0.85 + random() * 0.35;
-      const half = sign * height * spread * level ** 0.9 * reach;
+      // Some branches reach out further than others, but none is shorter than one above it: a
+      // spruce only widens towards the ground.
+      const half = sign * Math.max(...shapes.slice(0, index + 1).map(({ length }) => length));
       return {
         bend: { x: x + half * 0.55, y: y - step * 0.9 },
         tip: { x: x + half, y: y + step * 0.1 },
-        inner: { x: x + half * (0.3 + random() * 0.2), y: y - step * 0.15 },
+        inner: { x: x + half * inner, y: y - step * 0.15 },
       };
     });
+  };
 
   const left = branches(-1).map(({ bend, tip, inner }) => `Q${at(bend)} ${at(tip)}L${at(inner)}`);
   // Walked from the bottom up, so the outline goes round the tree.

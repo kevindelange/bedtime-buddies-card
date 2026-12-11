@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { range } from "../../../utils/numbers";
 import { spruce } from "./spruce";
 
 const tree = { x: 100, base: 500, height: 300, spread: 0.16, seed: 4 };
@@ -24,5 +25,16 @@ describe("spruce", () => {
     expect(Math.min(...xValues)).toBeGreaterThanOrEqual(100 - 300 * 0.16 * 1.2);
     expect(Math.max(...xValues)).toBeLessThanOrEqual(100 + 300 * 0.16 * 1.2);
     expect(points(outline).length).toBeGreaterThan(20);
+  });
+
+  it("is widest at its lowest branches, whatever the seed", () => {
+    range(1, 1, 20).forEach((seed) => {
+      const outline = spruce({ ...tree, seed });
+      // Up the right side, every branch starts with a line to its tip; the first one after the
+      // trunk is the lowest.
+      const tips = [...outline.matchAll(/L(-?\d+(\.\d+)?) /g)].map(([, x]) => Number(x));
+      const lowestTip = Number(/V485L(-?\d+(\.\d+)?)/.exec(outline)?.[1]);
+      expect(lowestTip).toBe(Math.max(...tips));
+    });
   });
 });
