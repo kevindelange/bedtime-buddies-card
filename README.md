@@ -205,6 +205,11 @@ npm test
 npm run build   # dist/bedtime-stars-card.js
 ```
 
+## Support
+
+If the card makes bedtime a little easier in your home, you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/kevindelange). Thank you!
+
 ## License
 
 [MIT](LICENSE). The card brings along the [Nunito](https://github.com/googlefonts/nunito) font,
