@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - A jungle theme: tuck in a tiger cub, a monkey and a toucan on the branches of a big jungle
@@ -74,6 +76,7 @@ First release.
 - English and Dutch, following the Home Assistant language.
 - Reduced motion support: stars fade in instead of bouncing.
 
-[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/kevindelange/bedtime-stars-card/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kevindelange/bedtime-stars-card/releases/tag/v1.0.0
