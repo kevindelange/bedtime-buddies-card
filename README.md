@@ -62,7 +62,7 @@ Edit your dashboard, add a card and search for **Bedtime Buddies**. On the dashb
 Everything can be set in the visual editor:
 
 - **Dashboard card:** the title and subtitle on the card.
-- **Good-night text:** your child's name and the two lines shown at the end.
+- **Good-night text:** your child's name. The two lines shown at the end go with the theme; turn on **Change the text** to write your own, for every theme.
 - **An action for the 1st, 2nd and 3rd tap**, and **one when all three are done.** Each is a regular Home Assistant action, such as `light.turn_on`, `scene.turn_on` or `script.turn_on`. Leave one empty and that tap only plays in the scene.
 - **Sound and vibration:** sound, lullaby, vibration, and whether the screen closes by itself.
 

@@ -3,7 +3,7 @@ import { THEME_NAMES } from "../config/defaults";
 import type { BedtimeBuddiesCardConfig } from "../config/types";
 import type { LocalizeFunc } from "../localize/localize";
 import type { ActionConfig } from "../types/ha";
-import { ACTION_KEYS } from "./form-data";
+import { ACTION_KEYS, hasCustomEndTexts } from "./form-data";
 
 /** The part of Home Assistant's ha-form schema this editor uses. */
 export interface SchemaItem {
@@ -68,8 +68,10 @@ export const buildSchema = (
   ]),
   panel(localize("editor.goodnight"), [
     { name: "child_name", selector: text },
-    { name: "goodnight_text", selector: text },
-    { name: "goodnight_subtext", selector: text },
+    { name: "custom_goodnight", selector: toggle },
+    ...hasCustomEndTexts(config)
+      ? [{ name: "goodnight_text", selector: text }, { name: "goodnight_subtext", selector: text }]
+      : [],
   ]),
   ...ACTION_KEYS.map((name, index) => actionPanel(name, config.actions?.[index], localize)),
   actionPanel("on_complete", config.on_complete, localize),
@@ -91,6 +93,7 @@ const LABELS: Record<string, string> = {
   title: "editor.title",
   subtitle: "editor.subtitle",
   child_name: "editor.child_name",
+  custom_goodnight: "editor.custom_goodnight",
   goodnight_text: "editor.line_1",
   goodnight_subtext: "editor.line_2",
   sound: "editor.sound",
@@ -106,6 +109,7 @@ const LABELS: Record<string, string> = {
 /** Only under the first action: it explains all of them. */
 const HELPERS: Record<string, string> = {
   themes: "editor.themes_helper",
+  custom_goodnight: "editor.custom_goodnight_helper",
   goodnight_subtext: "editor.goodnight_helper",
   lullaby: "editor.lullaby_helper",
   vibration: "editor.vibration_helper",

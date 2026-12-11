@@ -10,6 +10,8 @@ export interface EditorFormData {
   title?: string;
   subtitle?: string;
   child_name?: string;
+  /** Only in the editor: on when the config has end texts of its own. */
+  custom_goodnight?: boolean;
   // Home Assistant's text field sends `undefined` when it is cleared.
   goodnight_text?: string | undefined;
   goodnight_subtext?: string | undefined;
@@ -54,21 +56,48 @@ const isEmptyAction = (value: unknown): boolean =>
 
 const isSet = ([, value]: Entry): boolean => value !== undefined && value !== null;
 
-/** Missing: the default, filled in so you can see where {name} goes. Empty: no line. */
+/**
+ * End texts of its own hold for every theme; without them, each theme has its own. The editor
+ * turns them on and off as one.
+ */
+export const hasCustomEndTexts = (config: BedtimeBuddiesCardConfig): boolean =>
+  END_TEXT_KEYS.some((key) => config[key] !== undefined);
+
+/** Missing: the default, filled in so you can see where {name} goes. Left out in YAML: empty. */
 const endTextField = (value: string | null | undefined, fallback: string): string =>
   value === undefined ? fallback : (value ?? "");
+
+/**
+ * What you type, or the default for a field you cleared: in the editor a line cannot be left
+ * out. One left out in YAML (`""`) stays out until you type something in it.
+ */
+const endText = (
+  typed: string | undefined,
+  stored: string | null | undefined,
+  fallback: string,
+): string => {
+  const text = typed?.trim();
+  if (text) return text;
+  return typed !== undefined && (stored === "" || stored === null) ? "" : fallback;
+};
 
 export const configToFormData = (
   config: BedtimeBuddiesCardConfig,
   defaults: EndTextDefaults,
 ): EditorFormData => {
+  const custom = hasCustomEndTexts(config);
   const entries: Entry[] = [
     ["themes", [...themeList(config.themes)]],
     ["title", config.title],
     ["subtitle", config.subtitle],
     ["child_name", config.child_name],
-    ["goodnight_text", endTextField(config.goodnight_text, defaults.text)],
-    ["goodnight_subtext", endTextField(config.goodnight_subtext, defaults.subtext)],
+    ["custom_goodnight", custom],
+    ...custom
+      ? [
+          ["goodnight_text", endTextField(config.goodnight_text, defaults.text)],
+          ["goodnight_subtext", endTextField(config.goodnight_subtext, defaults.subtext)],
+        ] as const
+      : [],
     ["sound", config.sound ?? DEFAULTS.sound],
     ["lullaby", config.lullaby ?? DEFAULTS.lullaby],
     ["vibration", config.vibration ?? DEFAULTS.vibration],
@@ -109,13 +138,13 @@ export const formDataToConfig = (
     if (text?.trim()) config[key] = text;
   });
 
-  // A default end text is not stored, so it keeps following the language. Cleared: "".
-  const endTextDefaults = { goodnight_text: defaults.text, goodnight_subtext: defaults.subtext };
-  END_TEXT_KEYS.forEach((key) => {
-    if (!(key in data)) return;
-    const text = data[key]?.trim() ?? "";
-    if (text !== endTextDefaults[key]) config[key] = text;
-  });
+  // Both, even when one is the default: they now hold for every theme.
+  if (data.custom_goodnight) {
+    const endTextDefaults = { goodnight_text: defaults.text, goodnight_subtext: defaults.subtext };
+    END_TEXT_KEYS.forEach((key) => {
+      config[key] = endText(data[key], previous[key], endTextDefaults[key]);
+    });
+  }
 
   TOGGLE_KEYS.forEach((key) => {
     if (data[key] === false) config[key] = false;

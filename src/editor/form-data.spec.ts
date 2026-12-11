@@ -14,8 +14,7 @@ describe("editor form data", () => {
       ),
     ).toEqual({
       themes: ["stars"],
-      goodnight_text: "Sleep tight, {name}",
-      goodnight_subtext: "The stars are watching over you",
+      custom_goodnight: false,
       sound: true,
       lullaby: true,
       vibration: true,
@@ -79,55 +78,47 @@ describe("editor form data", () => {
     expect(config).toEqual({ type: "custom:bedtime-buddies-card" });
   });
 
-  it("stores end texts only when they differ from the default", () => {
-    const config = formDataToConfig(
-      { type: "custom:bedtime-buddies-card", goodnight_text: "Good night, {name}" },
-      {
-        goodnight_text: "Sweet dreams, {name}",
-        goodnight_subtext: "The stars are watching over you",
-      },
+  it("leaves the end texts to the theme until you change them", () => {
+    const base = { type: "custom:bedtime-buddies-card" as const };
+    expect(formDataToConfig(base, { custom_goodnight: false }, defaults)).toEqual(base);
+    expect(formDataToConfig(
+      { ...base, goodnight_text: "Night, {name}", goodnight_subtext: "" },
+      { custom_goodnight: false, goodnight_text: "Night, {name}", goodnight_subtext: "" },
       defaults,
-    );
+    )).toEqual(base);
+  });
+
+  it("stores both end texts once you change them, filled in with the defaults", () => {
+    const base = { type: "custom:bedtime-buddies-card" as const };
+    const config = formDataToConfig(base, { custom_goodnight: true }, defaults);
+    expect(config).toEqual({
+      ...base,
+      goodnight_text: "Sleep tight, {name}",
+      goodnight_subtext: "The stars are watching over you",
+    });
+    expect(configToFormData(config, defaults)).toMatchObject({
+      custom_goodnight: true,
+      goodnight_text: "Sleep tight, {name}",
+      goodnight_subtext: "The stars are watching over you",
+    });
+  });
+
+  it("gives a cleared field its default back, but keeps a line left out in YAML", () => {
+    const previous = {
+      type: "custom:bedtime-buddies-card" as const,
+      goodnight_text: "Night, {name}",
+      goodnight_subtext: "",
+    };
+    const data = configToFormData(previous, defaults);
+    expect(data.goodnight_subtext).toBe("");
+    // Home Assistant's text field sends `undefined` when you clear it.
+    const config = formDataToConfig(previous, { ...data, goodnight_text: undefined }, defaults);
     expect(config).toEqual({
       type: "custom:bedtime-buddies-card",
-      goodnight_text: "Sweet dreams, {name}",
-    });
-  });
-
-  it("stores a cleared end text as an empty line, and the default again as nothing", () => {
-    // Home Assistant's text field sends `undefined` when you clear it.
-    const cleared = formDataToConfig(
-      { type: "custom:bedtime-buddies-card", goodnight_subtext: "Sweet dreams" },
-      { goodnight_text: undefined, goodnight_subtext: "  " },
-      defaults,
-    );
-    expect(cleared).toEqual({
-      type: "custom:bedtime-buddies-card",
-      goodnight_text: "",
+      goodnight_text: "Sleep tight, {name}",
       goodnight_subtext: "",
     });
-    const restored = formDataToConfig(
-      cleared,
-      { goodnight_text: "Sleep tight, {name}", goodnight_subtext: "" },
-      defaults,
-    );
-    expect(restored).toEqual({ type: "custom:bedtime-buddies-card", goodnight_subtext: "" });
-  });
-
-  it("shows an empty line as an empty field, not as the default", () => {
-    const data = configToFormData(
-      { type: "custom:bedtime-buddies-card", goodnight_text: "", goodnight_subtext: null },
-      defaults,
-    );
-    expect([data.goodnight_text, data.goodnight_subtext]).toEqual(["", ""]);
-  });
-
-  it("shows a stored end text instead of the default", () => {
-    expect(
-      configToFormData(
-        { type: "custom:bedtime-buddies-card", goodnight_subtext: "Sweet dreams" },
-        defaults,
-      ).goodnight_subtext,
-    ).toBe("Sweet dreams");
+    expect(formDataToConfig(config, { ...data, goodnight_subtext: " Dream " }, defaults))
+      .toMatchObject({ goodnight_subtext: "Dream" });
   });
 });

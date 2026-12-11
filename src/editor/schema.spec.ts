@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { BedtimeBuddiesCardConfig } from "../config/types";
 import { createLocalize } from "../localize/localize";
 import { buildSchema, fieldHelper, fieldLabel } from "./schema";
 
@@ -22,15 +23,21 @@ describe("editor schema", () => {
     expect(panels.every(({ type, schema: fields }) => type === "expandable" && fields?.length === 1)).toBe(true);
   });
 
-  it("groups the end texts under their own title, as Line 1 and Line 2", () => {
-    const schema = buildSchema(localize, { type: "custom:bedtime-buddies-card" });
-    const goodnight = schema.find((item) => item.title === "Welterusten-tekst");
-    expect(goodnight?.schema?.map(({ name }) => name)).toEqual([
+  it("shows the end texts under their own title only when you change them", () => {
+    const fields = (config: BedtimeBuddiesCardConfig) => buildSchema(localize, config)
+      .find((item) => item.title === "Welterusten-tekst")?.schema?.map(({ name }) => name);
+    expect(fields({ type: "custom:bedtime-buddies-card" })).toEqual([
       "child_name",
+      "custom_goodnight",
+    ]);
+    expect(fields({ type: "custom:bedtime-buddies-card", goodnight_subtext: "Dream" })).toEqual([
+      "child_name",
+      "custom_goodnight",
       "goodnight_text",
       "goodnight_subtext",
     ]);
-    expect(schema[1]?.title).toBe("Dashboardkaart");
+    expect(buildSchema(localize, { type: "custom:bedtime-buddies-card" })[1]?.title)
+      .toBe("Dashboardkaart");
   });
 
   it("offers the themes first, as checkboxes", () => {
