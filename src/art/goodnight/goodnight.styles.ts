@@ -2,7 +2,9 @@ import { css } from "lit";
 
 /** The lines rise a little as they fade in; transform units are viewBox units here. */
 export const goodnightStyles = css`
+  /* A layer of its own from the start, so it does not blink on Android; see star.styles.ts. */
   .goodnight {
+    will-change: transform, opacity;
     opacity: 0;
     transform: translateY(14px);
     transition:

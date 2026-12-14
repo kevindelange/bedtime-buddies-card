@@ -1,6 +1,11 @@
 import { css } from "lit";
 
 export const slothStyles = css`
+  /* Layers of their own from the start, so they do not blink on Android; see star.styles.ts. */
+  .sloth,
+  .sloth-head {
+    will-change: transform;
+  }
   .sloth-head {
     transition: transform 2.4s ease-in-out;
   }
@@ -20,6 +25,7 @@ export const slothStyles = css`
 
   .zzz text {
     opacity: 0;
+    will-change: transform, opacity;
   }
   .settled .zzz text {
     animation: zzz 4.5s ease-in-out infinite;

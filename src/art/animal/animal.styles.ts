@@ -13,6 +13,24 @@ export const animalStyles = css`
   }
 
   /*
+   * Layers of their own from the start: Chrome gives what starts or stops moving a layer, and on
+   * Android a new layer is missing from its first frame, so it blinked.
+   */
+  .pose,
+  .nightlight {
+    will-change: opacity;
+  }
+  .settle,
+  .dip {
+    will-change: transform;
+  }
+  .puff,
+  .big-z,
+  .z {
+    will-change: transform, opacity;
+  }
+
+  /*
    * Tucked in, as one movement: the awake pose ducks down at once, the poses swap at the lowest
    * point, where both are squashed and no ghost of the other shows, and the asleep one bounces
    * back. The swap (0.17–0.22 s) falls where dip has bottomed out and settle still holds the

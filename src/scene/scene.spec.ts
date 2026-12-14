@@ -85,6 +85,10 @@ describe("scene", () => {
     const parts = ["defs", "scenery", "front"].map((name) => root.querySelector(`.${name}`));
     expect(parts).not.toContain(null);
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
+    // What moves at the end is drawn apart from the figures, so the figures are not drawn again.
+    expect(root.querySelector(".scenery-layer .scenery")).not.toBeNull();
+    expect(root.querySelector(".extra-layer .goodnight")).not.toBeNull();
+    expect(root.querySelectorAll(".figures-layer .test-figure")).toHaveLength(3);
     expect(styleText(root)).toContain(".test-figure");
     expect(styleText(root)).toContain(".controls");
     expect(styleText(root)).not.toMatch(/\.star\b/);

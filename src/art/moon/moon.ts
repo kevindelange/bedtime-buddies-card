@@ -2,6 +2,7 @@ import { svg, type SVGTemplateResult } from "lit";
 
 import type { Point } from "../layout";
 import { BLUSH } from "../palette";
+import { softEdge } from "../soft-edge";
 
 export const moonDefs = svg`
   <linearGradient id="moon-fill" gradientUnits="userSpaceOnUse" x1="-44" y1="-44" x2="44" y2="44">
@@ -13,9 +14,9 @@ export const moonDefs = svg`
     <rect x="-60" y="-60" width="120" height="120" fill="#fff"></rect>
     <circle cx="20" cy="-8" r="38" fill="#000"></circle>
   </mask>
-  <filter id="moon-glow" x="-1" y="-1" width="3" height="3">
-    <feGaussianBlur stdDeviation="16"></feGaussianBlur>
-  </filter>
+  <radialGradient id="moon-glow">
+    ${softEdge("#ffeaa0")}
+  </radialGradient>
 `;
 
 const MOON_INK = "#5c3a12";
@@ -28,7 +29,7 @@ export const renderMoon = ({ x, y }: Point = HIGH_IN_THE_SKY): SVGTemplateResult
   <g transform="translate(${x} ${y})">
     <g class="moon">
       <g class="moon-rock">
-        <circle r="58" fill="#ffeaa0" opacity=".3" filter="url(#moon-glow)"></circle>
+        <circle r="95" fill="url(#moon-glow)" opacity=".3"></circle>
         <g mask="url(#moon-cut)">
           <circle r="44" fill="url(#moon-fill)"></circle>
           <circle cx="-32" cy="-26" r="2.4" fill="#f0c85a" opacity=".55"></circle>
