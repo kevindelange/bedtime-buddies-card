@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-30
+
+### Fixed
+
+- On some Android phones a buddy, or part of the drawing, no longer blinks out for a moment after a tap or at the end of the ritual.
+- Buddies no longer go missing in the theme picker when you swipe through it. The previews now stand still.
+- Picking a theme now also works when a small finger slides a little or stays down long. A real swipe still moves through the themes.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
@@ -54,7 +62,8 @@ First release.
 - English and Dutch, following the Home Assistant language.
 - Reduced motion support: stars fade in instead of bouncing.
 
-[Unreleased]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/kevindelange/bedtime-buddies-card/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kevindelange/bedtime-buddies-card/releases/tag/v1.0.0
