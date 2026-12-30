@@ -136,6 +136,27 @@ describe("scene", () => {
     expect(done).toHaveBeenCalledOnce();
   });
 
+  it("picks a theme with a touch that slides a little, but not with a swipe", async () => {
+    const scene = createScene({}, [starsTheme, jungleTheme]);
+    await scene.updateComplete;
+    const jungle = scene.shadowRoot!.querySelectorAll(".choices .choice")[1]!;
+    const touch = (type: string, clientX: number): Event => {
+      const event = Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+        changedTouches: [{ identifier: 0, clientX }],
+      });
+      jungle.dispatchEvent(event);
+      return event;
+    };
+
+    touch("touchstart", 200);
+    expect(touch("touchend", 80).defaultPrevented).toBe(false);
+    expect(scene.theme).toBeUndefined();
+
+    touch("touchstart", 200);
+    expect(touch("touchend", 225).defaultPrevented).toBe(true);
+    expect(scene.theme).toBe(jungleTheme);
+  });
+
   it("skips the choice with a single theme, and offers no way back to it", async () => {
     const scene = createScene({}, [jungleTheme]);
     await scene.updateComplete;

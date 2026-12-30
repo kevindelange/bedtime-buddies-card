@@ -5,6 +5,7 @@ import { ref } from "lit/directives/ref.js";
 
 import type { LocalizeFunc } from "../../localize/localize";
 import type { SceneTheme } from "../../themes/theme";
+import { easyTap } from "../touch/easy-tap";
 
 export interface PickerOptions {
   themes: readonly SceneTheme[];
@@ -26,8 +27,8 @@ const centerMiddle = (row: Element | undefined): void => {
 };
 
 /**
- * For a parent, before the ritual starts: every theme as a little screen, with only its name,
- * in a row to swipe through when they do not all fit.
+ * For a parent or a child, before the ritual starts: every theme as a little screen, with only
+ * its name, in a row to swipe through when they do not all fit.
  */
 export const renderPicker = ({ themes, localize, onPick }: PickerOptions): TemplateResult => html`
   <div class="picker">
@@ -40,9 +41,9 @@ export const renderPicker = ({ themes, localize, onPick }: PickerOptions): Templ
             type="button"
             class="choice"
             aria-label=${name}
-            @click=${() => {
+            ${easyTap(() => {
               onPick(theme);
-            }}
+            })}
           >
             <bedtime-buddies-theme-preview class="preview" .theme=${theme} aria-hidden="true">
             </bedtime-buddies-theme-preview>
