@@ -15,7 +15,7 @@ export interface SceneProgress {
  * text and the controls. Its dialog has the classes `ending`, `settled` and `night` as the
  * ending goes on (see TIMELINE), for the theme's styles.
  *
- * Everything below the backdrop is inside the foreground <svg> (viewBox 400 × 760, `meet`).
+ * Everything below the backdrop is drawn in <svg>s over it (viewBox 400 × 760, `meet`).
  */
 export interface SceneTheme {
   /** Its own texts are under `themes.<id>` in the language files (see createLocalize). */
@@ -28,7 +28,7 @@ export interface SceneTheme {
   /** Behind the foreground <svg>, filling the screen. */
   renderBackdrop: (progress: SceneProgress) => TemplateResult;
   defs: SVGTemplateResult;
-  /** Behind the figures. */
+  /** Behind the figures, in an <svg> of its own: what moves at the end, such as the moon. */
   scenery: SVGTemplateResult;
   /** In front of the figures, behind the end text. */
   front?: SVGTemplateResult;

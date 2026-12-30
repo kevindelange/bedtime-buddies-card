@@ -178,8 +178,8 @@ export class BedtimeBuddiesScene extends LitElement {
     const theme = this._theme;
     if (this.modal.released || !theme) return;
     if (phase === "start" && event.cancelable) event.preventDefault();
-    const foreground = this.renderRoot.querySelector<SVGSVGElement>("svg.foreground");
-    const point = foreground && svgPoint(foreground, event.clientX, event.clientY);
+    const figures = this.renderRoot.querySelector<SVGSVGElement>("svg.figures-layer");
+    const point = figures && svgPoint(figures, event.clientX, event.clientY);
     if (!point) return;
     this.hits ??= new HitTester(theme.figures.map(({ at }) => at));
     const outcome = this.hits.test(point, phase, performance.now(), doneFigures(this._state));

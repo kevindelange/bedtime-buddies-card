@@ -8,7 +8,9 @@ export const moonStyles = css`
     transform-origin: center;
   }
 
+  /* A layer of its own from the start, so it does not blink on Android; see star.styles.ts. */
   .moon {
+    will-change: transform, opacity;
     opacity: 0;
     transform: translateY(46px);
     transition:

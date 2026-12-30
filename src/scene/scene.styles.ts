@@ -58,4 +58,13 @@ export const sceneStyles = css`
     height: 100%;
     pointer-events: none;
   }
+
+  /*
+   * Layers of their own: the moon and the end text move while the figures are on screen, and on
+   * Android parts of a drawing that is redrawn with every frame flashed black.
+   */
+  .scenery-layer,
+  .extra-layer {
+    will-change: transform;
+  }
 `;

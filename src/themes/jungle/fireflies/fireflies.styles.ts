@@ -1,7 +1,9 @@
 import { css } from "lit";
 
 export const fireflyStyles = css`
+  /* A layer of its own from the start, so it does not blink on Android; see animal.styles.ts. */
   .firefly {
+    will-change: opacity;
     opacity: 0;
     transition: opacity 1.4s ease var(--delay);
   }

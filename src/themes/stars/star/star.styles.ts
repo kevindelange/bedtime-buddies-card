@@ -44,10 +44,15 @@ export const starStyles = css`
       transform: scale(1);
     }
   }
+  /*
+   * Layers of their own from the start: Chrome gives what starts or stops moving a layer, and on
+   * Android a new layer is missing from its first frame, so it blinked.
+   */
   .halo,
   .body-on,
   .body-off {
     transition: opacity 0.35s ease;
+    will-change: opacity;
   }
   .halo,
   .body-on {
@@ -66,6 +71,7 @@ export const starStyles = css`
   .eyes,
   .glints {
     transition: transform 4s ease-in-out;
+    will-change: transform;
   }
   .is-watch .eyes {
     transform: translateY(1.6px);

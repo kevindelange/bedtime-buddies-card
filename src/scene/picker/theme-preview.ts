@@ -25,6 +25,15 @@ const previewStyles = css`
     width: 100%;
     height: 100%;
   }
+  /*
+   * Standing still. Moving, three whole scenes at once were hundreds of layers for the phone to
+   * draw, and on a phone a buddy now and then went missing for a while.
+   */
+  * {
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
 `;
 
 /**

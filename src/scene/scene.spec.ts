@@ -85,6 +85,10 @@ describe("scene", () => {
     const parts = ["defs", "scenery", "front"].map((name) => root.querySelector(`.${name}`));
     expect(parts).not.toContain(null);
     expect(root.querySelector(".goodnight")?.getAttribute("y")).toBe("600");
+    // What moves at the end is drawn apart from the figures, so the figures are not drawn again.
+    expect(root.querySelector(".scenery-layer .scenery")).not.toBeNull();
+    expect(root.querySelector(".extra-layer .goodnight")).not.toBeNull();
+    expect(root.querySelectorAll(".figures-layer .test-figure")).toHaveLength(3);
     expect(styleText(root)).toContain(".test-figure");
     expect(styleText(root)).toContain(".controls");
     expect(styleText(root)).not.toMatch(/\.star\b/);
@@ -130,6 +134,27 @@ describe("scene", () => {
     expect(styleText(root)).toContain(".animal");
     scene.tapFigure(0);
     expect(done).toHaveBeenCalledOnce();
+  });
+
+  it("picks a theme with a touch that slides a little, but not with a swipe", async () => {
+    const scene = createScene({}, [starsTheme, jungleTheme]);
+    await scene.updateComplete;
+    const jungle = scene.shadowRoot!.querySelectorAll(".choices .choice")[1]!;
+    const touch = (type: string, clientX: number): Event => {
+      const event = Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+        changedTouches: [{ identifier: 0, clientX }],
+      });
+      jungle.dispatchEvent(event);
+      return event;
+    };
+
+    touch("touchstart", 200);
+    expect(touch("touchend", 80).defaultPrevented).toBe(false);
+    expect(scene.theme).toBeUndefined();
+
+    touch("touchstart", 200);
+    expect(touch("touchend", 225).defaultPrevented).toBe(true);
+    expect(scene.theme).toBe(jungleTheme);
   });
 
   it("skips the choice with a single theme, and offers no way back to it", async () => {

@@ -19,9 +19,14 @@ const smile = svg`
 
 export const sleepingFace = svg`<g class="face">${closedEyes("#3d4378")}</g>`;
 
-/** `.is-watch` moves the eyes down with a CSS transition, so the same face is used throughout. */
+/**
+ * `.is-watch` moves the eyes down with a CSS transition, so the same face is used throughout. The
+ * eyes come last: drawn over moving eyes, the blush got a layer of its own when they started to
+ * move, and on Android it blinked.
+ */
 export const awakeFace = svg`
   <g class="face">
+    ${blush}${smile}
     <g class="eyes">
       <circle cx="-11" cy="1" r="4.4" fill=${INK}></circle>
       <circle cx="11" cy="1" r="4.4" fill=${INK}></circle>
@@ -30,6 +35,5 @@ export const awakeFace = svg`
         <circle cx="12.4" cy="-0.6" r="1.5" fill="#fff"></circle>
       </g>
     </g>
-    ${blush}${smile}
   </g>
 `;

@@ -1,7 +1,9 @@
 import { css } from "lit";
 
 export const auroraStyles = css`
+  /* A layer of its own from the start, so it does not blink on Android; see animal.styles.ts. */
   .aurora {
+    will-change: opacity;
     opacity: 0;
     transition: opacity 5s ease;
   }

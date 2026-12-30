@@ -4,6 +4,7 @@ import { when } from "lit/directives/when.js";
 
 import type { Figure, FigureLook } from "../../../art/figure";
 import type { Point } from "../../../art/layout";
+import { softEdge } from "../../../art/soft-edge";
 import { sparklePath } from "../../../art/sparkle/sparkle";
 import { awakeFace, sleepingFace } from "./faces";
 
@@ -36,9 +37,9 @@ export const starDefs = svg`
     <stop offset=".45" stop-color="#ffe066"></stop>
     <stop offset="1" stop-color="#f7a823"></stop>
   </radialGradient>
-  <filter id="halo-blur" x="-1" y="-1" width="3" height="3">
-    <feGaussianBlur stdDeviation="14"></feGaussianBlur>
-  </filter>
+  <radialGradient id="halo">
+    ${softEdge("#ffd54a")}
+  </radialGradient>
 `;
 
 const POP_SCALES = [1.32, 1.2, 1.1] as const;
@@ -83,7 +84,7 @@ const renderStar = (
     <g transform="translate(${x} ${y}) scale(${STAR_SCALE})">
       <g class=${classMap(classes)} style="--pop:${pop}">
         <g class="pop">
-          <circle class="halo" r="60" fill="#ffd54a" filter="url(#halo-blur)"></circle>
+          <circle class="halo" r="98" fill="url(#halo)"></circle>
           <g class="body-off">
             <polygon points=${STAR} fill="url(#star-off)" stroke="url(#star-off)" stroke-width="16"
               stroke-linejoin="round" opacity=".8"></polygon>
