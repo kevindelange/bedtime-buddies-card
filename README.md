@@ -40,10 +40,8 @@ Requires Home Assistant 2024.8 or newer.
 
 ### HACS
 
-1. In HACS, open the menu (⋮) → **Custom repositories**.
-2. Add `https://github.com/kevindelange/bedtime-buddies-card` with type **Dashboard**.
-3. Search for **Bedtime Buddies Card** and download it.
-4. Reload your browser.
+1. In HACS, search for **Bedtime Buddies Card** and download it.
+2. Reload your browser.
 
 ### Manual
 
